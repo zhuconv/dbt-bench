@@ -160,7 +160,7 @@ An attempt that failed for an environment reason, not because of the agent, also
 
 - **DEB tasks need network access while they are scored.**
   - Their verifier runs `dbt deps` (see the task's `tests/test_outputs.py`), which resolves dbt packages on hub.getdbt.com. The measured runs had network access.
-  - In one evaluation whose containers could not reach hub.getdbt.com, `deb__dbt-fix-email-attribution` and `deb__dbt-fix-multi-touch-attribution` failed to install their packages in almost every attempt. They scored 0 whatever the agent did.
+  - In one evaluation whose containers could not reach hub.getdbt.com, `deb__dbt-fix-email-attribution` and `deb__dbt-fix-multi-touch-attribution` failed to install their packages in almost every attempt. Those attempts scored 0 whatever the agent did.
   - Before you compare scores, check those attempts' `verifier/test-stdout.txt` for a failed `dbt deps`, such as an error resolving hub.getdbt.com.
 - **Fixed client settings.** The templates have Qwen Code request `max_tokens` 32768, temperature 0.6 and top_p 0.95, with a 131072-token context window. Every request also carries `chat_template_kwargs: {"enable_thinking": true}`. These settings are part of the protocol and stay the same for other models. An endpoint that rejects these fields, or has a smaller context window, will fail unless you put a proxy in front of it.
 - **ripgrep on 64K-page kernels.** The measurement ran on 64K-page aarch64 kernels, where Qwen Code's bundled ripgrep cannot start. In every measured attempt, the agent's search tool fell back to Qwen Code's built-in grep (see section 3 of `docs/experiment-protocol.md`). On 4K-page kernels, including x86_64, ripgrep works, so the agent's tools differ from the measurement.
@@ -231,7 +231,7 @@ PYTHONPATH=src:scripts "$py" -m unittest tests.test_eval tests.test_manifests te
   tests.test_runtime_patch_chain tests.test_result_transfer tests.test_platform_support -v
 ```
 
-These checks use small fixtures and do not count as benchmark runs. `tests.test_platform_support` has one known failure: `test_architecture_guard_and_no_implicit_x86_image` still expects that no amd64 image is registered. Older task-specific tests and scripts may also need the external qualification archive; their source is kept for review and reuse. See the [experiment protocol](docs/experiment-protocol.md), the [release scope](docs/release-scope.md) and [asset acquisition](docs/artifacts.md).
+These checks use small fixtures and do not count as benchmark runs. Older task-specific tests and scripts may also need the external qualification archive; their source is kept for review and reuse. See the [experiment protocol](docs/experiment-protocol.md), the [release scope](docs/release-scope.md) and [asset acquisition](docs/artifacts.md).
 
 ## License
 
