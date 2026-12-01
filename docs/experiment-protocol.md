@@ -10,7 +10,7 @@ The current measurement population is 67 tasks (ADE 15, Spider 16, DEB 36). Modi
 
 ## 2. Environment and task isolation
 
-Docker is the reference environment definition. The prescribed deployment uses hash-locked Apptainer images on Vista aarch64, retaining native initialization and hidden-material boundaries. DEB and the repaired Spider environment use DuckDB 1.2.2; Spider retains frozen task dbt packages instead of resolving newer dependencies. ADE versions remain task-specific. Image recipes are not a claim that fresh network builds reproduce the exact SIF bytes.
+The native task Dockerfiles are the reference environment definition, but this release ships Apptainer SIF images only (linux-arm64 and linux-amd64): it publishes no Docker images, and no measurement ran under Docker. The prescribed deployment uses hash-locked Apptainer images on Vista aarch64, retaining native initialization and hidden-material boundaries. DEB and the repaired Spider environment use DuckDB 1.2.2; Spider retains frozen task dbt packages instead of resolving newer dependencies. ADE versions remain task-specific. Image recipes are not a claim that fresh network builds reproduce the exact SIF bytes.
 
 Each attempt starts clean. Native shared-verifier mode and native budgets remain unchanged. Gold, reference solutions and hidden tests are not supplied during the agent phase. Capture source and declared output databases before native verification; independently evaluate audits against that same captured submission. Checker execution that writes data uses a clean copy. Agent-caused dependency damage is a model outcome; verified initial environment/transport faults are recorded separately.
 

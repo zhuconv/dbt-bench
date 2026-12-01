@@ -1,6 +1,6 @@
 # External asset publication review — 2026-11-12
 
-Status: **prepared, not uploaded**. No source commit, image push, Release upload, active-repository change or Slurm operation was made for this review. This is a redistribution assessment of the inspected snapshots, not a new license for this project.
+Status: **published**. The owner approved publication on 2026-11-12; the images are on GHCR and the task and qualification archives on the `assets-v1-20261112` Release (see [Publication decisions and outcome](#publication-decisions-and-outcome-2026-11-12)). The review below was written before the upload and describes the snapshots it inspected; making it involved no image push, Release upload or Slurm operation. It is a redistribution assessment of those snapshots, not a new license for this project.
 
 ## Inventory and reproducibility
 

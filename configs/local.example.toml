@@ -3,7 +3,7 @@
 # Architecture: linux-arm64 (Vista) or linux-amd64 (x86 H100).
 platform = "linux-arm64"
 allocation = "YOUR_ALLOCATION"
-partition = "gh"
+partition = "YOUR_GPU_PARTITION"
 storage_root = "${SCRATCH}/dbt-bench-storage"
 artifact_root = "${STORAGE_ROOT}/artifacts"
 cache_root = "${STORAGE_ROOT}/cache"
@@ -12,7 +12,7 @@ runtime_python = "${STORAGE_ROOT}/runtime/timeout-v2/venv/bin/python"
 vllm_executable = "${REPO_ROOT}/inference/.venv/bin/vllm"
 model_snapshot = "${STORAGE_ROOT}/models/qwen3.6-35b-a3b"
 qwen_bundle = "${STORAGE_ROOT}/qwen-runtime/bundle.json"
-apptainer_bin = "/opt/apps/tacc-apptainer/1.4.1/bin"
-cuda_home = "/home1/apps/nvidia/Linux_aarch64/24.7/cuda/12.5"
+apptainer_bin = "/path/to/apptainer/bin" # Directory holding apptainer and singularity.
+cuda_home = "/path/to/cuda" # A CUDA 12 toolkit for aarch64; the measured runs used 12.5.
 cc = "/usr/bin/gcc"
 cxx = "/usr/bin/g++"
