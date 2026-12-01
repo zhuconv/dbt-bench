@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Prepare a portable prescribed batch, print a Slurm command, inspect raw results.
+"""Prepare a portable prescribed batch, print a Slurm command, inspect raw results;
+or evaluate any OpenAI-compatible model on a task manifest (eval).
 
-Never submits, retries, draws a split or trains. Execution remains native Harbor.
+prepare/check/sbatch-command/inspect/export/import serve the measurement workers and never
+submit, retry, draw a split or train. eval runs native Harbor jobs directly, without Slurm or
+the ledger, and reports native scores only.
 """
 import argparse
 import json
@@ -58,6 +61,9 @@ if __name__=='__main__':
         if name=='sbatch-command':x.add_argument('--test-only',action='store_true')
     x=sub.add_parser('export');x.add_argument('--batch',type=Path,required=True);x.add_argument('--task',required=True);x.add_argument('--output',type=Path,required=True)
     x=sub.add_parser('import');x.add_argument('--ledger',type=Path,required=True);x.add_argument('--output',type=Path,required=True);x.add_argument('--remote',default='upstream')
+    import eval_tools
+    x=sub.add_parser('eval',help='run a model on a task manifest; native scores',description=eval_tools.__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter);eval_tools.add_arguments(x)
     a=p.parse_args()
     if a.action=='prepare':
         from release_tools import prepare
@@ -71,5 +77,8 @@ if __name__=='__main__':
     elif a.action=='import':
         from result_transfer import import_ledger
         print(json.dumps(import_ledger(a.ledger,a.output,a.remote),indent=2))
+    elif a.action=='eval':
+        try:print(json.dumps(eval_tools.evaluate(a),indent=2))
+        except ValueError as e:sys.exit('error: '+str(e))
     elif a.action=='sbatch-command':print(command(a.batch,a.test_only))
     else:print(json.dumps(inspect(a.batch),indent=2))

@@ -61,14 +61,31 @@ def same_task_semantics(original, relocated):
     if old!=new:raise ValueError('Relocation altered native task semantics')
 
 
-def config_for(template, run, task, settings):
+def config_for(template, run, task, settings, *, bind=True):
     c=deepcopy(template)
     c['job_name']=Path(run).name;c['jobs_dir']=str(Path(run)/'jobs');c['tasks'][0]['path']=str(task)
-    # Build provenance changes the manifest hash. Reuse the existing strict
-    # payload/lock verifier, then bind this exact manifest for native Harbor.
-    from platform_support import bind_bundle
-    bind_bundle(c, settings, ROOT)
+    if bind:
+        # Build provenance changes the manifest hash. Reuse the existing strict
+        # payload/lock verifier, then bind this exact manifest for native Harbor.
+        from platform_support import bind_bundle
+        bind_bundle(c, settings, ROOT)
     return c
+
+
+def relocate_task(source, task, image):
+    """Copy a verified task tree to task and point its one docker_image line at image.
+
+    Native tests, instructions and every other task.toml field stay as they are; the
+    parsed task.toml must be unchanged apart from environment.docker_image.
+    """
+    source,task=Path(source),Path(task)
+    shutil.copytree(source,task,symlinks=True)
+    before=(task/'task.toml').read_text()
+    after,n=re.subn(r'(?m)^docker_image\s*=\s*.*$', 'docker_image = '+json.dumps(str(image)),before)
+    if n!=1:raise ValueError('Expected exactly one native image coordinate')
+    same_task_semantics(before,after);(task/'task.toml').write_text(after)
+    return {'changed_files':['task.toml'] if before!=after else [],'allowed_field':'environment.docker_image',
+        'before_task_toml_sha256':io.file_hash(source/'task.toml'),'after_task_toml_sha256':io.file_hash(task/'task.toml')}
 
 
 def qwen_installation_identity(config):
@@ -218,11 +235,8 @@ def prepare(batch_id,output):
     refs=[];planned=[];rows=task_index()
     for key in template['task_keys']:
         row=rows[key];source=asset(row['task_asset'],settings);image_id=image_identity(row,settings,ROOT);image=asset(image_id['asset_id'],settings)
-        run=output/'members'/key;run.mkdir(parents=True);task=run/'task';shutil.copytree(source,task,symlinks=True)
-        before=(task/'task.toml').read_text()
-        after,n=re.subn(r'(?m)^docker_image\s*=\s*.*$', 'docker_image = '+json.dumps(str(image)),before)
-        if n!=1:raise ValueError('Expected exactly one native image coordinate')
-        same_task_semantics(before,after);(task/'task.toml').write_text(after)
+        run=output/'members'/key;run.mkdir(parents=True);task=run/'task'
+        relocation=relocate_task(source,task,image)
         config=config_for(row['config_template'],run,task,settings)
         from harbor.models.job.config import JobConfig
         JobConfig.model_validate(config)
@@ -231,8 +245,7 @@ def prepare(batch_id,output):
             'qwen_installation':qwen_installation_identity(config),
             'canonical_task_hash':row['task_tree_sha256'],'actual_task_hash':io.tree_hash(task),
             'deployment':settings,'purpose':'difficulty_only_no_training','training_prohibited':True,
-            'relocation':{'changed_files':['task.toml'] if before!=after else [],'allowed_field':'environment.docker_image',
-                'before_task_toml_sha256':io.file_hash(source/'task.toml'),'after_task_toml_sha256':io.file_hash(task/'task.toml')}}
+            'relocation':relocation}
         slots=[{'task_key':key,'attempt':n} for n in (1,2,3,4)]
         io.write_json(run/'config.yaml',config)
         io.write_json(run/'manifest.json',{'schema_version':1,'identity':identity,'experiment_id':io.digest(identity),
