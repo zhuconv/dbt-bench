@@ -167,7 +167,7 @@ An attempt that failed for an environment reason, not because of the agent, also
 - **Architectures.**
   - All measurements ran on linux-arm64 (GH200).
   - The amd64 images were rebuilt from the same recipes, and each passed a reference-solution check when it was built. No model has been evaluated on amd64.
-  - `eval-test-v1` has no amd64 image for its 4 Spider tasks. Its 3 DEB tasks share one DEB image, whose amd64 build has never run those task versions.
+  - `eval-test-v1` has no amd64 image for its 4 Spider tasks. Its 3 DEB tasks share one DEB image. Its amd64 build scored 1 on all three task versions with the oracle agent on 2026-12-01, but no model has run them on amd64.
 - **Apptainer's fakeroot command.**
   - Without an `/etc/subuid` entry, Apptainer's `--fakeroot` mode also uses the host's `fakeroot` command when one is installed. That command's daemon remembers file types by inode.
   - Harbor deletes staging files on the host while a container runs. Later uploads whose files reuse those inodes then fail inside the container, and Harbor reports `AddTestsDirError`.
@@ -199,6 +199,7 @@ done
 - `--dry-run` of all 17 `test-v1` tasks, once for linux-amd64 and once for linux-arm64. Each run validated 68 configs and confirmed 17 image tags on GHCR.
 - `--dry-run` of `eval-test-v1` and `train-v1` on every architecture that has their images.
 - The oracle agent on `ade__ade-bench-ana-eng003` (linux-amd64). The image was pulled and verified, and the task scored 1.
+- The oracle agent on the 3 DEB tasks of `eval-test-v1` (linux-amd64, with network access). All three scored 1.
 - Qwen Code on the same task against a stub endpoint that answers every request with a short text:
   - the bundle installed in the container;
   - the endpoint received the served model name and the API key;
