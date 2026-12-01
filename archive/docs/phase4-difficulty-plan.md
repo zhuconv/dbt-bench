@@ -32,12 +32,12 @@ ${ARTIFACT_ROOT}/validation/phase4-review-v1/
 
 难度与抽签规则已在模型测量、真实抽签之前登记：
 
-- [难度测量规则](../configs/difficulty-v1/measurement-rules.json)：固定模型 revision、
+- [难度测量规则](../../configs/difficulty-v1/measurement-rules.json)：固定模型 revision、
   Harbor 0.25.0 / Qwen Code 0.26.5、生成参数、每题四个独立 attempt、禁止训练。
-- [当前 split 规则 v2](../configs/difficulty-v1/split-rules-v2.json)：随机种子 **2026110801**，
+- [当前 split 规则 v2](../../configs/difficulty-v1/split-rules-v2.json)：随机种子 **2026110801**，
   family-V1、候选数超过 4 的 family 强制 train、10,000 次抽签和精确目标函数。
-  [原 v1](../configs/difficulty-v1/split-rules.json)保留不改，供已提交实验的hash引用；
-  [版本选择文件](../configs/difficulty-v1/split-rules-current.json)指向当前报告规则。
+  [原 v1](../../configs/difficulty-v1/split-rules.json)保留不改，供已提交实验的hash引用；
+  [版本选择文件](../../configs/difficulty-v1/split-rules-current.json)指向当前报告规则。
 
 每题同时记录原生通过次数与 native＋已验证 audit 双通过次数，后者用于难度档位。
 0/4 的题仍可留在候选池；不能根据模型成败删题。缺失证据、外部中断与普通任务预算
@@ -57,12 +57,12 @@ v2明确每题须有4次有效attempt。已证实并非模型造成的初始环�
 默认 `scripts/report.py` 已切换为 `training-candidates-v6-purpose-exclusions`。
 即使历史train题的native/audit均通过、trace/context完整，只要实验用途是难度测量
 或带 `training_prohibited=true`，导出资格仍为false。旧v5实现和原报告保留；
-[新增过滤规则及回归](../patches/training-purpose-exclusion-v6/metadata.json)独立记录。
+[新增过滤规则及回归](../../patches/training-purpose-exclusion-v6/metadata.json)独立记录。
 
 GPU 遵循 `../../CLAUDE.md`：Vista、`${ALLOCATION}`。用户现已明确授权将剩余测量
 迁移到 **8 个同时提交的 gh 作业，每个申请 48 小时**，解决 gh-dev 每人只运行一个
 作业、187份小作业反复排队的问题。依据与取消记录见
-[调度修订](../configs/difficulty-v1/gh-batching-amendment-v1.json)，旧规则原文保留。
+[调度修订](../../configs/difficulty-v1/gh-batching-amendment-v1.json)，旧规则原文保留。
 每批仅加载一次固定 vLLM，随后顺序调用单题原生 Harbor，每题4次独立干净运行，
 并发1、无自动重试、原生预算不变。GET `/v1/models` 是唯一模型就绪探针。
 
@@ -136,7 +136,7 @@ attempt 1。Spider workday002 的 attempt 1–2 位于
 作业 **1130656** 原计划对airbnb005执行attempt 1–4。
 **1130274、1130410、1130656均在PENDING状态取消，未执行的slot并入gh批次**。
 实时进度以
-[difficulty-status](../validation/difficulty-status.json)及Slurm为准，不能由准备目录数量推断完成数。
+[difficulty-status](../../validation/difficulty-status.json)及Slurm为准，不能由准备目录数量推断完成数。
 独立 CPU oracle fixture 已执行采集链路检查，完整保留数据库与315个源码/元数据文件，
 数据库采集前后 hash 一致。该 fixture 没有模型请求，不计作难度运行。
 后续干净重建与冻结 audit 实测：ana-eng005 的 fixture 为 native1/audit1；

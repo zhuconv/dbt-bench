@@ -34,8 +34,8 @@ ${ARTIFACT_ROOT}/validation/phase4-review-v1/pipeline/reports/test-phase4-v04/
 ${ARTIFACT_ROOT}/difficulty/qwen36-v1/population-v1.json
 ```
 
-冻结入口见 [phase4-current](../catalog/phase4-current.json)，机器状态见
-[phase4-delivery-status](../validation/phase4-delivery-status.json)。难度运行与预登记规则见
+冻结入口见 [phase4-current](../../catalog/phase4-current.json)，机器状态见
+[phase4-delivery-status](../../validation/phase4-delivery-status.json)。难度运行与预登记规则见
 [难度测量说明](phase4-difficulty-plan.md)。完整测试套件已实际通过713项，证据为
 难度目录下 `test-evidence-v4/full.json`，包含新增gh批次迁移与单服务运行回归。
 这些实现测试和CPU fixture均不计为模型测量。

@@ -1,14 +1,14 @@
 # Vista gh-dev 单题调试
 
-此流程用于后续明确启动的单节点 GPU 实验，Slurm 上限两小时，模型固定 Qwen3.6-35B-A3B，使用 Harbor 内置 Qwen Code adapter。当前验证阶段不发模型请求。历史 ADE 作业1123746已 COMPLETED/0:0，总占用4分18秒，模型trial约50秒、native1/audit1；该条派生ATIF与客户端上下文已审查，冻结split选样后有1条训练候选。[trace范围](trace-fidelity.md)、[历史模型证据](../validation/evidence/customer-environment-review-v1/model-summary.json)。历史smoke不自动证明当前所有任务/镜像可用。
+此流程用于后续明确启动的单节点 GPU 实验，Slurm 上限两小时，模型固定 Qwen3.6-35B-A3B，使用 Harbor 内置 Qwen Code adapter。当前验证阶段不发模型请求。历史 ADE 作业1123746已 COMPLETED/0:0，总占用4分18秒，模型trial约50秒、native1/audit1；该条派生ATIF与客户端上下文已审查，冻结split选样后有1条训练候选。[trace范围](../../docs/trace-fidelity.md)、[历史模型证据](../../validation/evidence/customer-environment-review-v1/model-summary.json)。历史smoke不自动证明当前所有任务/镜像可用。
 
 脚本默认仍指向DEB session-attribution，但其历史采集声明已过期；新运行需明确选择具有当前声明的任务。下面使用ana-eng005控制题。ana-eng003、session和workday002需先审查新版本声明，不能只刷新hash。
 
 ## 已准备的版本
 
 - 模型 `Qwen/Qwen3.6-35B-A3B@995ad96eacd98c81ed38be0c5b274b04031597b0`，40 个文件逐项核对 Hub 的 Git blob / LFS SHA-256 和大小。完整 inventory 在 `artifacts/inference/model.json`。
-- 推理环境：[inference/uv.lock](../inference/uv.lock)，Python 3.12、vLLM 0.19.0、PyTorch 2.10.0+cu128。aarch64 的 PyPI 默认 torch 是 CPU 版，因此锁中显式选择官方 CUDA 12.8 index；不修改旧训练环境。
-- 配置：[服务参数](../inference/qwen3.6-35b-a3b.json)、[Qwen Code 参数](../inference/qwen-code-settings.json)。BF16、131072 context、单并发、thinking 开启、客户端每次生成最多 32768 tokens。原生 task 的 agent/verifier budget 保留；Slurm 两小时是另一个外部上限，可能先于完整 task budget 耗尽。
+- 推理环境：[inference/uv.lock](../../inference/uv.lock)，Python 3.12、vLLM 0.19.0、PyTorch 2.10.0+cu128。aarch64 的 PyPI 默认 torch 是 CPU 版，因此锁中显式选择官方 CUDA 12.8 index；不修改旧训练环境。
+- 配置：[服务参数](../../inference/qwen3.6-35b-a3b.json)、[Qwen Code 参数](../../inference/qwen-code-settings.json)。BF16、131072 context、单并发、thinking 开启、客户端每次生成最多 32768 tokens。原生 task 的 agent/verifier budget 保留；Slurm 两小时是另一个外部上限，可能先于完整 task budget 耗尽。
 - Harbor 0.25.0 / Qwen Code 0.26.5，镜像从所选 task 的固定 backend binding 读取；具体 image hash 与环境版本记录在最终配置，旧 env-v3 只是历史身份。使用原生 `singularity` 后端及已登记的环境补丁。工具请求使用 `qwen3_coder` parser、推理内容使用 `qwen3` parser。
 
 ## 准备与提交
@@ -55,11 +55,11 @@ tail -f artifacts/slurm/JOBID/vllm.log
 
 以下为各次作业发生时的状态；安装适配已经接入，当前支持范围以 README、锁定版本和逐trial证据为准。历史失败、重试和旧trace缺口全部保留。
 
-首次作业 **1122961** 已结束：2026-11-05 00:32:59 Chicago 在 c642-012 启动，GH200 120GB、CUDA 和 GPU 张量运算通过，随后 vLLM/Triton 因继承的 `nvc` 编译器拒绝参数而在模型推理前退出。服务进程现在显式使用 `/usr/bin/gcc` 和 `/usr/bin/g++`，并增加实际 GPU 上的 Triton/模型架构导入检查。[失败证据](../validation/evidence/gh-dev-1122961-startup-failure.json)、[编译器修复检查](../validation/evidence/gh-compiler-fix-tests-v1.json)。
+首次作业 **1122961** 已结束：2026-11-05 00:32:59 Chicago 在 c642-012 启动，GH200 120GB、CUDA 和 GPU 张量运算通过，随后 vLLM/Triton 因继承的 `nvc` 编译器拒绝参数而在模型推理前退出。服务进程现在显式使用 `/usr/bin/gcc` 和 `/usr/bin/g++`，并增加实际 GPU 上的 Triton/模型架构导入检查。[失败证据](../../validation/evidence/gh-dev-1122961-startup-failure.json)、[编译器修复检查](../../validation/evidence/gh-compiler-fix-tests-v1.json)。
 
-**1123437** 于 2026-11-05 03:10:39 Chicago 在 c642-081 启动，两小时 allocation 到 05:10:39。初始 attempt 的首个生成请求因 PATH 缺 ninja 失败；attempt-1 因 FlashInfer 将 NVHPC 的 nvcc wrapper 目录误判为 CUDA 根目录，链接不到 libcudart 而失败；attempt-2 正确设置 toolkit 后仍复用了旧缓存的错误 build.ninja。三次均未进入 Harbor 模型任务。[Ninja 证据](../validation/evidence/gh-dev-1123437-ninja-failure.json)、[CUDA 链接证据](../validation/evidence/gh-dev-1123437-attempt-1-cuda-link-failure.json)、[缓存证据](../validation/evidence/gh-dev-1123437-attempt-2-stale-jit-failure.json)。
+**1123437** 于 2026-11-05 03:10:39 Chicago 在 c642-081 启动，两小时 allocation 到 05:10:39。初始 attempt 的首个生成请求因 PATH 缺 ninja 失败；attempt-1 因 FlashInfer 将 NVHPC 的 nvcc wrapper 目录误判为 CUDA 根目录，链接不到 libcudart 而失败；attempt-2 正确设置 toolkit 后仍复用了旧缓存的错误 build.ninja。三次均未进入 Harbor 模型任务。[Ninja 证据](../../validation/evidence/gh-dev-1123437-ninja-failure.json)、[CUDA 链接证据](../../validation/evidence/gh-dev-1123437-attempt-1-cuda-link-failure.json)、[缓存证据](../../validation/evidence/gh-dev-1123437-attempt-2-stale-jit-failure.json)。
 
-`inference/runtime-env.json` 显式固定 GNU 编译器及 CUDA 12.5 toolkit，PATH 包含 inference venv 的 ninja。FlashInfer 缓存按这些设置及 runtime lock 的 hash 隔离。启动前实际编译、动态链接并执行 SM90 kernel，再编译和加载模型使用的 GDN 扩展；这些通过后才加载模型。attempt-3 已通过真实协议生成，但 Harbor 拒绝配置中错误的 qwen-code agent 名称。模板改为原生 qwen-coder，并增加实际 AgentFactory 检查后，attempt-4 完成真实模型任务。PyTorch 的 CUDA 12.8 与本机 toolkit 12.5 分别记录，本次模型兼容性有实际执行证据。[配置故障](../validation/evidence/gh-dev-1123437-attempt-3-agent-name-failure.json)、[139 项回归测试](../validation/evidence/gh-agent-factory-tests-v1.json)。
+`inference/runtime-env.json` 显式固定 GNU 编译器及 CUDA 12.5 toolkit，PATH 包含 inference venv 的 ninja。FlashInfer 缓存按这些设置及 runtime lock 的 hash 隔离。启动前实际编译、动态链接并执行 SM90 kernel，再编译和加载模型使用的 GDN 扩展；这些通过后才加载模型。attempt-3 已通过真实协议生成，但 Harbor 拒绝配置中错误的 qwen-code agent 名称。模板改为原生 qwen-coder，并增加实际 AgentFactory 检查后，attempt-4 完成真实模型任务。PyTorch 的 CUDA 12.8 与本机 toolkit 12.5 分别记录，本次模型兼容性有实际执行证据。[配置故障](../../validation/evidence/gh-dev-1123437-attempt-3-agent-name-failure.json)、[139 项回归测试](../../validation/evidence/gh-agent-factory-tests-v1.json)。
 
 失败时脚本保留已请求的 allocation 供调试，直到原时限或出现 `artifacts/slurm/JOBID/release-allocation` 标记。重试指定新的 `DBT_BENCH_SMOKE_ATTEMPT`，保留每次失败日志和独立 trial 路径。Vista 的 wrapper 也要求现有 allocation 的 srun 从 login node 发起，并显式提供 partition/account/time；本次成功步骤使用 `srun --jobid=1123437 --overlap -p gh-dev -A ${ALLOCATION} -t 01:10:00 -N1 -n1 -w c642-081 bash artifacts/slurm/1123437-attempt-4/debug-run.sh`。重试上限不得超出剩余 allocation 时间。本次已主动释放剩余额度，总占用 49 分 43 秒；父 batch 保留第一次失败退出码，Slurm 为 FAILED/1:0，后续 attempt-4 成功单独记录。
 

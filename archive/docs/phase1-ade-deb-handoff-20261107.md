@@ -11,7 +11,7 @@ ADE 的 15 个、DEB 的 62 个非 broken 任务已完成 14 项原生检查记�
 | Spider2 | 0 | 0 | 54 | 1 | 55 |
 | 合计 | 70 | 7 | 54 | 4 | 135 |
 
-正式 ledger 和冻结池仍为 [native-phase1-v07](../catalog/pools/native-phase1-v07/report.md)。最后 7 题尚不足用户规定的每 10 题发布一版，已整理为 [待发布交接包](../artifacts/validation/phase1-deb-ade-handoff-v1/summary.json)，没有提前合并进正式 ledger。[全 135 题对账](../artifacts/validation/phase1-deb-ade-handoff-v1/candidate-accounting.jsonl) 区分冻结状态和待发布审查状态。
+正式 ledger 和冻结池仍为 [native-phase1-v07](../../catalog/pools/native-phase1-v07/report.md)。最后 7 题尚不足用户规定的每 10 题发布一版，已整理为 [待发布交接包](../../artifacts/validation/phase1-deb-ade-handoff-v1/summary.json)，没有提前合并进正式 ledger。[全 135 题对账](../../artifacts/validation/phase1-deb-ade-handoff-v1/candidate-accounting.jsonl) 区分冻结状态和待发布审查状态。
 
 ## 最后 7 题
 
