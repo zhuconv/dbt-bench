@@ -633,27 +633,41 @@ def download(req, dest, size, digest):
     part.replace(dest)
 
 
+def _registry_request(token, path, accept=None):
+    req = urllib.request.Request(f'{REGISTRY}/v2/{IMAGE_REPO}/{path}')
+    req.add_unredirected_header('Authorization', 'Bearer ' + token)   # not sent on to blob storage
+    if accept:
+        req.add_header('Accept', accept)
+    return req
+
+
+def sif_manifest(tag):
+    """Anonymous manifest lookup of oras://ghcr.io/zhuconv/dbt-bench-images:<tag>.
+
+    Returns (token, registry digest, SIF layers). The digest is computed over the manifest
+    bytes received and must equal the registry's Docker-Content-Digest header when it sends one.
+    """
+    with urllib.request.urlopen(f'{REGISTRY}/token?scope=repository:{IMAGE_REPO}:pull', timeout=60) as r:
+        token = json.load(r)['token']
+    with urllib.request.urlopen(_registry_request(token, f'manifests/{tag}', 'application/vnd.oci.image.manifest.v1+json'),
+                                timeout=60) as r:
+        body, header = r.read(), r.headers.get('Docker-Content-Digest')
+    digest = 'sha256:' + hashlib.sha256(body).hexdigest()
+    if header and header != digest:
+        raise RuntimeError(f'{tag}: the registry digest header does not match the manifest bytes')
+    layers = [x for x in json.loads(body).get('layers', []) if x.get('mediaType') == SIF_LAYER]
+    return token, digest, layers
+
+
 def pull_sif(tag, dest, size, digest):
     """Anonymous pull of the single SIF layer of oras://ghcr.io/zhuconv/dbt-bench-images:<tag>.
 
     Same bytes as `apptainer pull`, without needing Apptainer on the machine that downloads.
     """
-    with urllib.request.urlopen(f'{REGISTRY}/token?scope=repository:{IMAGE_REPO}:pull', timeout=60) as r:
-        token = json.load(r)['token']
-
-    def request(path, accept=None):
-        req = urllib.request.Request(f'{REGISTRY}/v2/{IMAGE_REPO}/{path}')
-        req.add_unredirected_header('Authorization', 'Bearer ' + token)   # not sent on to blob storage
-        if accept:
-            req.add_header('Accept', accept)
-        return req
-
-    with urllib.request.urlopen(request(f'manifests/{tag}', 'application/vnd.oci.image.manifest.v1+json'),
-                                timeout=60) as r:
-        layers = [x for x in json.load(r).get('layers', []) if x.get('mediaType') == SIF_LAYER]
+    token, _, layers = sif_manifest(tag)
     if len(layers) != 1 or layers[0]['digest'] != 'sha256:' + digest or layers[0]['size'] != size:
         raise RuntimeError(f'{tag}: the registry does not hold exactly the expected SIF')
-    download(request(f'blobs/sha256:{digest}'), dest, size, digest)
+    download(_registry_request(token, f'blobs/sha256:{digest}'), dest, size, digest)
 
 
 def fetch_assets(bid, arch, dest, asset_map):
