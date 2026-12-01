@@ -178,7 +178,7 @@ An attempt that failed for an environment reason, not because of the agent, also
 
 The LoRA evaluation ran on the 7 tasks of `eval-test-v1`, 8 attempts each. It compared Qwen3.6-35B-A3B with and without the dbt-bench LoRA adapter. Sampling was temperature 0.6, top_p 0.95 and top_k 20, and each model server handled one trial at a time.
 
-The adapter is the Hugging Face repository `lanczos/Qwen3.6-35B-A3B-dbt-bench-LoRA`, which is private for now. Its `scripts/serve_vllm.sh` starts vLLM 0.19.0 and serves the base model as `qwen3.6-35b-a3b-base` and the adapter as `qwen3.6-35b-a3b`. With that server running:
+The adapter is the Hugging Face repository [`lanczos/Qwen3.6-35B-A3B-dbt-bench-LoRA`](https://huggingface.co/lanczos/Qwen3.6-35B-A3B-dbt-bench-LoRA). Its `scripts/serve_vllm.sh` starts vLLM 0.19.0 and serves the base model as `qwen3.6-35b-a3b-base` and the adapter as `qwen3.6-35b-a3b`. With that server running:
 
 ```bash
 for model in qwen3.6-35b-a3b-base qwen3.6-35b-a3b; do
@@ -190,7 +190,7 @@ done
 
 - The two evaluations run one after the other, so the server never has more than one trial. To go faster, run separate servers, each with one evaluation or one `--tasks` subset, and keep one trial per server.
 - On amd64, add `--tasks deb__dbt-customer-risk-scoring,deb__dbt-fix-email-attribution,deb__dbt-fix-multi-touch-attribution`, because the Spider tasks have no amd64 image.
-- Before you compare the two models, check the two attribution tasks for `dbt deps` failures (see [Known issues](#known-issues)).
+- Before you compare the two models, check the two attribution tasks for `dbt deps` failures (see [Known issues](#known-issues)). The comparison on the adapter's model card leaves these two tasks out for that reason.
 
 ## What was tested
 
