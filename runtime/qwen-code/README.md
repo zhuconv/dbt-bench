@@ -6,7 +6,7 @@ Qwen Code 0.26.5, Node 22.23.4 and npm 10.9.9 are fixed for Linux ARM64/glibc. T
 
 ## Build on a Linux ARM64 compute node
 
-Use the patched Python installed by the main README. On a clean checkout, keep caches on SCRATCH (if `.cache/qwen-runtime` already exists, keep its hash-checked contents):
+Use the patched Python installed as in the main README (step 1) or [docs/measurement-workers.md](../../docs/measurement-workers.md). On a clean checkout, keep caches on SCRATCH (if `.cache/qwen-runtime` already exists, keep its hash-checked contents):
 
 ```bash
 runtime_python="$SCRATCH/dbt-bench-runtime/timeout-v2/venv/bin/python"

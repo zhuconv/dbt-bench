@@ -1,152 +1,237 @@
 # DBT Bench
 
-Pinned Harbor + Qwen Code evaluation for ADE-bench, Spider2-DBT and data-eng-bench (DEB), with separate native and audit scores. Licensed under Apache-2.0; see [License](#license).
+DBT Bench measures how well a coding agent completes dbt data-engineering tasks taken from ADE-bench, Spider2-DBT and data-eng-bench (DEB). Each attempt runs in the task's own Apptainer container under Harbor 0.25.0. The Qwen Code 0.26.5 agent works against an OpenAI-compatible model endpoint, and the task's own verifier scores the result: this is the native score. This repository holds the code, the locks, the frozen train/test split and the task manifests. Task archives and container images are downloaded from this repository's GitHub Releases and from GHCR, and each one is checked by SHA256. Licensed under Apache-2.0; see [License](#license).
 
-The original catalog contains **135 tasks**: ADE 16, Spider 55, DEB 64. The current qualified measurement population contains **67 tasks**: ADE 15, Spider 16, DEB 36. This is a candidate count, not 67 completed difficulty measurements or training-ready traces. See `catalog/measurement-tasks.json`. The new train/test split has not been drawn or frozen. Existing splits are retained as history.
+## Which version
 
-**All difficulty measurements and their trajectories are prohibited from training use.** Four independent valid attempts per task are used only for stratification. A success requires native and audit acceptance of the same submission.
+This is **v1**. It has three parts:
 
-## Join as a measurement worker
+- the task versions measured for the v1 release (Release `assets-v1-20261112`);
+- the train/test split frozen on 2026-11-17 ([catalog/README.md](catalog/README.md));
+- the revised next-v1 task versions published with the train package (pre-release `handoff-v1-20261117`).
 
-**Status (2026-11-16): no batch is open.** All 35 batches of this release are finished, so there is nothing to claim right now. [AGENTS.md](AGENTS.md) will say when batches open again.
+Three manifests in [release/manifests/](release/manifests/) name every task version, archive and image:
 
-The repository is public; you need no access from the owner. You need your own Slurm allocation with one H100 80 GB or GH200 per job, and Apptainer. Then:
+| Manifest | Tasks | What it is | Attempts | linux-arm64 images | linux-amd64 images |
+|---|---:|---|---:|---:|---:|
+| `test-v1` | 17 | The test split at its measured versions: 4 ADE, 9 DEB and 4 Spider tasks. **Report scores on this one.** | 4 | 17 | 17 |
+| `eval-test-v1` | 7 | next-v1 versions of 7 test tasks, used in the [LoRA evaluation](#reproduce-the-lora-evaluation) | 8 | 7 | 3 (none for the 4 Spider tasks) |
+| `train-v1` | 49 | The train split at the versions of the train rollout package | 4 | 49 | 35 |
+
+Each task entry gives:
+
+- the archive's URL, size, SHA256, tree hash and native-tests tree hash;
+- the Harbor config template and the native time budgets;
+- for each architecture, the image tag, SIF SHA256 and registry digest, or the reason there is no image.
+
+`scripts/build_manifests.py` regenerates the manifests from public sources; `--check` reports drift.
+
+Never use test tasks, or any trajectory on them, for training. Rollouts on `train-v1` tasks may be used. The v1 difficulty measurements and their trajectories may not, whatever the split.
+
+## Run the test split end to end
+
+### What you need
+
+- Linux on x86_64 or aarch64, with Apptainer 1.4 or later. Unprivileged user namespaces must be enabled, because `bench.py eval` runs Apptainer's `--fakeroot` mode without privileges. An `/etc/subuid` entry is not needed.
+- `git` and [`uv`](https://docs.astral.sh/uv/). uv installs Python 3.13.
+- About 5 GiB of disk:
+  - 1.8 GiB (arm64) or 2.7 GiB (amd64) for the 9 distinct images of the test split;
+  - 0.1 GiB of task archives;
+  - about 1 GiB for the runtime, the Qwen Code bundle and their download caches;
+  - job outputs.
+- Network access from the host:
+  - github.com and ghcr.io for the task archives and images;
+  - registry.npmjs.org, nodejs.org and raw.githubusercontent.com to build the Qwen Code bundle;
+  - hub.getdbt.com while DEB tasks are scored (see [Known issues](#known-issues)).
+
+  The containers share the host's network.
+- An OpenAI-compatible chat completions endpoint with tool calling that the host can reach. You need a GPU only if you serve the model yourself; step 3 gives the measured model and its serving command.
+
+### 1. Install the patched Harbor runtime
 
 ```bash
-gh auth login
 git clone https://github.com/zhuconv/dbt-bench
 cd dbt-bench
+work="$HOME/dbt-bench-work"   # any directory with a few GiB free
+UV_PROJECT_ENVIRONMENT="$work/runtime-base" uv sync --locked --project runtime --python 3.13
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:scripts "$work/runtime-base/bin/python" \
+  scripts/install_release_runtime.py --output "$work/runtime"
+py="$work/runtime/venv/bin/python"
+# x86_64 only: the x64 compatibility edit of the new runtime
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:scripts "$py" scripts/apply_platform_runtime.py --platform linux-amd64
 ```
 
-Start Codex or Claude Code in that directory and tell it: "Read AGENTS.md and work as a dbt-bench measurement worker." The agent does the rest. It forks the repository to your account, because claims and results reach the owner as pull requests from your fork. Then it sets up the runtimes and the model and runs the loop in [AGENTS.md](AGENTS.md).
+The installer does three things:
 
-## Supported environment
+- creates a new Harbor 0.25.0 environment;
+- applies the five reviewed patches listed in `release/runtime-patches.json`;
+- verifies every package file against `release/harbor-package-files.json`. After the x86_64 edit, the reference is `release/harbor-amd64-package-files.json` instead.
 
-The tested deployment is TACC Vista GH200, Linux aarch64, Apptainer 1.4.1, Slurm, Harbor 0.25.0 and Qwen Code 0.26.5. The model is Qwen3.6-35B-A3B at the revision in `inference/qwen3.6-35b-a3b.json`; vLLM 0.19.0 and its dependencies are locked separately. Docker remains the benchmark reference backend; the current measurement release uses the reviewed Apptainer images. The owner also accepts H100 Linux x86_64 results as equivalent to ARM64 without a cross-architecture equivalence study. The amd64 images are built from the same recipes by GitHub Actions, passed a CPU reference smoke, and are registered with their digests in `images/platform-images.json`; no H100 GPU run has been made yet. Other backends remain outside this measurement release.
+`bench.py eval` refuses to run with any other Harbor.
 
-On the 64K-page aarch64 kernels used for this release, Qwen Code's bundled ripgrep cannot start, so the agent's search tool fell back to the client's built-in grep in every measured attempt; see `docs/experiment-protocol.md` section 3.
+### 2. Build the Qwen Code bundle
 
-Run installations, agents, containers and inference on compute nodes. Use login nodes only for short Slurm commands. Obtain your own allocation membership; no project credential is required for the public model or DuckDB warehouse. Optional provider/registry credentials belong in your environment, never this repository.
+The bundle is Qwen Code 0.26.5 with Node 22.23.4 and npm 10.9.9. It is not redistributed, because it carries LGPL binaries. Build it from the locked sources; the builders check every file against the locks.
 
-## Install the two locked runtimes
-
-Use `uv` on a compute node. Keep large caches and environments on SCRATCH:
+On x86_64:
 
 ```bash
-export UV_CACHE_DIR="$SCRATCH/dbt-bench-cache/uv"
-export UV_PROJECT_ENVIRONMENT="$SCRATCH/dbt-bench-runtime/base"
-uv sync --locked --project runtime --python 3.13
-PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:scripts   "$UV_PROJECT_ENVIRONMENT/bin/python" scripts/install_release_runtime.py   --output "$SCRATCH/dbt-bench-runtime/timeout-v2"
-unset UV_PROJECT_ENVIRONMENT
-UV_PROJECT_ENVIRONMENT="$SCRATCH/dbt-bench-inference"   uv sync --locked --project inference --python 3.12
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:scripts "$py" scripts/build_qwen_platform.py \
+  --cache "$work/qwen-cache" --output "$work/qwen"
+bundle="$work/qwen/bundle.json"
 ```
 
-The installer creates a new runtime, applies exact preimage/postimage patches, and verifies all 515 Harbor package files. It will not overwrite a sealed runtime. The host interpreter path is a deployment coordinate; the package contents and dependency locks remain fixed. The original inference lock is aarch64-specific. x86 workers use `inference/x86_64/uv.lock`; see [H100 setup](docs/h100-worker.md). Both keep vLLM 0.19.0 and matching shared dependency versions.
+On aarch64, follow [runtime/qwen-code/README.md](runtime/qwen-code/README.md), then set `bundle` to the `bundle.json` it produces.
 
-## Configure and acquire external assets
+### 3. Serve a model
+
+Any OpenAI-compatible endpoint works. The measured model is Qwen/Qwen3.6-35B-A3B at revision `995ad96eacd98c81ed38be0c5b274b04031597b0`. In the measurement, vLLM 0.19.0 served it on one GH200 with the arguments in `inference/qwen3.6-35b-a3b.json`:
 
 ```bash
-cp configs/local.example.toml configs/local.toml
-export DBT_BENCH_LOCAL_CONFIG="$PWD/configs/local.toml"
+vllm serve Qwen/Qwen3.6-35B-A3B --revision 995ad96eacd98c81ed38be0c5b274b04031597b0 \
+  --served-model-name qwen3.6-35b-a3b --host 127.0.0.1 --port 8000 \
+  --dtype bfloat16 --max-model-len 131072 --gpu-memory-utilization 0.90 --max-num-seqs 1 \
+  --language-model-only --enable-auto-tool-choice --tool-call-parser qwen3_coder \
+  --reasoning-parser qwen3 --enable-prefix-caching --enable-log-requests --generation-config vllm \
+  --override-generation-config '{"temperature": 0.6, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 0.0, "repetition_penalty": 1.0}'
 ```
 
-Fill your allocation, artifact/cache locations, patched Python, vLLM executable, model snapshot, Qwen bundle and CUDA toolchain. These fields only control deployment coordinates. Model settings, seeds, concurrency, attempts and native budgets come from locked protocol files.
+- **Locked vLLM environments:** `inference/` for aarch64 and `inference/x86_64/` for x86_64. Install one with `UV_PROJECT_ENVIRONMENT=<dir> uv sync --locked --project inference --python 3.12`, using `--project inference/x86_64` on x86_64.
+- **Build tools:** vLLM builds some kernels at start-up, so it needs a CUDA 12 toolkit in `CUDA_HOME` and a C/C++ compiler.
+- **Seed:** each measured batch also passed its own `--seed` (`server_seed` in `release/batches.json`).
+- **Concurrency:** `--max-num-seqs 1` serves one request at a time, as in the measurement.
+- **H100:** nobody has tested whether these arguments fit an 80 GB H100 ([docs/h100-worker.md](docs/h100-worker.md)).
 
-`release/assets.json` lists **171 external objects**: 33 SIF images, 67 prepared task trees, 67 qualification records, and 4 Qwen Code bundle files. The images are published on GHCR. The task trees and the qualification records are attachments to the `assets-v1-20261112` GitHub Release. The Qwen Code bundle is not redistributed; build it yourself as described below. The 67 qualification records are evidence indexes, not a complete audit bundle. The published bytes are exactly the measured ones, so historical build paths inside them were left in place. See [the publication review](docs/asset-publication.md).
-
-Images use one package, `ghcr.io/zhuconv/dbt-bench-images`, with a distinct tag `v1-linux-arm64-<full SIF SHA256>` for each image. Pull and verify an image as follows (replace the digest with the selected image's `sha256` from `release/assets.json`):
+### 4. Check everything without a model
 
 ```bash
-image_sha256='<64 hexadecimal characters from release/assets.json>'
-image_path="$SCRATCH/dbt-bench-assets/image-${image_sha256}.sif"
-mkdir -p "$(dirname "$image_path")"
-apptainer pull "$image_path" "oras://ghcr.io/zhuconv/dbt-bench-images:v1-linux-arm64-${image_sha256}"
-printf '%s  %s\n' "$image_sha256" "$image_path" | sha256sum --check --strict
+export OPENAI_API_KEY=local-no-auth   # the endpoint's key; any non-empty value if it has none
+"$py" scripts/bench.py eval --manifest test-v1 --dry-run \
+  --base-url http://127.0.0.1:8000/v1 --model qwen3.6-35b-a3b --qwen-bundle "$bundle" \
+  --assets "$work/assets" --output "$work/test-v1-qwen3.6"
 ```
 
-The SIF SHA256 is the image identity; the OCI manifest digest is a different value and is not used for verification. Task archives and the qualification index archive are attachments to the `assets-v1-20261112` Release. Check both the downloaded archive SHA256 and the extracted task/file hashes; commands are in [asset acquisition](docs/artifacts.md). Create the private JSON `asset_map` named in local config, mapping each asset ID to its verified local file/directory. Missing assets remain blocking errors.
+The dry run does the following:
 
-The Qwen Code bundle (Qwen Code 0.26.5, Node 22.23.4 and npm 10.9.9 for Linux ARM64) is not redistributed. Follow the [locked rebuild commands](runtime/qwen-code/README.md) using npm, Node and pinned NVM downloads. Two independent npm installations must match all 1,608 native package files. The builder normalizes the reviewed permissions and requires the complete archive, inventory and installer to match their original hashes. Set `qwen_bundle` to your new `bundle.json`; preparation records its actual manifest hash after verifying the unchanged payloads. The manifest and execution identity may differ because of local provenance. [CPU verification and merge limits](docs/qwen-bundle-rebuild.md) explain the distinction.
+- downloads and verifies the 17 task archives;
+- points each task at its local image path;
+- renders the 68 Harbor configs and has Harbor validate them;
+- confirms on GHCR that every image tag still holds the recorded SIF.
 
-For the public model, `scripts/prefetch_smoke_model.py` downloads the exact pinned revision and checks every file against HF metadata. The full expected inventory is also in `release/model-files.json`. Set `model_snapshot` to the verified snapshot path. No model request is sent during download.
+It pulls no image and sends no model request. `warnings_for_a_real_run` in its output lists anything that would stop a real run. `--arch` defaults to the host's architecture.
 
-## Prepare and run one assigned batch
-
-Distributed workers take batches from the shared ledger and publish results as described in [AGENTS.md](AGENTS.md). The steps below run one batch.
-
-The 35 prepared 24h batch declarations are in `release/batches.json`. They cover 64 still-unstarted tasks; the two completed ADE pilots and repeat-purchase recovery are intentionally excluded. Coordinate whole-batch ownership with the experiment owner **before** running to prevent duplicate attempts. Do not select batches based on model outcomes.
-
-Use the patched Python specified in local config for every command below:
+To check the containers and verifiers without a model, run Harbor's oracle agent. It applies each task's reference solution, needs no endpoint, and every task should score 1. The amd64 images were checked this way when they were built.
 
 ```bash
-export PYTHONPATH="$PWD/src:$PWD/scripts"
-export PYTHONDONTWRITEBYTECODE=1
-runtime_python="$SCRATCH/dbt-bench-runtime/timeout-v2/venv/bin/python"
-batch_dir="$SCRATCH/dbt-bench-storage/artifacts/my-assigned-batch-01"
-"$runtime_python" scripts/bench.py prepare --batch-id batch-01 --output "$batch_dir"
-"$runtime_python" scripts/bench.py check --batch "$batch_dir"
-"$runtime_python" scripts/bench.py sbatch-command --batch "$batch_dir" --test-only
-"$runtime_python" scripts/bench.py sbatch-command --batch "$batch_dir"
+"$py" scripts/bench.py eval --manifest test-v1 --agent oracle --attempts 1 \
+  --assets "$work/assets" --output "$work/test-v1-oracle"
 ```
 
-The last two commands **print** commands. Execute the test-only command on login1 first, and submit the printed non-test command only after authorization. From a compute node use `timeout 60 ssh login1 'cd /your/release; sbatch ...' < /dev/null`; do not use `BatchMode=yes`. The wrapper launches one model service, then native `harbor run -c` jobs sequentially; Harbor owns every clean trial. No extra smoke generation or automatic model retry is added.
-
-Task relocation changes only the declared image coordinate in `task.toml`; the canonical and relocated hashes are recorded and parsed semantic content is checked. Native test bytes, instructions, frozen dbt packages, collect commands and reference assets are preserved. Local configuration is sealed into the new execution identity. It does not impersonate the historical run identity.
-
-## Check results
+### 5. Run the evaluation
 
 ```bash
-"$runtime_python" scripts/bench.py inspect --batch "$batch_dir" > result-index.json
+export OPENAI_API_KEY=...   # your endpoint's key
+"$py" scripts/bench.py eval --manifest test-v1 \
+  --base-url http://127.0.0.1:8000/v1 --model qwen3.6-35b-a3b --qwen-bundle "$bundle" \
+  --assets "$work/assets" --output "$work/test-v1-qwen3.6"
 ```
 
-The index retains raw reward maps, exceptions and missing slots; audit and joint success remain `null` until the same captured submission is audited. Raw Qwen/Harbor records and pre-verifier captures remain under each member's `jobs/` directory. `launch-result.json` describes execution completion, **not** audit success. Review `interruption.json` before assigning failure or replacement slots. Never restart a used output directory.
+- **Model name:** pass `--model` exactly as `GET <base-url>/models` lists the served name. The run checks this first, and Qwen Code receives the name unchanged.
+- **What runs:** the images are pulled and their SHA256 checked. Then `harbor run` runs each task and attempt in turn, 17 tasks × 4 attempts.
+- **Time:** each attempt is bounded by the task's native agent budget (10 to 67 minutes) plus its verifier budget. All 68 attempts together are bounded by about 85 hours.
+- **What differs from the measured configs:** only the endpoint, the model name, the API key variable, the attempt count and paths. Sampling, budgets, retries and Qwen Code's settings are those of the task's template.
+- **Interrupting:** stop it at any time and run the same command again. Finished attempts are kept, and an unfinished one starts over. An output directory that holds a different evaluation is refused.
+- **Subsets:** `--tasks KEY,KEY` or `--tasks @FILE` runs a subset; `--attempts N` changes the attempt count.
 
-Qualified task checkers are included under `validation/`; full contracts, expected outputs, qualification evidence and immutable audit request specifications are external assets. The historical audit/reconcile scripts require those exact artifacts. The release does not synthesize missing audit receipts or reinterpret native successes as joint successes. Export each finalized task, publish through the maintained worker tool, and let the owner import merged results for central audit as below.
+### 6. Read the score
 
-## Export a finalized task and import accepted results
+The run prints a table and writes `summary.json` in the output directory:
 
-Use the same code checkout that prepared the batch. A task is finalized when its `launch-result.json` records `finalization_status=recorded_after_cleanup`, not merely when the file first appears. Export does not run a model or score the submission:
+- **Native reward** of an attempt: the task's own verifier result (`verifier/reward.txt`, Harbor's `verifier_result.rewards`). It is 1 if all the task's tests pass and 0 otherwise.
+- **`score.mean_reward`**: the mean native reward over all planned attempts (68 for `test-v1`). An attempt that ended without a reward counts as 0. Report this number, together with the manifest name and the attempt count.
+- `score.task_mean_reward` is the mean of the per-task means. `trials_finished` and `complete` tell whether every attempt ran.
+- **Per-attempt records:** each attempt has a status, a reward, Harbor's exception type if there was one, and the path of its `result.json`. Each trial directory keeps Qwen Code's logs and trajectory under `agent/` and the verifier output under `verifier/`.
+
+The published experiment also audited each submission independently. There, a success needed native and audit acceptance of the same submission. The audit needs private material, so `bench.py eval` reports native scores only, and they are not comparable with the experiment's joint scores.
+
+An attempt that failed for an environment reason, not because of the agent, also scores 0. Check `exception` in `summary.json` and the attempt's `verifier/test-stdout.txt`. To repeat such an attempt, delete its `runs/<task>--<version>/jobs/attempt-NN` directory and run the same command again. Never repeat an attempt because of its score.
+
+## Known issues
+
+- **DEB tasks need network access while they are scored.**
+  - Their verifier runs `dbt deps` (see the task's `tests/test_outputs.py`), which resolves dbt packages on hub.getdbt.com. The measured runs had network access.
+  - In one evaluation whose containers could not reach hub.getdbt.com, `deb__dbt-fix-email-attribution` and `deb__dbt-fix-multi-touch-attribution` failed to install their packages in almost every attempt. They scored 0 whatever the agent did.
+  - Before you compare scores, check those attempts' `verifier/test-stdout.txt` for a failed `dbt deps`, such as an error resolving hub.getdbt.com.
+- **Fixed client settings.** The templates have Qwen Code request `max_tokens` 32768, temperature 0.6 and top_p 0.95, with a 131072-token context window. Every request also carries `chat_template_kwargs: {"enable_thinking": true}`. These settings are part of the protocol and stay the same for other models. An endpoint that rejects these fields, or has a smaller context window, will fail unless you put a proxy in front of it.
+- **ripgrep on 64K-page kernels.** The measurement ran on 64K-page aarch64 kernels, where Qwen Code's bundled ripgrep cannot start. In every measured attempt, the agent's search tool fell back to Qwen Code's built-in grep (see section 3 of `docs/experiment-protocol.md`). On 4K-page kernels, including x86_64, ripgrep works, so the agent's tools differ from the measurement.
+- **Architectures.**
+  - All measurements ran on linux-arm64 (GH200).
+  - The amd64 images were rebuilt from the same recipes, and each passed a reference-solution check when it was built. No model has been evaluated on amd64.
+  - `eval-test-v1` has no amd64 image for its 4 Spider tasks. Its 3 DEB tasks share one DEB image, whose amd64 build has never run those task versions.
+- **Apptainer's fakeroot command.**
+  - Without an `/etc/subuid` entry, Apptainer's `--fakeroot` mode also uses the host's `fakeroot` command when one is installed. That command's daemon remembers file types by inode.
+  - Harbor deletes staging files on the host while a container runs. Later uploads whose files reuse those inodes then fail inside the container, and Harbor reports `AddTestsDirError`.
+  - `bench.py eval` therefore sets `APPTAINER_IGNORE_FAKEROOT_COMMAND=1`, which keeps only the root-mapped user namespace. Set the variable to `false` to keep the fakeroot command.
+- **Native scores only.** See [Read the score](#6-read-the-score).
+
+## Reproduce the LoRA evaluation
+
+The LoRA evaluation ran on the 7 tasks of `eval-test-v1`, 8 attempts each. It compared Qwen3.6-35B-A3B with and without the dbt-bench LoRA adapter. Sampling was temperature 0.6, top_p 0.95 and top_k 20, and each model server handled one trial at a time.
+
+The adapter is the Hugging Face repository `lanczos/Qwen3.6-35B-A3B-dbt-bench-LoRA`, which is private for now. Its `scripts/serve_vllm.sh` starts vLLM 0.19.0 and serves the base model as `qwen3.6-35b-a3b-base` and the adapter as `qwen3.6-35b-a3b`. With that server running:
 
 ```bash
-"$runtime_python" scripts/bench.py export \
-  --batch "$SCRATCH/dbt-bench-runs/batch-01" \
-  --task deb__dbt-calculate-running-balance \
-  --output "$SCRATCH/dbt-bench-exports/batch-01-running-balance"
+for model in qwen3.6-35b-a3b-base qwen3.6-35b-a3b; do
+  "$py" scripts/bench.py eval --manifest eval-test-v1 \
+    --base-url http://127.0.0.1:8000/v1 --model "$model" --qwen-bundle "$bundle" \
+    --assets "$work/assets" --output "$work/eval-test-v1-$model"
+done
 ```
 
-The new directory contains `summary.json`, a `.tar.gz` raw archive and `export-receipt.json`. The summary has all 4 slots, raw reward maps, exceptions, durations, submission hashes, and code/image/model/runtime/Qwen/platform identities. The archive retains the full task member (native jobs, Qwen logs, trajectories, pre-verifier submission captures, native verifier output), batch launch/server metadata, task and runtime proofs, and a per-file inventory. Missing captures stay missing; audit and joint success remain null. Ambiguous duplicate/unfinished trial mappings are rejected for owner review. Pre-export historical executions without the new prepared code/image identity need an explicit owner adapter; this command never relabels them.
+- The two evaluations run one after the other, so the server never has more than one trial. To go faster, run separate servers, each with one evaluation or one `--tasks` subset, and keep one trial per server.
+- On amd64, add `--tasks deb__dbt-customer-risk-scoring,deb__dbt-fix-email-attribution,deb__dbt-fix-multi-touch-attribution`, because the Spider tasks have no amd64 image.
+- Before you compare the two models, check the two attribution tasks for `dbt deps` failures (see [Known issues](#known-issues)).
 
-Then use the maintained coordination tool:
+## What was tested
 
-```bash
-python scripts/worker.py publish batch-01 deb__dbt-calculate-running-balance \
-  "$SCRATCH/dbt-bench-exports/batch-01-running-balance/summary.json" \
-  "$SCRATCH/dbt-bench-exports/batch-01-running-balance/batch-01--deb__dbt-calculate-running-balance.tar.gz"
-```
+`bench.py eval` and the manifests were checked on 2026-12-01. The host was an x86_64 machine without a GPU, running Apptainer 1.4.1 unprivileged, and the runtime and the bundle were built with the commands above. These checks ran:
 
-The owner imports only accepted upstream main, after merging and fetching:
+- `--dry-run` of all 17 `test-v1` tasks, once for linux-amd64 and once for linux-arm64. Each run validated 68 configs and confirmed 17 image tags on GHCR.
+- `--dry-run` of `eval-test-v1` and `train-v1` on every architecture that has their images.
+- The oracle agent on `ade__ade-bench-ana-eng003` (linux-amd64). The image was pulled and verified, and the task scored 1.
+- Qwen Code on the same task against a stub endpoint that answers every request with a short text:
+  - the bundle installed in the container;
+  - the endpoint received the served model name and the API key;
+  - the verifier scored 0.
+- The unit tests in `tests/test_eval.py` and `tests/test_manifests.py`. They include a full run against local stand-ins for the Release, GHCR, the endpoint and Harbor.
 
-```bash
-git -C "$DBT_BENCH_LEDGER" fetch upstream main
-"$runtime_python" scripts/bench.py import --ledger "$DBT_BENCH_LEDGER" \
-  --remote upstream --output "$SCRATCH/dbt-bench-central/imported-v1"
-```
+Not done: a run with a real model or on a GPU, any run on an aarch64 host, executing any DEB or Spider task, or a complete evaluation. The measured results in this repository come from the measurement workflow in [docs/measurement-workers.md](docs/measurement-workers.md), not from `bench.py eval`.
 
-Import reads committed main blobs, never unmerged worktree JSON. It verifies the owner's repository URL, accepted claim, archive size/SHA256, safe extraction and file inventory, task/data/native-verifier hashes, exact config/budgets/model/sampling/seed, Qwen payload locks, approved platform image/runtime, and slot ownership. An identical repeat import verifies retained evidence and is idempotent; changed or duplicate slots fail. Each imported task retains immutable raw files, an acceptance receipt and a companion path map. `trials.jsonl` provides local trial paths to central submission extraction, audit and reconciliation; it does not fill audit/validity decisions. The full qualification evidence remains an owner-side audit prerequisite. [Import policy](docs/qwen-bundle-rebuild.md) preserves separate original execution IDs. Measurement data must never enter training.
+## Repository layout
 
-## amd64 images and H100 workers
+- `scripts/bench.py`: the entry point. Its `eval` subcommand runs evaluations and is implemented in `scripts/eval_tools.py`. Measurement workers use `prepare`, `check`, `sbatch-command`, `inspect`, `export` and `import`.
+- `release/manifests/`: the task manifests, and the Harbor config templates of the next-v1 and train tasks. `scripts/build_manifests.py` writes them.
+- `catalog/`: the task catalog, the measurement population and the frozen split ([catalog/README.md](catalog/README.md)).
+- `runtime/`, `inference/`, `patches/`: the locks for Harbor, Qwen Code and vLLM, and the reviewed Harbor and task patches.
+- `images/`: build recipes of the images ([images/README.md](images/README.md)).
+- `validation/`, `ledger/`, `configs/`: the qualification checkers, the measurement ledger and the protocol files.
+- `docs/`: protocol and decisions. [measurement-workers.md](docs/measurement-workers.md) covers the measurement, and [artifacts.md](docs/artifacts.md) covers fetching assets by hand.
+- `archive/`: superseded scripts and phase-era documents ([archive/README.md](archive/README.md)).
 
-See [image recipes](images/README.md) and [H100 setup](docs/h100-worker.md). Both architectures use the same Docker base recipe with architecture-specific digests under a fixed upstream index. The task layer retains the exact initial task data and frozen dependencies. The 33 amd64 images were built by the `build-images` workflow ([run 43359761397](https://github.com/zhuconv/dbt-bench/actions/runs/43359761397), commit `93ce3f1`). Each passed the CPU reference smoke (the task's oracle solution, native verifier reward 1) and a Qwen Code 0.26.5 CLI check inside the image, run with Harbor's container flags. They are on GHCR as `v1-linux-amd64-<SIF SHA256>`, and `images/platform-images.json` records each SIF SHA256 and registry digest. `python scripts/worker.py assets <batch> ...` downloads and verifies the images and task trees of a batch; `worker.py run` does it by itself.
+## Measurement workers
+
+The v1 difficulty measurement ran in batches claimed through the shared ledger. All 35 batches finished on 2026-11-15, and no batch is open. The worker instructions are in [docs/measurement-workers.md](docs/measurement-workers.md) and [AGENTS.md](AGENTS.md).
 
 ## CPU regression checks
 
 ```bash
-PYTHONPATH=src:scripts "$runtime_python" -m unittest   tests.test_release_portability tests.test_comparison tests.test_validation   tests.test_reporting tests.test_training_purpose_exclusion   tests.test_runtime_timeout_v2 tests.test_runtime_patch_chain   tests.test_result_transfer tests.test_platform_support -v
+PYTHONPATH=src:scripts "$py" -m unittest tests.test_eval tests.test_manifests tests.test_frozen_split \
+  tests.test_release_portability tests.test_comparison tests.test_validation \
+  tests.test_reporting tests.test_training_purpose_exclusion tests.test_runtime_timeout_v2 \
+  tests.test_runtime_patch_chain tests.test_result_transfer tests.test_platform_support -v
 ```
 
-These checks use small fixtures and do not count as benchmark runs. Older task-specific tests/scripts may additionally require the external qualification archive; source is retained for review and reuse. The release's portable GPU path has CPU preparation/equivalence coverage, but no new GPU run was launched from this export. The active experiment's separate runtime GPU validation is tracked independently.
-
-See [experiment protocol](docs/experiment-protocol.md), [release scope](docs/release-scope.md), and [asset acquisition](docs/artifacts.md).
+These checks use small fixtures and do not count as benchmark runs. `tests.test_platform_support` has one known failure: `test_architecture_guard_and_no_implicit_x86_image` still expects that no amd64 image is registered. Older task-specific tests and scripts may also need the external qualification archive; their source is kept for review and reuse. See the [experiment protocol](docs/experiment-protocol.md), the [release scope](docs/release-scope.md) and [asset acquisition](docs/artifacts.md).
 
 ## License
 
