@@ -1,0 +1,116 @@
+{
+  "agent_setup_timeout_multiplier": null,
+  "agent_timeout_multiplier": null,
+  "agents": [
+    {
+      "base_url": "${MODEL_ENDPOINT}",
+      "concurrency_group": null,
+      "env": {
+        "DB_TYPE": "duckdb"
+      },
+      "extra_allowed_hosts": [],
+      "import_path": null,
+      "kwargs": {
+        "config": {
+          "model": {
+            "enableOpenAILogging": true,
+            "generationConfig": {
+              "contextWindowSize": 131072,
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": true
+                }
+              },
+              "samplingParams": {
+                "max_tokens": 32768,
+                "temperature": 0.6,
+                "top_p": 0.95
+              }
+            },
+            "openAILoggingDir": "/logs/agent/openai-requests"
+          }
+        },
+        "installation_bundle": "${QWEN_BUNDLE_MANIFEST}",
+        "installation_bundle_sha256": "${QWEN_BUNDLE_MANIFEST_SHA256}",
+        "version": "0.26.5"
+      },
+      "load_trajectory": null,
+      "max_timeout_sec": null,
+      "mcp_servers": [],
+      "model_api_format": null,
+      "model_api_key_name": "OPENAI_API_KEY",
+      "model_name": "openai/qwen3.6-35b-a3b",
+      "n_concurrent": null,
+      "name": "qwen-coder",
+      "override_setup_timeout_sec": null,
+      "override_timeout_sec": null,
+      "resume_trajectory": false,
+      "skills": [],
+      "skip_model_parsing": false
+    }
+  ],
+  "artifacts": [
+    {
+      "destination": "difficulty-submission",
+      "exclude": [],
+      "service": null,
+      "source": "/tmp/dbt-bench-difficulty-submission"
+    }
+  ],
+  "datasets": [],
+  "debug": false,
+  "environment": {
+    "cpu_enforcement_policy": "auto",
+    "delete": true,
+    "env": {
+      "DB_TYPE": "duckdb"
+    },
+    "extra_allowed_hosts": [],
+    "extra_docker_compose": [],
+    "force_build": false,
+    "import_path": null,
+    "kwargs": {
+      "singularity_no_mount": "home,tmp,cwd,hostfs,bind-paths"
+    },
+    "memory_enforcement_policy": "auto",
+    "mounts": null,
+    "override_cpus": null,
+    "override_gpus": null,
+    "override_memory_mb": null,
+    "override_storage_mb": null,
+    "override_tpu": null,
+    "stream": false,
+    "type": "singularity"
+  },
+  "environment_build_timeout_multiplier": null,
+  "extra_instruction_paths": [],
+  "extra_instructions": [],
+  "install_only": false,
+  "job_name": "deb__dbt-customer-churn-early-warning",
+  "jobs_dir": "${RESULT_ROOT}/deb__dbt-customer-churn-early-warning",
+  "metrics": [],
+  "n_attempts": 4,
+  "n_concurrent_trials": 1,
+  "quiet": false,
+  "retry": {
+    "max_retries": 0
+  },
+  "skip_credential_checks": false,
+  "source_jobs": [],
+  "tasks": [
+    {
+      "path": "${TASK_ROOT}/deb__dbt-customer-churn-early-warning"
+    }
+  ],
+  "timeout_multiplier": 1.0,
+  "user_agent": null,
+  "verifier": {
+    "disable": false,
+    "env": {
+      "DB_TYPE": "duckdb"
+    },
+    "max_timeout_sec": null,
+    "override_timeout_sec": null
+  },
+  "verifier_timeout_multiplier": null
+}

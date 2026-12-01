@@ -19,7 +19,13 @@ class Platforms(unittest.TestCase):
         row=io.read_json(ROOT/'catalog/measurement-tasks.json')['tasks'][0]
         arm=image_identity(row,{'platform':'linux-arm64'},ROOT)
         self.assertTrue(arm['oci_digest'].startswith('sha256:'))
-        with self.assertRaisesRegex(ValueError,'published'):image_identity(row,{'platform':'linux-amd64'},ROOT)
+        # amd64 resolves only to its own registered image, never to the arm64 one
+        x64=image_identity(row,{'platform':'linux-amd64'},ROOT)
+        self.assertEqual((x64['canonical_asset'],x64['platform']),(arm['canonical_asset'],'linux-amd64'))
+        self.assertTrue(x64['oci_digest'].startswith('sha256:'))
+        self.assertNotEqual(x64['oci_digest'],arm['oci_digest']);self.assertNotEqual(x64['sif_sha256'],arm['sif_sha256'])
+        unregistered=dict(row,image_asset='image-without-amd64-build')
+        with self.assertRaisesRegex(ValueError,'published'):image_identity(unregistered,{'platform':'linux-amd64'},ROOT)
 
     def test_runtime_patch_changes_only_manifest_platform_gate(self):
         before=io.read_json(ROOT/'release/harbor-package-files.json');after=io.read_json(ROOT/'release/harbor-amd64-package-files.json')

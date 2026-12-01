@@ -6,7 +6,7 @@ The 2026-11-12 user decision accepts H100 amd64 and Vista ARM64 results as equiv
 
 Use an x86_64 compute host with Apptainer 1.4+, Python 3.13 for Harbor, Python 3.12 for inference, an NVIDIA driver compatible with CUDA 12.8 wheels, and sufficient local storage. A practical host reservation is at least 128 GiB RAM and one exclusively assigned H100 80 GB. This runner requires Slurm; it is not a bare-metal process scheduler. CUDA compiler paths and Slurm allocation/partition/GRES are local settings, not Vista requirements. The amd64 example requests exactly one GPU with `slurm_gres="gpu:1"`; set the local GPU type if required.
 
-Install the base/patched Harbor runtime using the README command, then apply the separately versioned x64 manifest compatibility edit to that **new local runtime**:
+Install the base/patched Harbor runtime using the command in [measurement-workers.md](measurement-workers.md), then apply the separately versioned x64 manifest compatibility edit to that **new local runtime**:
 
 ```bash
 runtime_python="$SCRATCH/dbt-bench-runtime/timeout-v2/venv/bin/python"
@@ -38,4 +38,4 @@ The x64 lock and bundle assembly were first CPU checked on ARM. On 2026-11-12 Gi
 - built the 33 amd64 images, ran `scripts/smoke_image.py` on each (oracle solution, native verifier reward 1), installed the x64 Qwen Code bundle inside each image with Harbor's container flags, and checked `node`, `npm` and `qwen` versions (`build-images` workflow); the images are published and registered in `images/platform-images.json`;
 - installed the x86 inference lock with `uv sync --locked` and imported vLLM 0.19.0 and Torch 2.10.0+cu128 (`check-x64-inference` workflow, no GPU).
 
-No H100 inference service has been started yet: the first batch on a new server is that check. Workers follow the unchanged ledger claim/check loop and README preparation/export commands. Local failures are preserved and returned to the owner; workers never rerun slots themselves.
+No H100 inference service has been started yet: the first batch on a new server is that check. Workers follow the unchanged ledger claim/check loop and the preparation/export commands in [measurement-workers.md](measurement-workers.md). Local failures are preserved and returned to the owner; workers never rerun slots themselves.

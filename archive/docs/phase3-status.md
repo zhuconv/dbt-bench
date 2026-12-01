@@ -9,19 +9,19 @@
 33 个直接一致、4 个未评分列存在差异、15 个补题面版本、9 个按用户要求排除；
 另保留 Xero001 不兼容结论，共 62 条阶段三账目。外部试点不是正式验证证书。
 
-当前状态以 [阶段三采样策略](../catalog/phase3-current.json) 指向的不可变文件为准。
+当前状态以 [阶段三采样策略](../../catalog/phase3-current.json) 指向的不可变文件为准。
 初始策略 `train-phase3-v00` 从原 17 题中移出 Cart Recovery、Trust Risk、
 DQ Macro Enforcement、Xero001，剩 13 题。每 10 个正式复现任务完成审查后冻结一版，
 最终不足 10 题一起冻结。待冻结的审查不会提前计入当前可采样数量。
 
 15 个补题面版本的完整运行路径、补丁与内容 hash 记录于
-[任务版本](../catalog/phase3-task-versions.json)。Hive001 和 ADE F1010-medium
+[任务版本](../../catalog/phase3-task-versions.json)。Hive001 和 ADE F1010-medium
 明确标记为按 gold 做法修正的版本。生产任务保留原生 tests，不携带验证用提交、
 观察脚本或模型请求配置。
 
 Airbnb005 单独增加了按依赖 lock 构建的 Harbor 通信服务层。前后初始化业务文件、
 业务 Python 与依赖已实际比较一致；原镜像和原绑定保留。
-[运行环境版本](../catalog/phase3-environment-versions.json) 记录新的生产路径。
+[运行环境版本](../../catalog/phase3-environment-versions.json) 记录新的生产路径。
 
 共享入口如下，使用已锁定的运行环境。所有批量输出必须放在 `$SCRATCH`。
 
@@ -93,7 +93,7 @@ Apptainer 下层目录删除导致的安装失败保留为独立 trial，修订�
 target/log 路径，不篡改原始 0 分，也不计作 SQL 语义失败。
 
 2026-11-08 已完成本阶段审查，最终冻结版为
-[train-phase3-v06](../catalog/pools/train-phase3-v06/manifest.json)。六次冻结分别新增
+[train-phase3-v06](../../catalog/pools/train-phase3-v06/manifest.json)。六次冻结分别新增
 10、10、10、10、10、2 题，共 52/52 题；另有按用户要求排除的 9 题和维持原结论的
 Xero001，共 62 条完整账目。全部 test 候选保持原值，278 个受保护的旧文件 hash 未变。
 
@@ -131,13 +131,13 @@ verifier 仍判 weak，补充 audit 不改变此结论。audit 为 47 validated�
 全部阶段三 Harbor 执行累计 61 个结束批次、349 条终态 trial，包含保留的安装失败、
 诊断和反例，不等同于 349 个成功正例。没有仍在运行的阶段三批次。
 
-[最终报告](../artifacts/validation/phase3-review-v1/root-control-v1/reports/train-phase3-v06/summary.json)
-和 [逐题表](../artifacts/validation/phase3-review-v1/root-control-v1/reports/train-phase3-v06/tasks.csv)
+[最终报告](../../artifacts/validation/phase3-review-v1/root-control-v1/reports/train-phase3-v06/summary.json)
+和 [逐题表](../../artifacts/validation/phase3-review-v1/root-control-v1/reports/train-phase3-v06/tasks.csv)
 包含每题原生/audit 结论、未检查列差异、候选分数、生产版本和证据引用。
-[交付状态](../validation/phase3-delivery-status.json) 单独保存本阶段结果，不覆盖旧交付状态。
+[交付状态](../../validation/phase3-delivery-status.json) 单独保存本阶段结果，不覆盖旧交付状态。
 
 公共代码 **440 项测试全部通过**，对应 199 个源文件的测试快照 hash 与最终代码一致。
-[测试日志与快照](../artifacts/validation/phase3-review-v1/root-control-v1/tests-phase3-v5/source-manifest.json)
+[测试日志与快照](../../artifacts/validation/phase3-review-v1/root-control-v1/tests-phase3-v5/source-manifest.json)
 包含候选分数伪造、缺失/重复阶段、checker 替换、证据漂移、test 过滤及无模型运行限制的回归。
 三来源及 Airbnb005 服务层共四份真实配置已通过锁定 Harbor 的 task/config loader；
 只生成配置，没有启动模型实验。本阶段模型请求为 0，未执行新的真实 Qwen 模型 smoke；

@@ -4210,7 +4210,7 @@
     "manifest": "release/upload-manifest.json",
     "privacy_and_license_review": "docs/asset-publication.md",
     "release_tag": "assets-v1-20261112",
-    "status": "prepared_not_uploaded"
+    "status": "published"
   },
   "qwen_bundle": {
     "archive": "qwen-archive-9eecdb60bdf465e83a588542136231c2f30f68e84ea222176f8ca71d3053a120",

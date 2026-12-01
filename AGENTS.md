@@ -36,7 +36,7 @@ Status (2026-11-16): **no batch is open.**
    export DBT_BENCH_LEDGER="$HOME/dbt-bench-ledger"
    export DBT_BENCH_WORKER="<github-user>-<host>"            # letters, digits, . _ - only
    ```
-3. In your working checkout, follow README.md:
+3. In your working checkout, follow [docs/measurement-workers.md](docs/measurement-workers.md):
    - install the runtimes;
    - fill in `configs/local.toml`, including `platform` and `asset_map`;
    - build the Qwen Code bundle;
@@ -75,12 +75,12 @@ The steps below are what `run` does. You can also run them by hand. Commands are
    - If two workers race for one batch, the lower PR number keeps it, and the tool closes the other PR and tries the next batch.
 2. **Fetch its assets, then prepare and check the batch.**
    - `worker.py assets B --asset-map <asset_map from configs/local.toml> --dest <download dir>` downloads the batch's task trees and images for this machine, checks every SHA256 and updates `asset_map`.
-   - Then prepare and check the batch as in README.md ("Prepare and run one assigned batch").
+   - Then prepare and check the batch as in docs/measurement-workers.md ("Prepare and run one assigned batch").
 3. **Check before submitting:** run `worker.py check B` right before you submit. If it reports a conflict, do not submit; go back to step 1.
 4. **Submit the job**, then run `worker.py heartbeat B --state queued --slurm-job ID`.
 5. **When the job starts**, run `worker.py heartbeat B --state running`. Repeat it at least every 2 hours while the job runs; a running claim expires after 6 hours without one.
 6. **Publish each task as soon as it finishes**, that is, as soon as its `launch-result.json` appears:
-   - export it with `scripts/bench.py export` (see README.md);
+   - export it with `scripts/bench.py export` (see docs/measurement-workers.md);
    - then run `worker.py publish B TASK summary.json RAW_ARCHIVE`.
 
    The raw archive goes to the `raw-v1` release of your fork, and the summary is pushed to your PR. A task's results are written once.
