@@ -1,0 +1,472 @@
+{
+  "all_task_split_counts": {
+    "test": 34,
+    "train": 101
+  },
+  "assignments": {
+    "ade__ade-bench-airbnb005": "train",
+    "ade__ade-bench-airbnb007": "train",
+    "ade__ade-bench-ana-eng003": "test",
+    "ade__ade-bench-ana-eng004": "test",
+    "ade__ade-bench-ana-eng005": "test",
+    "ade__ade-bench-ana-eng006": "test",
+    "ade__ade-bench-f1002": "train",
+    "ade__ade-bench-f1003": "train",
+    "ade__ade-bench-f1003-hard": "train",
+    "ade__ade-bench-f1009": "train",
+    "ade__ade-bench-f1010": "train",
+    "ade__ade-bench-f1010-medium": "train",
+    "ade__ade-bench-f1011": "train",
+    "ade__ade-bench-intercom001": "train",
+    "ade__ade-bench-intercom002": "train",
+    "ade__ade-bench-intercom003": "train",
+    "deb__dbt-abc-classification": "train",
+    "deb__dbt-basket-composition-analysis": "train",
+    "deb__dbt-calculate-running-balance": "train",
+    "deb__dbt-channel-attribution-analysis": "train",
+    "deb__dbt-consolidate": "train",
+    "deb__dbt-coupon-effectiveness": "test",
+    "deb__dbt-customer-acquisition-channel-performance": "train",
+    "deb__dbt-customer-churn-cohorts": "train",
+    "deb__dbt-customer-churn-early-warning": "train",
+    "deb__dbt-customer-cltv-forecasting": "train",
+    "deb__dbt-customer-cohort-retention": "train",
+    "deb__dbt-customer-cross-sell-insights": "train",
+    "deb__dbt-customer-geographic": "train",
+    "deb__dbt-customer-lifetime-value": "train",
+    "deb__dbt-customer-ltv-fix": "train",
+    "deb__dbt-customer-order-analytics": "train",
+    "deb__dbt-customer-risk-scoring": "test",
+    "deb__dbt-daily-order-summary": "train",
+    "deb__dbt-dq-macro-enforcement": "test",
+    "deb__dbt-exchange-rate-settlement-date": "train",
+    "deb__dbt-fix-cac-payback-waterfall": "train",
+    "deb__dbt-fix-email-attribution": "test",
+    "deb__dbt-fix-marketing-attribution": "test",
+    "deb__dbt-fix-multi-touch-attribution": "test",
+    "deb__dbt-fix-paid-search-attribution": "test",
+    "deb__dbt-fix-repeat-purchase-cohort-revenue": "train",
+    "deb__dbt-fraud-detection-model": "train",
+    "deb__dbt-fulfillment-sla": "train",
+    "deb__dbt-gl-reconciliation": "train",
+    "deb__dbt-harbor-marketing-mix-model": "train",
+    "deb__dbt-harbor-product-affinity": "train",
+    "deb__dbt-harbor-warehouse-capacity": "train",
+    "deb__dbt-hr-analytics": "train",
+    "deb__dbt-inventory-analysis": "test",
+    "deb__dbt-inventory-stockout-risk": "train",
+    "deb__dbt-loyalty-points-analysis": "train",
+    "deb__dbt-monthly-channel-revenue": "train",
+    "deb__dbt-multicurrency-lifo": "train",
+    "deb__dbt-order-fulfillment-analytics": "train",
+    "deb__dbt-order-fulfillment-metrics": "train",
+    "deb__dbt-order-interval-metrics": "train",
+    "deb__dbt-order-reconciliation": "test",
+    "deb__dbt-payment-fraud-analysis": "train",
+    "deb__dbt-price-elasticity": "train",
+    "deb__dbt-product-affinity": "train",
+    "deb__dbt-product-category-analytics": "train",
+    "deb__dbt-product-performance-metrics": "train",
+    "deb__dbt-product-return-rate-analysis": "test",
+    "deb__dbt-product-sales-velocity": "train",
+    "deb__dbt-retail-task-01-channel-revenue": "train",
+    "deb__dbt-retail-task-04-market-roi": "train",
+    "deb__dbt-retail-task-07-cart-recovery": "train",
+    "deb__dbt-retail-task-10-trust-risk": "train",
+    "deb__dbt-rfm-customer-segmentation": "train",
+    "deb__dbt-rfm-customer-segmentation-2": "train",
+    "deb__dbt-rfm-customer-tiering": "train",
+    "deb__dbt-sales-funnel-analysis": "test",
+    "deb__dbt-session-attribution": "train",
+    "deb__dbt-supplier-payment-optimization": "test",
+    "deb__dbt-supplier-scorecard": "train",
+    "deb__dbt-test-orders-filter": "train",
+    "deb__dbt-three-way-matching": "test",
+    "deb__dbt-web-session-analytics": "train",
+    "deb__dbt-weekly-sales-growth": "train",
+    "spider2__activity001": "train",
+    "spider2__airbnb001": "train",
+    "spider2__airbnb002": "train",
+    "spider2__airport001": "train",
+    "spider2__analytics_engineering001": "test",
+    "spider2__app_reporting001": "train",
+    "spider2__app_reporting002": "train",
+    "spider2__apple_store001": "train",
+    "spider2__asana001": "test",
+    "spider2__asset001": "train",
+    "spider2__atp_tour001": "train",
+    "spider2__f1001": "train",
+    "spider2__f1002": "train",
+    "spider2__flicks001": "train",
+    "spider2__google_play001": "train",
+    "spider2__google_play002": "train",
+    "spider2__greenhouse001": "train",
+    "spider2__hive001": "train",
+    "spider2__hubspot001": "test",
+    "spider2__intercom001": "train",
+    "spider2__inzight001": "train",
+    "spider2__jira001": "train",
+    "spider2__lever001": "train",
+    "spider2__marketo001": "test",
+    "spider2__maturity001": "train",
+    "spider2__movie_recomm001": "train",
+    "spider2__nba001": "test",
+    "spider2__netflix001": "train",
+    "spider2__pendo001": "train",
+    "spider2__playbook002": "test",
+    "spider2__provider001": "train",
+    "spider2__qualtrics001": "test",
+    "spider2__quickbooks001": "train",
+    "spider2__quickbooks002": "train",
+    "spider2__recharge001": "test",
+    "spider2__recharge002": "test",
+    "spider2__reddit001": "test",
+    "spider2__sap001": "train",
+    "spider2__scd001": "train",
+    "spider2__shopify001": "test",
+    "spider2__shopify002": "test",
+    "spider2__shopify_holistic_reporting001": "test",
+    "spider2__social_media001": "test",
+    "spider2__synthea001": "train",
+    "spider2__tickit001": "test",
+    "spider2__tickit002": "test",
+    "spider2__tpch001": "train",
+    "spider2__tpch002": "train",
+    "spider2__twilio001": "test",
+    "spider2__workday001": "train",
+    "spider2__workday002": "train",
+    "spider2__xero001": "train",
+    "spider2__xero_new001": "train",
+    "spider2__xero_new002": "train",
+    "spider2__zuora001": "train"
+  },
+  "candidate_count": 66,
+  "candidate_ids_hash": "ca3e2e4dbc0ee33fcc7b33f78b17255f0b3cf7c29545405c5dacaee9603dfd7b",
+  "candidate_pool": {
+    "path": "catalog/populations/difficulty-population-v3-s2-20261117.json",
+    "sha256": "aef57ca6a6becc006f1f4df633ab7213ef535b98c09cf2b57bde07b2f9cfac40"
+  },
+  "candidate_split_counts": {
+    "test": 17,
+    "train": 49
+  },
+  "groups": {
+    "deb-basket-composition-analysis": [
+      "deb__dbt-basket-composition-analysis"
+    ],
+    "deb-calculate-running-balance": [
+      "deb__dbt-calculate-running-balance"
+    ],
+    "deb-consolidate": [
+      "deb__dbt-consolidate"
+    ],
+    "deb-coupon-effectiveness": [
+      "deb__dbt-coupon-effectiveness"
+    ],
+    "deb-customer-channel-acquisition": [
+      "deb__dbt-channel-attribution-analysis",
+      "deb__dbt-customer-acquisition-channel-performance"
+    ],
+    "deb-customer-geographic": [
+      "deb__dbt-customer-geographic"
+    ],
+    "deb-customer-risk-scoring": [
+      "deb__dbt-customer-risk-scoring"
+    ],
+    "deb-customer-value-retention": [
+      "deb__dbt-customer-churn-cohorts",
+      "deb__dbt-customer-churn-early-warning",
+      "deb__dbt-customer-cltv-forecasting",
+      "deb__dbt-customer-cohort-retention",
+      "deb__dbt-customer-lifetime-value",
+      "deb__dbt-customer-ltv-fix",
+      "deb__dbt-customer-order-analytics",
+      "deb__dbt-fix-repeat-purchase-cohort-revenue",
+      "deb__dbt-order-interval-metrics",
+      "deb__dbt-rfm-customer-segmentation",
+      "deb__dbt-rfm-customer-segmentation-2",
+      "deb__dbt-rfm-customer-tiering"
+    ],
+    "deb-daily-order-summary": [
+      "deb__dbt-daily-order-summary"
+    ],
+    "deb-dq-macro-enforcement": [
+      "deb__dbt-dq-macro-enforcement"
+    ],
+    "deb-exchange-rate-settlement-date": [
+      "deb__dbt-exchange-rate-settlement-date"
+    ],
+    "deb-fraud-analysis": [
+      "deb__dbt-fraud-detection-model",
+      "deb__dbt-payment-fraud-analysis"
+    ],
+    "deb-fulfillment-performance": [
+      "deb__dbt-fulfillment-sla",
+      "deb__dbt-order-fulfillment-analytics",
+      "deb__dbt-order-fulfillment-metrics"
+    ],
+    "deb-ga4-attribution": [
+      "deb__dbt-fix-email-attribution",
+      "deb__dbt-fix-marketing-attribution",
+      "deb__dbt-fix-multi-touch-attribution",
+      "deb__dbt-fix-paid-search-attribution"
+    ],
+    "deb-gl-reconciliation": [
+      "deb__dbt-gl-reconciliation"
+    ],
+    "deb-harbor-marketing-mix-model": [
+      "deb__dbt-harbor-marketing-mix-model"
+    ],
+    "deb-harbor-warehouse-capacity": [
+      "deb__dbt-harbor-warehouse-capacity"
+    ],
+    "deb-hr-analytics": [
+      "deb__dbt-hr-analytics"
+    ],
+    "deb-inventory-analysis": [
+      "deb__dbt-inventory-analysis"
+    ],
+    "deb-inventory-stockout-risk": [
+      "deb__dbt-inventory-stockout-risk"
+    ],
+    "deb-loyalty-points-analysis": [
+      "deb__dbt-loyalty-points-analysis"
+    ],
+    "deb-marketing-payback": [
+      "deb__dbt-fix-cac-payback-waterfall",
+      "deb__dbt-retail-task-04-market-roi"
+    ],
+    "deb-monthly-channel-revenue": [
+      "deb__dbt-monthly-channel-revenue",
+      "deb__dbt-retail-task-01-channel-revenue"
+    ],
+    "deb-multicurrency-lifo": [
+      "deb__dbt-multicurrency-lifo"
+    ],
+    "deb-order-reconciliation": [
+      "deb__dbt-order-reconciliation"
+    ],
+    "deb-price-elasticity": [
+      "deb__dbt-price-elasticity"
+    ],
+    "deb-product-affinity": [
+      "deb__dbt-customer-cross-sell-insights",
+      "deb__dbt-harbor-product-affinity",
+      "deb__dbt-product-affinity"
+    ],
+    "deb-product-category-analytics": [
+      "deb__dbt-product-category-analytics"
+    ],
+    "deb-product-return-rate-analysis": [
+      "deb__dbt-product-return-rate-analysis"
+    ],
+    "deb-product-sales-scorecards": [
+      "deb__dbt-abc-classification",
+      "deb__dbt-product-performance-metrics",
+      "deb__dbt-product-sales-velocity"
+    ],
+    "deb-retail-task-07-cart-recovery": [
+      "deb__dbt-retail-task-07-cart-recovery"
+    ],
+    "deb-retail-task-10-trust-risk": [
+      "deb__dbt-retail-task-10-trust-risk"
+    ],
+    "deb-sales-funnel-analysis": [
+      "deb__dbt-sales-funnel-analysis"
+    ],
+    "deb-session-attribution": [
+      "deb__dbt-session-attribution"
+    ],
+    "deb-supplier-payment-optimization": [
+      "deb__dbt-supplier-payment-optimization"
+    ],
+    "deb-supplier-scorecard": [
+      "deb__dbt-supplier-scorecard"
+    ],
+    "deb-test-orders-filter": [
+      "deb__dbt-test-orders-filter"
+    ],
+    "deb-three-way-matching": [
+      "deb__dbt-three-way-matching"
+    ],
+    "deb-web-session-analytics": [
+      "deb__dbt-web-session-analytics"
+    ],
+    "deb-weekly-sales-growth": [
+      "deb__dbt-weekly-sales-growth"
+    ],
+    "shared-airbnb-project": [
+      "ade__ade-bench-airbnb005",
+      "ade__ade-bench-airbnb007",
+      "spider2__airbnb001",
+      "spider2__airbnb002"
+    ],
+    "shared-f1-project": [
+      "ade__ade-bench-f1002",
+      "ade__ade-bench-f1003",
+      "ade__ade-bench-f1003-hard",
+      "ade__ade-bench-f1009",
+      "ade__ade-bench-f1010",
+      "ade__ade-bench-f1010-medium",
+      "ade__ade-bench-f1011",
+      "spider2__f1001",
+      "spider2__f1002"
+    ],
+    "shared-intercom-project": [
+      "ade__ade-bench-intercom001",
+      "ade__ade-bench-intercom002",
+      "ade__ade-bench-intercom003",
+      "spider2__intercom001"
+    ],
+    "shared-northwind-analytics-engineering-project": [
+      "ade__ade-bench-ana-eng003",
+      "ade__ade-bench-ana-eng004",
+      "ade__ade-bench-ana-eng005",
+      "ade__ade-bench-ana-eng006",
+      "spider2__analytics_engineering001"
+    ],
+    "spider-activity001": [
+      "spider2__activity001"
+    ],
+    "spider-airport001": [
+      "spider2__airport001"
+    ],
+    "spider-app-store-reporting": [
+      "spider2__app_reporting001",
+      "spider2__app_reporting002",
+      "spider2__apple_store001",
+      "spider2__google_play001",
+      "spider2__google_play002"
+    ],
+    "spider-asana001": [
+      "spider2__asana001"
+    ],
+    "spider-asset001": [
+      "spider2__asset001"
+    ],
+    "spider-atp_tour001": [
+      "spider2__atp_tour001"
+    ],
+    "spider-flicks001": [
+      "spider2__flicks001"
+    ],
+    "spider-greenhouse001": [
+      "spider2__greenhouse001"
+    ],
+    "spider-hive001": [
+      "spider2__hive001"
+    ],
+    "spider-hubspot001": [
+      "spider2__hubspot001"
+    ],
+    "spider-inzight001": [
+      "spider2__inzight001"
+    ],
+    "spider-jira001": [
+      "spider2__jira001"
+    ],
+    "spider-lever001": [
+      "spider2__lever001"
+    ],
+    "spider-marketo001": [
+      "spider2__marketo001"
+    ],
+    "spider-maturity001": [
+      "spider2__maturity001"
+    ],
+    "spider-nba001": [
+      "spider2__nba001"
+    ],
+    "spider-netflix-prompt-reuse": [
+      "spider2__movie_recomm001",
+      "spider2__netflix001"
+    ],
+    "spider-pendo001": [
+      "spider2__pendo001"
+    ],
+    "spider-playbook002": [
+      "spider2__playbook002"
+    ],
+    "spider-provider001": [
+      "spider2__provider001"
+    ],
+    "spider-qualtrics001": [
+      "spider2__qualtrics001"
+    ],
+    "spider-quickbooks": [
+      "spider2__quickbooks001",
+      "spider2__quickbooks002"
+    ],
+    "spider-recharge": [
+      "spider2__recharge001",
+      "spider2__recharge002"
+    ],
+    "spider-reddit001": [
+      "spider2__reddit001"
+    ],
+    "spider-sap001": [
+      "spider2__sap001"
+    ],
+    "spider-scd001": [
+      "spider2__scd001"
+    ],
+    "spider-shopify": [
+      "spider2__shopify001",
+      "spider2__shopify002",
+      "spider2__shopify_holistic_reporting001"
+    ],
+    "spider-social_media001": [
+      "spider2__social_media001"
+    ],
+    "spider-synthea001": [
+      "spider2__synthea001"
+    ],
+    "spider-tickit": [
+      "spider2__tickit001",
+      "spider2__tickit002"
+    ],
+    "spider-tpch": [
+      "spider2__tpch001",
+      "spider2__tpch002"
+    ],
+    "spider-twilio001": [
+      "spider2__twilio001"
+    ],
+    "spider-workday": [
+      "spider2__workday001",
+      "spider2__workday002"
+    ],
+    "spider-xero": [
+      "spider2__xero001",
+      "spider2__xero_new001",
+      "spider2__xero_new002"
+    ],
+    "spider-zuora001": [
+      "spider2__zuora001"
+    ]
+  },
+  "hash": "475c705a17e83553a0369a1b9a94ca4f845e78c36e2605fce3f1cdd4dc9635ff",
+  "measurement_trajectories_training_prohibited": true,
+  "previous_catalog": {
+    "path": "catalog/history/pre-s2-freeze-20261117/tasks.jsonl",
+    "sha256": "661c93038ad0cac07a39f1cc0a12c53436c05fd50af561123e3fd4a86c1aab5e"
+  },
+  "previous_split": {
+    "path": "catalog/history/pre-s2-freeze-20261117/splits.json",
+    "sha256": "b92e6c8b717ed9df954eaeb62cfaac0297241c6f1565a12b0ffd0ccfb7d7faf3"
+  },
+  "random_seed": 2026110801,
+  "rationale": "User-approved S2, unchanged seed 2026110801 / 10000 draws / family-V1; exact S2final match.",
+  "review": {
+    "path": "catalog/reviews/s2-frozen-20261117/freeze.json",
+    "sha256": "42944c7cc66e70cd5ee443b5977c3cdb69773ef13d0437fa91b4d1ac8fde77ab"
+  },
+  "rules": {
+    "path": "configs/difficulty-v1/split-rules-v2.json",
+    "sha256": "d18076aa1f2f4d2c38e6d1ce093089b275dc584105128530e5f1d3b2a515863c"
+  },
+  "schema_version": 1,
+  "selected_draw_index_zero_based": 1830,
+  "status": "reviewed_frozen",
+  "version": "v3-s2-frozen-2026-11-17"
+}
