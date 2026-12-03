@@ -1,239 +1,347 @@
-# DBT Bench
+# DBT Bench v2
 
-DBT Bench measures how well a coding agent completes dbt data-engineering tasks taken from ADE-bench, Spider2-DBT and data-eng-bench (DEB). Each attempt runs in the task's own Apptainer container under Harbor 0.25.0. The Qwen Code 0.26.5 agent works against an OpenAI-compatible model endpoint, and the task's own verifier scores the result: this is the native score. This repository holds the code, the locks, the frozen train/test split and the task manifests. Task archives and container images are downloaded from this repository's GitHub Releases and from GHCR, and each one is checked by SHA256. Licensed under Apache-2.0; see [License](#license).
+DBT Bench v2 is a set of 97 tasks for coding agents. Each asks the agent to write or fix dbt models over a DuckDB
+database. The tasks are revised from three public benchmarks:
+
+| Source | Tasks | Train | Test |
+|---|---|---|---|
+| Spider2-DBT | 30 | 20 | 10 |
+| ADE-bench | 16 | 12 | 4 |
+| DEB (data-eng-bench) | 51 | 41 | 10 |
+| **Total** | **97** | **73** | **24** |
+
+96 tasks are public. The 97th, activity001 from Spider2-DBT, is a separate GPL-3.0 component. Its archive holds the
+GPL-3.0 text and the component's notice at its root, the text is also on the Release beside the archive, and
+[`components/gpl-3.0/`](components/gpl-3.0/) holds it with a README that names the archive and repeats the notice.
+
+This release starts from 133 of the 236 tasks in the three upstream benchmarks:
+- 55 of Spider2-DBT's 68;
+- 14 of ADE-bench's 65, all tagged `model-creation` or `analysis` (16 with the variants f1003-hard and
+  f1010-medium);
+- the 64 DEB tasks whose task.toml category is `analytics`.
+
+The other 103 (13 from Spider2-DBT, 51 from ADE-bench, 39 from DEB) were not reviewed for this release. Leaving them
+out says nothing about their quality.
+
+We reviewed each of these tasks and fixed its instruction, expected outputs or reference solution where needed. Tasks we found
+broken, or whose data has no usable license, are left out ([`DATA-NOTICE.md`](DATA-NOTICE.md), "Not in this
+release"). The release is mostly about writing new dbt models, plus seven DEB tasks that fix a broken or wrong model.
+It has none of the upstream tasks on refactoring, incremental models and snapshots, or project upkeep. Each task's
+`release/changes/<key>/CHANGES.md` lists our changes and why; a task's key is its source and name, such as
+`deb__dbt-consolidate`. The `evidence/` paths and sha256 hashes cited in `CHANGES.md` name our internal records,
+which are not part of the release. [`release/changes/REPLACED-REFERENCES.md`](release/changes/REPLACED-REFERENCES.md)
+lists every task whose reference solution or expected outputs we replaced, with what was wrong with the original.
+
+Scores here are not comparable with v1's or with the upstream benchmarks' scores: the tasks changed, and the reward
+adds a layer of checks.
 
 ## Which version
 
-This is **v1**. It has three parts:
+This is **v2**, the current version. It follows v1's form:
+- one archive per task, on the GitHub Release
+  [`assets-v2-20261203`](https://github.com/zhuconv/dbt-bench/releases/tag/assets-v2-20261203);
+- manifests per split, [`release/manifests/test-v2.json`](release/manifests/test-v2.json) and
+  [`train-v2.json`](release/manifests/train-v2.json);
+- images in `ghcr.io/zhuconv/dbt-bench-images`: Docker images for x86_64, and SIF files, pulled with ORAS, for
+  aarch64.
 
-- the task versions measured for the v1 release (Release `assets-v1-20261112`);
-- the train/test split frozen on 2026-11-17 ([catalog/README.md](catalog/README.md));
-- the revised next-v1 task versions published with the train package (pre-release `handoff-v1-20261117`).
+The first version, DBT Bench v1, is described in [docs/README-v1.md](docs/README-v1.md), and its task archives are on
+the Release [`assets-v1-20261112`](https://github.com/zhuconv/dbt-bench/releases/tag/assets-v1-20261112).
 
-Three manifests in [release/manifests/](release/manifests/) name every task version, archive and image:
+## Scoring
 
-| Manifest | Tasks | What it is | Attempts | linux-arm64 images | linux-amd64 images |
-|---|---:|---|---:|---:|---:|
-| `test-v1` | 17 | The test split at its measured versions: 4 ADE, 9 DEB and 4 Spider tasks. **Report scores on this one.** | 4 | 17 | 17 |
-| `eval-test-v1` | 7 | next-v1 versions of 7 test tasks, used in the [LoRA evaluation](#reproduce-the-lora-evaluation) | 8 | 7 | 3 (none for the 4 Spider tasks) |
-| `train-v1` | 49 | The train split at the versions of the train rollout package | 4 | 49 | 35 |
+Each task scores 0 or 1. It scores 1 only when the task's own tests (native) **and** our added verifier layer both
+pass. Anything else scores 0, including a verifier error or a timeout.
 
-Each task entry gives:
+After the agent finishes, `tests/test.sh` runs the native tests unchanged, then the added layer. The added layer:
+- puts the agent's project files back as they were before the native tests ran;
+- checks that dbt, its installed packages and, where a task pins the date, the clock are as shipped;
+- resets the database to its start state and rebuilds the agent's dbt project, so every required table must be
+  built by its own model in the project;
+- checks that the input tables are unchanged;
+- compares each required table with expected rows fixed before the run, by SQL type, with per-column tolerances;
+- runs a task's own checks where its instruction states a rule, such as a row order or a profile setting.
 
-- the archive's URL, size, SHA256, tree hash and native-tests tree hash;
-- the Harbor config template and the native time budgets;
-- for each architecture, the image tag, SIF SHA256 and registry digest, or the reason there is no image.
+`/logs/verifier/next-v2.json` gives each check's result and reason. Next to it, `native-reward.txt` keeps the
+native result.
 
-`scripts/build_manifests.py` regenerates the manifests from public sources; `--check` reports drift.
+**Time limits.**
+- **Agent:** each task keeps the upstream time limit and resources in `task.toml`.
+- **Verifier:** the limit is split into two fixed shares, one for the native tests and one for the added layer.
+  Each share is at least three times the time we measured on one CPU, and the two shares fit in the limit with at
+  least 10 s to spare. Running out of either share scores 0.
+- **Changed limits:** two verifier limits were raised so that both shares fit: dbt-price-elasticity's, from 3000
+  to 3600 s, and ade-bench-airbnb007's, from 300 to 500 s. No other limit or resource changed: agent time limits,
+  CPUs, memory, storage and build timeouts are as in the tasks we started from.
 
-Never use test tasks, or any trajectory on them, for training. Rollouts on `train-v1` tasks may be used. The v1 difficulty measurements and their trajectories may not, whatever the split.
+## How to run
 
-## Run the test split end to end
+Each task is a [Harbor](https://github.com/harbor-framework/harbor) task directory: `task.toml`, `instruction.md`,
+`environment/`, `tests/` and `solution/`.
 
-### What you need
+**Where things are.** Paths are relative to this repository's root.
+- The tasks ship as per-task archives on the Release `assets-v2-20261203`, named `<key>--<version>.tar.gz`.
+  Each holds the task directory `<key>/`: extract it and use `<key>/` as the task directory. activity001's archive
+  also holds `spider2__activity001--GPL-3.0.txt` and its notice, `spider2__activity001--NOTICE.txt`, at its root.
+- [`release/manifests/test-v2.json`](release/manifests/test-v2.json) and
+  [`train-v2.json`](release/manifests/train-v2.json) list every task with its archive (URL, size, sha256 and tree
+  hash), its images per architecture, its time limits, its job configs and its `CHANGES.md`.
+- [`release/task-lists-v2.md`](release/task-lists-v2.md) and [`task-lists-v2.json`](release/task-lists-v2.json) list
+  the 97 tasks with their benchmark, split, dataset, data license, archive sha256 and tree sha256.
+- The job configs are [`release/jobs/job-docker.json`](release/jobs/job-docker.json) and
+  [`release/jobs/job-apptainer.json`](release/jobs/job-apptainer.json).
+- The deploy tool is [`scripts/deploy_task.py`](scripts/deploy_task.py).
+- The images index is [`release/images-index.json`](release/images-index.json). For each env_id it gives the x86_64
+  image's published name, image id and registry digest, and the aarch64 SIF's file name and sha256.
+- Each task's `CHANGES.md` is `release/changes/<key>/CHANGES.md`, and the replaced references are in
+  [`release/changes/REPLACED-REFERENCES.md`](release/changes/REPLACED-REFERENCES.md).
 
-- Linux on x86_64 or aarch64, with Apptainer 1.4 or later. Unprivileged user namespaces must be enabled, because `bench.py eval` runs Apptainer's `--fakeroot` mode without privileges. An `/etc/subuid` entry is not needed.
-- `git` and [`uv`](https://docs.astral.sh/uv/). uv installs Python 3.13.
-- About 5 GiB of disk:
-  - 1.8 GiB (arm64) or 2.7 GiB (amd64) for the 9 distinct images of the test split;
-  - 0.1 GiB of task archives;
-  - about 1 GiB for the runtime, the Qwen Code bundle and their download caches;
-  - job outputs.
-- Network access from the host:
-  - github.com and ghcr.io for the task archives and images;
-  - registry.npmjs.org, nodejs.org and raw.githubusercontent.com to build the Qwen Code bundle;
-  - hub.getdbt.com while DEB tasks are scored (see [Known issues](#known-issues)).
+What you need:
+- **Harbor 0.25.0.** The release pins it, with its dependencies, in [`runtime/pyproject.toml`](runtime/pyproject.toml)
+  and [`runtime/uv.lock`](runtime/uv.lock). They need Python 3.12 or 3.13. Install it with uv: `uv sync --frozen` in
+  `runtime/`. Harbor is then in `runtime/.venv`.
+- **Python 3.11 or later** for `scripts/deploy_task.py`, which uses only the standard library.
+- **The images.** Each task runs in one of 51 prebuilt images: 46 of the 51 DEB tasks share the DEB base image, and
+  the other 51 tasks use their own task or family image. The images are public in
+  `ghcr.io/zhuconv/dbt-bench-images`, and pulling them needs no login; the manifests give each task's tags. Each
+  image has one form per architecture:
+  - x86_64: a Docker image tagged `v2-linux-amd64-<image id>`. The 64 hex digits are the image id, that is the
+    image's config digest, which Docker reports as the image id with its classic image store. With the containerd
+    image store, Docker reports the manifest digest instead, which the images index and the manifests give as
+    `registry_digest`; `scripts/deploy_task.py` accepts either. The images are 341-835 MB each to pull, about 2 GB
+    for all 51, since they share layers.
+  - aarch64: a SIF file, pulled with ORAS and tagged `v2-linux-arm64-<sha256>`, where the 64 hex digits are the
+    file's sha256. The files are 215-370 MB each, about 12 GB in all.
 
-  The containers share the host's network.
-- An OpenAI-compatible chat completions endpoint with tool calling that the host can reach. You need a GPU only if you serve the model yourself; step 3 gives the measured model and its serving command.
+**Deploy the tasks.** A task's `task.toml` names its image by env_id: `docker_image = "<env_id>"`.
+`scripts/deploy_task.py` copies a task and sets the copy's `docker_image` to the image for your backend, which it
+reads from an images index such as `release/images-index.json`:
 
-### 1. Install the patched Harbor runtime
-
-```bash
-git clone https://github.com/zhuconv/dbt-bench
-cd dbt-bench
-work="$HOME/dbt-bench-work"   # any directory with a few GiB free
-UV_PROJECT_ENVIRONMENT="$work/runtime-base" uv sync --locked --project runtime --python 3.13
-PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:scripts "$work/runtime-base/bin/python" \
-  scripts/install_release_runtime.py --output "$work/runtime"
-py="$work/runtime/venv/bin/python"
-# x86_64 only: the x64 compatibility edit of the new runtime
-PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:scripts "$py" scripts/apply_platform_runtime.py --platform linux-amd64
+```json
+{"<env_id>": {"family": "<family>",
+              "x86_64": {"ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-<id>", "image_id": "sha256:<id>",
+                         "registry_digest": "sha256:<digest>"},
+              "aarch64": {"path": "image-<sha256>.sif", "sha256": "<sha256>"}}}
 ```
 
-The installer does three things:
+On Docker it checks that the image's id is the index's `image_id` or `registry_digest`, and by default it sets
+`network_mode = "no-network"`, which turns on Harbor's egress control for the task. Harbor still lets an agent reach
+its own inference host when it can tell which one that is, and a job config can allow more hosts with
+`extra_allowed_hosts`. On Apptainer the image is the SIF file at the entry's `path`, read from the index file's folder
+when the path is relative, and the tool checks its sha256 when the index gives one. Nothing else in the copy changes.
 
-- creates a new Harbor 0.25.0 environment;
-- applies the five reviewed patches listed in `release/runtime-patches.json`;
-- verifies every package file against `release/harbor-package-files.json`. After the x86_64 edit, the reference is `release/harbor-amd64-package-files.json` instead.
+**Run a job.** Work in a folder of your own; below, `$repo` is your checkout of this repository. Deploy the tasks
+into `tasks/` there. The job configs read the tasks from `tasks/` (`"datasets": [{"path": "tasks"}]`) and write
+their results to `jobs/`, both in the folder Harbor runs in. Both configs:
+- set `DB_TYPE=duckdb` for the environment, the agents and the verifier. DuckDB is the only database the tasks use.
+- keep `timeout_multiplier` at 1.0, because the verifier's two shares are fixed in `tests/test.sh`.
+- run each task once, with no retries.
+- run Harbor's `oracle` and `nop` agents. To run your own agent, replace them with Harbor agent entries (name, model
+  and the rest, as Harbor documents them), and keep `"env": {"DB_TYPE": "duckdb"}` in each.
 
-`bench.py eval` refuses to run with any other Harbor.
+No task step needs the network: the dbt packages are installed in the images.
 
-### 2. Build the Qwen Code bundle
+### x86_64: Docker
 
-The bundle is Qwen Code 0.26.5 with Node 22.23.4 and npm 10.9.9. It is not redistributed, because it carries LGPL binaries. Build it from the locked sources; the builders check every file against the locks.
-
-On x86_64:
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:scripts "$py" scripts/build_qwen_platform.py \
-  --cache "$work/qwen-cache" --output "$work/qwen"
-bundle="$work/qwen/bundle.json"
-```
-
-On aarch64, follow [runtime/qwen-code/README.md](runtime/qwen-code/README.md), then set `bundle` to the `bundle.json` it produces.
-
-### 3. Serve a model
-
-Any OpenAI-compatible endpoint works. The measured model is Qwen/Qwen3.6-35B-A3B at revision `995ad96eacd98c81ed38be0c5b274b04031597b0`. In the measurement, vLLM 0.19.0 served it on one GH200 with the arguments in `inference/qwen3.6-35b-a3b.json`:
+Pull the images, deploy each task and run the job. The first command pulls all 51 images; for some tasks only, run
+`docker pull` on each one's x86_64 `ref`, from the manifests or the images index.
 
 ```bash
-vllm serve Qwen/Qwen3.6-35B-A3B --revision 995ad96eacd98c81ed38be0c5b274b04031597b0 \
-  --served-model-name qwen3.6-35b-a3b --host 127.0.0.1 --port 8000 \
-  --dtype bfloat16 --max-model-len 131072 --gpu-memory-utilization 0.90 --max-num-seqs 1 \
-  --language-model-only --enable-auto-tool-choice --tool-call-parser qwen3_coder \
-  --reasoning-parser qwen3 --enable-prefix-caching --enable-log-requests --generation-config vllm \
-  --override-generation-config '{"temperature": 0.6, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "presence_penalty": 0.0, "repetition_penalty": 1.0}'
+python3 -c 'import json,sys; print("\n".join(e["x86_64"]["ref"] for e in json.load(sys.stdin).values()))' \
+  < "$repo/release/images-index.json" | xargs -n1 docker pull
+python3 "$repo/scripts/deploy_task.py" --backend docker --network no-network --tree <key> --dest tasks/<key> \
+  --index "$repo/release/images-index.json"
+"$repo/runtime/.venv/bin/harbor" run -c "$repo/release/jobs/job-docker.json"
 ```
 
-- **Locked vLLM environments:** `inference/` for aarch64 and `inference/x86_64/` for x86_64. Install one with `UV_PROJECT_ENVIRONMENT=<dir> uv sync --locked --project inference --python 3.12`, using `--project inference/x86_64` on x86_64.
-- **Build tools:** vLLM builds some kernels at start-up, so it needs a CUDA 12 toolkit in `CUDA_HOME` and a C/C++ compiler.
-- **Seed:** each measured batch also passed its own `--seed` (`server_seed` in `release/batches.json`).
-- **Concurrency:** `--max-num-seqs 1` serves one request at a time, as in the measurement.
-- **H100:** nobody has tested whether these arguments fit an 80 GB H100 ([docs/h100-worker.md](docs/h100-worker.md)).
+`job-docker.json` uses Harbor's `docker` environment and removes each trial's containers afterwards
+(`"delete": true`). It runs two trials at a time. That was our machine's container limit, not a task need: each
+trial runs two containers, the task's and Harbor's egress sidecar.
 
-### 4. Check everything without a model
+We ran `job-docker.json` as shipped on all 97 tasks with Harbor's oracle and nop agents, on Docker with no network,
+with Harbor as installed (no patches). Every oracle scored 1 and every nop 0, over 194 trials.
 
-```bash
-export OPENAI_API_KEY=local-no-auth   # the endpoint's key; any non-empty value if it has none
-"$py" scripts/bench.py eval --manifest test-v1 --dry-run \
-  --base-url http://127.0.0.1:8000/v1 --model qwen3.6-35b-a3b --qwen-bundle "$bundle" \
-  --assets "$work/assets" --output "$work/test-v1-qwen3.6"
+### aarch64: Apptainer
+
+What you need, besides the above:
+- **Apptainer with `--fakeroot`**, which needs unprivileged user namespaces. DEB tasks copy their start state into
+  `/app` when the container starts (`environment/files/setup.sh`, which Harbor runs first). Without fakeroot the
+  copy fails and the error names the fix.
+- **`APPTAINER_IGNORE_FAKEROOT_COMMAND=1`** where a host `fakeroot` command is installed. Otherwise Apptainer uses
+  that command, and Harbor fails to stage the tests.
+- **`singularity` on `PATH`:** Harbor calls it, and a symlink to `apptainer` works.
+- **fuse-overlayfs v1.18 on `PATH`, where Apptainer is a non-setuid install.** There, Harbor's Apptainer flags give a
+  kernel overlay in which a folder that ships in the image can't be removed once emptied, so `dbt deps` fails in
+  the ADE-bench and Spider2-DBT images. With fuse-overlayfs on `PATH`, Apptainer uses it instead. Get it from its
+  [release page](https://github.com/containers/fuse-overlayfs/releases/tag/v1.18): the aarch64 static binary,
+  `fuse-overlayfs-aarch64`, has sha256 `82fed736197b2a881a822e5357b488796f654e8371ce8573a1592331510a0133`.
+  fuse-overlayfs is a separate GPL-2.0 project; the release doesn't include it.
+- **Harbor's patches:** three patches to Harbor 0.25.0, in [`patches/`](patches/). Apply them in this order to the
+  runtime's install:
+  1. `patches/harbor-025-apptainer-exec-v1/change.patch` runs commands without `su` when the process is already
+     root in a root-mapped user namespace, and keeps the image's `PATH`.
+  2. `patches/harbor-025-apptainer-lifecycle-v1/change.patch` runs each container session in its own process group,
+     which is reaped on normal stop, replacement, startup failure and memory termination.
+  3. `patches/harbor-025-apptainer-timeout-v2/patch.diff` removes a hidden 600 s read deadline on commands, so the
+     agent and verifier phases own their deadlines. A cancelled or timed-out command's processes are confirmed
+     stopped before its output is captured or the task is verified, and transport failures are kept apart from phase
+     timeouts. This patch also changes `trial/trial.py` and `models/trial/error_policy.py`, which every backend uses.
+
+  Each patch's folder also holds its `metadata.json`. [`patches/HARBOR-APPTAINER-V2.md`](patches/HARBOR-APPTAINER-V2.md)
+  gives the commands and each file's sha256 before and after, and
+  [`release/runtime-patches-v2.json`](release/runtime-patches-v2.json) lists the patches in order with their sha256.
+
+Steps:
+1. Pull the SIFs with ORAS into a folder of their own, here `sifs/`, each named `image-<sha256>.sif` as in the
+   images index, and copy the index there. For all 51:
+   ```bash
+   mkdir -p sifs && cp "$repo/release/images-index.json" sifs/
+   python3 -c 'import json,sys; print("\n".join(e["aarch64"]["sha256"] for e in json.load(sys.stdin).values()))' \
+     < sifs/images-index.json | while read s; do
+     apptainer pull "sifs/image-$s.sif" "oras://ghcr.io/zhuconv/dbt-bench-images:v2-linux-arm64-$s"; done
+   ```
+   For some tasks only, pull just their SIFs, from each one's `uri` in the manifests.
+2. Deploy each task with that copy of the index, which finds the SIFs beside it:
+   ```bash
+   python3 "$repo/scripts/deploy_task.py" --backend apptainer --network keep --tree <key> --dest tasks/<key> \
+     --index sifs/images-index.json
+   ```
+   Apptainer allows only `keep`, because Harbor 0.25's singularity backend can't turn the network off. Where that
+   matters, run on hosts without internet access.
+3. Run `"$repo/runtime/.venv/bin/harbor" run -c "$repo/release/jobs/job-apptainer.json"`.
+
+`job-apptainer.json` is `job-docker.json` with three differences: the environment type is `singularity`, with
+`"kwargs": {"singularity_no_mount": "home,tmp,cwd,hostfs,bind-paths"}` and no `delete`; and it runs eight trials at
+a time.
+
+We ran `job-apptainer.json` as shipped on all 97 tasks with Harbor's oracle and nop agents, on Apptainer 1.5.3, a
+non-setuid install, with fuse-overlayfs on `PATH` and Harbor's three patches. Over 194 trials, every nop scored 0 and
+every oracle 1 except dbt-abc-classification's, which scored 0. The timeout patch's checks passed too: an agent command
+and a verifier command each ran 610 s without being stopped at 600 s.
+
+That failure comes from a bug in DuckDB 1.2.2's aarch64 build: a comparison such as `rank <= ceil(0.2 * n)`, with
+BIGINT `rank` and `n` so that `ceil()` takes a 128-bit DECIMAL, is false in every row when DuckDB uses it as a filter
+(in `WHERE` or `FILTER`, or as one side of `AND`), though it is right as a column on its own. On x86 the same DuckDB
+gets it right. The task's expected rows are correct, so only its reference solution changed: we rewrote its one such
+condition in whole numbers, as `rank * 5 <= n + 4`. An agent's SQL with that pattern can fail on aarch64
+and pass on x86.
+
+After this change we ran dbt-abc-classification again, and its oracle scored 1 and its nop 0 on both architectures:
+on x86 with `job-docker.json` as shipped and no network, and on aarch64 in the setup above, on its shipped SIF, with
+two oracle trials.
+
+After the build, we edited the definition files and labels in the aarch64 SIFs, to remove build-host paths and to
+label each image with its own env_id and family; every other file in each SIF is byte for byte the same as in the
+image we tested.
+
+## Splits and contamination
+
+Every task keeps the label frozen on 2026-11-17 for DBT Bench v1 ([docs/README-v1.md](docs/README-v1.md), Release
+[`assets-v1-20261112`](https://github.com/zhuconv/dbt-bench/releases/tag/assets-v1-20261112)). That frozen split is
+described in [catalog/README.md](catalog/README.md). Labels were assigned by family, so related tasks (variants of
+one task, or tasks on one project) always share a label. The counts are in the table above.
+[`release/splits-v2.json`](release/splits-v2.json) lists each task's label, with the version and sha256 of the frozen
+file it was taken from.
+
+- **train**: tasks that may be trained on.
+- **test**: tasks we held out of our own training.
+
+All tasks and their reference solutions are public, upstream and here, so later models may have seen any of them,
+test tasks included.
+
+Our released model was trained on train tasks only. It is the LoRA adapter
+[`lanczos/Qwen3.6-35B-A3B-dbt-bench-LoRA`](https://huggingface.co/lanczos/Qwen3.6-35B-A3B-dbt-bench-LoRA) on Hugging
+Face.
+
+## Known strictness beyond the tasks' own tests
+
+The added layer can fail an answer that a task's own tests accept:
+- Numeric answers must use SQL numeric types. Digit strings are rejected even where a task's own test would accept
+  them.
+- Required tables must come from the dbt project. The database is reset and the project rebuilt (see Scoring), so
+  tables written another way don't count.
+
+Beyond a task's own tests, the added layer checks:
+- the values in every deliverable column against the reference, including columns the task's own tests don't read
+  (239 deliverables, 3330 columns over the 97 tasks);
+- each column's SQL type family;
+- NOT NULL and keys, where the task's `task.json` sets them (129 and 172 deliverables);
+- the materialization, where the task's `task.json` sets one (95 deliverables);
+- per-task rules in `tests/next-v2/checks.py` (71 tasks), such as a row order or a profile setting.
+
+Each task's `tests/next-v2/task.json` and `checks.py` are the full list.
+
+Where the added layer's rounding is stricter than a task's own tests on the columns those tests check, and wherever
+the recorded answers we re-ran show it rejecting a rounding or a NULL those tests accept, the instruction states the
+rule. The instruction text we added for this is in the entries marked T1 in each task's `CHANGES.md`.
+
+An audit of the other rules against the instructions comes after this release, and what it finds goes into v2.1.
+
+## Licenses
+
+- **Our code** (the added verifier layer, scripts, packaging and `scripts/deploy_task.py`): Apache-2.0, in
+  [`LICENSE`](LICENSE).
+- **Harbor's patches** are Harbor source with our changes, so they are under Harbor's license, Apache-2.0.
+- **Task files** keep their upstream licenses: Spider2-DBT MIT, ADE-bench Apache-2.0, DEB Apache-2.0 with its
+  NOTICE, and Harbor's packaged copies Apache-2.0.
+- **Data**, and the expected outputs computed from it, keep each dataset's license: see [`DATA-NOTICE.md`](DATA-NOTICE.md).
+  - Two datasets are NonCommercial (CC BY-NC-SA 4.0): f1 and airbnb.
+  - The 11 tasks that use them may be used for non-commercial purposes only.
+- **activity001** is a GPL-3.0 component. The GPL-3.0 text and the component's notice are at its archive's root,
+  the text is also beside the archive on the Release, and [`components/gpl-3.0/`](components/gpl-3.0/) holds it with
+  a README that names the archive and repeats the notice.
+- **Software in the images** keeps its own license, with its text in the image.
+- **Software you install yourself**, such as Harbor, Apptainer and fuse-overlayfs (GPL-2.0), keeps its own license.
+  The release doesn't include it.
+- **License files:** [`LICENSES/`](LICENSES/) holds the full texts, from SPDX license-list-data v3.29.0.
+  [`release/third-party-notices/`](release/third-party-notices/) holds the upstream notices, DEB's NOTICE among them.
+
+## Credits
+
+The tasks come from three benchmarks. Please cite them as their authors ask.
+
+**Spider2-DBT** is part of Spider 2.0 (https://github.com/xlang-ai/Spider2). Its README asks for this citation:
+
+```bibtex
+@misc{lei2024spider2,
+      title={Spider 2.0: Evaluating Language Models on Real-World Enterprise Text-to-SQL Workflows}, 
+      author={Fangyu Lei and Jixuan Chen and Yuxiao Ye and Ruisheng Cao and Dongchan Shin and Hongjin Su and Zhaoqing Suo and Hongcheng Gao and Wenjing Hu and Pengcheng Yin and Victor Zhong and Caiming Xiong and Ruoxi Sun and Qian Liu and Sida Wang and Tao Yu},
+      year={2024},
+      eprint={2411.07763},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2411.07763}, 
+}
 ```
 
-The dry run does the following:
+**ADE-bench** (https://github.com/dbt-labs/ade-bench): at the commit we used, the repository gives no citation, so
+cite the repository.
 
-- downloads and verifies the 17 task archives;
-- points each task at its local image path;
-- renders the 68 Harbor configs and has Harbor validate them;
-- confirms on GHCR that every image tag still holds the recorded SIF.
+**DEB**, data-eng-bench (https://github.com/Snowflake-Labs/data-eng-bench), gives its citation in `CITATION.cff`:
 
-It pulls no image and sends no model request. `warnings_for_a_real_run` in its output lists anything that would stop a real run. `--arch` defaults to the host's architecture.
-
-To check the containers and verifiers without a model, run Harbor's oracle agent. It applies each task's reference solution, needs no endpoint, and every task should score 1. The amd64 images were checked this way when they were built.
-
-```bash
-"$py" scripts/bench.py eval --manifest test-v1 --agent oracle --attempts 1 \
-  --assets "$work/assets" --output "$work/test-v1-oracle"
+```yaml
+cff-version: 1.2.0
+message: "If you use data-eng-bench in your research, please cite it as below."
+title: "data-eng-bench: a data-engineering benchmark for coding agents"
+abstract: >-
+  103 realistic dbt data-engineering tasks (analytics models, dimensional
+  modeling, incremental models, and bug-fixes) for evaluating AI coding agents,
+  runnable hermetically on DuckDB or against Snowflake.
+authors:
+  - name: "Snowflake Inc."
+repository-code: "https://github.com/Snowflake-Labs/data-eng-bench"
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-07-29"
+keywords:
+  - benchmark
+  - coding-agents
+  - dbt
+  - data-engineering
+  - snowflake
+  - duckdb
 ```
 
-### 5. Run the evaluation
-
-```bash
-export OPENAI_API_KEY=...   # your endpoint's key
-"$py" scripts/bench.py eval --manifest test-v1 \
-  --base-url http://127.0.0.1:8000/v1 --model qwen3.6-35b-a3b --qwen-bundle "$bundle" \
-  --assets "$work/assets" --output "$work/test-v1-qwen3.6"
-```
-
-- **Model name:** pass `--model` exactly as `GET <base-url>/models` lists the served name. The run checks this first, and Qwen Code receives the name unchanged.
-- **What runs:** the images are pulled and their SHA256 checked. Then `harbor run` runs each task and attempt in turn, 17 tasks × 4 attempts.
-- **Time:** each attempt is bounded by the task's native agent budget (10 to 67 minutes) plus its verifier budget. All 68 attempts together are bounded by about 85 hours.
-- **What differs from the measured configs:** only the endpoint, the model name, the API key variable, the attempt count and paths. Sampling, budgets, retries and Qwen Code's settings are those of the task's template.
-- **Interrupting:** stop it at any time and run the same command again. Finished attempts are kept, and an unfinished one starts over. An output directory that holds a different evaluation is refused.
-- **Subsets:** `--tasks KEY,KEY` or `--tasks @FILE` runs a subset; `--attempts N` changes the attempt count.
-
-### 6. Read the score
-
-The run prints a table and writes `summary.json` in the output directory:
-
-- **Native reward** of an attempt: the task's own verifier result (`verifier/reward.txt`, Harbor's `verifier_result.rewards`). It is 1 if all the task's tests pass and 0 otherwise.
-- **`score.mean_reward`**: the mean native reward over all planned attempts (68 for `test-v1`). An attempt that ended without a reward counts as 0. Report this number, together with the manifest name and the attempt count.
-- `score.task_mean_reward` is the mean of the per-task means. `trials_finished` and `complete` tell whether every attempt ran.
-- **Per-attempt records:** each attempt has a status, a reward, Harbor's exception type if there was one, and the path of its `result.json`. Each trial directory keeps Qwen Code's logs and trajectory under `agent/` and the verifier output under `verifier/`.
-
-The published experiment also audited each submission independently. There, a success needed native and audit acceptance of the same submission. The audit needs private material, so `bench.py eval` reports native scores only, and they are not comparable with the experiment's joint scores.
-
-An attempt that failed for an environment reason, not because of the agent, also scores 0. Check `exception` in `summary.json` and the attempt's `verifier/test-stdout.txt`. To repeat such an attempt, delete its `runs/<task>--<version>/jobs/attempt-NN` directory and run the same command again. Never repeat an attempt because of its score.
-
-## Known issues
-
-- **DEB tasks need network access while they are scored.**
-  - Their verifier runs `dbt deps` (see the task's `tests/test_outputs.py`), which resolves dbt packages on hub.getdbt.com. The measured runs had network access.
-  - In one evaluation whose containers could not reach hub.getdbt.com, `deb__dbt-fix-email-attribution` and `deb__dbt-fix-multi-touch-attribution` failed to install their packages in almost every attempt. Those attempts scored 0 whatever the agent did.
-  - Before you compare scores, check those attempts' `verifier/test-stdout.txt` for a failed `dbt deps`, such as an error resolving hub.getdbt.com.
-- **Fixed client settings.** The templates have Qwen Code request `max_tokens` 32768, temperature 0.6 and top_p 0.95, with a 131072-token context window. Every request also carries `chat_template_kwargs: {"enable_thinking": true}`. These settings are part of the protocol and stay the same for other models. An endpoint that rejects these fields, or has a smaller context window, will fail unless you put a proxy in front of it.
-- **ripgrep on 64K-page kernels.** The measurement ran on 64K-page aarch64 kernels, where Qwen Code's bundled ripgrep cannot start. In every measured attempt, the agent's search tool fell back to Qwen Code's built-in grep (see section 3 of `docs/experiment-protocol.md`). On 4K-page kernels, including x86_64, ripgrep works, so the agent's tools differ from the measurement.
-- **Architectures.**
-  - All measurements ran on linux-arm64 (GH200).
-  - The amd64 images were rebuilt from the same recipes, and each passed a reference-solution check when it was built. No model has been evaluated on amd64.
-  - `eval-test-v1` has no amd64 image for its 4 Spider tasks. Its 3 DEB tasks share one DEB image. Its amd64 build scored 1 on all three task versions with the oracle agent on 2026-12-01, but no model has run them on amd64.
-- **Apptainer's fakeroot command.**
-  - Without an `/etc/subuid` entry, Apptainer's `--fakeroot` mode also uses the host's `fakeroot` command when one is installed. That command's daemon remembers file types by inode.
-  - Harbor deletes staging files on the host while a container runs. Later uploads whose files reuse those inodes then fail inside the container, and Harbor reports `AddTestsDirError`.
-  - `bench.py eval` therefore sets `APPTAINER_IGNORE_FAKEROOT_COMMAND=1`, which keeps only the root-mapped user namespace. Set the variable to `false` to keep the fakeroot command.
-- **Native scores only.** See [Read the score](#6-read-the-score).
-
-## Reproduce the LoRA evaluation
-
-The LoRA evaluation ran on the 7 tasks of `eval-test-v1`, 8 attempts each. It compared Qwen3.6-35B-A3B with and without the dbt-bench LoRA adapter. Sampling was temperature 0.6, top_p 0.95 and top_k 20, and each model server handled one trial at a time.
-
-The adapter is the Hugging Face repository [`lanczos/Qwen3.6-35B-A3B-dbt-bench-LoRA`](https://huggingface.co/lanczos/Qwen3.6-35B-A3B-dbt-bench-LoRA). Its `scripts/serve_vllm.sh` starts vLLM 0.19.0 and serves the base model as `qwen3.6-35b-a3b-base` and the adapter as `qwen3.6-35b-a3b`. With that server running:
-
-```bash
-for model in qwen3.6-35b-a3b-base qwen3.6-35b-a3b; do
-  "$py" scripts/bench.py eval --manifest eval-test-v1 \
-    --base-url http://127.0.0.1:8000/v1 --model "$model" --qwen-bundle "$bundle" \
-    --assets "$work/assets" --output "$work/eval-test-v1-$model"
-done
-```
-
-- The two evaluations run one after the other, so the server never has more than one trial. To go faster, run separate servers, each with one evaluation or one `--tasks` subset, and keep one trial per server.
-- On amd64, add `--tasks deb__dbt-customer-risk-scoring,deb__dbt-fix-email-attribution,deb__dbt-fix-multi-touch-attribution`, because the Spider tasks have no amd64 image.
-- Before you compare the two models, check the two attribution tasks for `dbt deps` failures (see [Known issues](#known-issues)). The comparison on the adapter's model card leaves these two tasks out for that reason.
-
-## What was tested
-
-`bench.py eval` and the manifests were checked on 2026-12-01. The host was an x86_64 machine without a GPU, running Apptainer 1.4.1 unprivileged, and the runtime and the bundle were built with the commands above. These checks ran:
-
-- `--dry-run` of all 17 `test-v1` tasks, once for linux-amd64 and once for linux-arm64. Each run validated 68 configs and confirmed 17 image tags on GHCR.
-- `--dry-run` of `eval-test-v1` and `train-v1` on every architecture that has their images.
-- The oracle agent on `ade__ade-bench-ana-eng003` (linux-amd64). The image was pulled and verified, and the task scored 1.
-- The oracle agent on the 3 DEB tasks of `eval-test-v1` (linux-amd64, with network access). All three scored 1.
-- Qwen Code on the same task against a stub endpoint that answers every request with a short text:
-  - the bundle installed in the container;
-  - the endpoint received the served model name and the API key;
-  - the verifier scored 0.
-- The unit tests in `tests/test_eval.py` and `tests/test_manifests.py`. They include a full run against local stand-ins for the Release, GHCR, the endpoint and Harbor.
-
-Not done: a run with a real model or on a GPU, any run on an aarch64 host, executing any DEB or Spider task, or a complete evaluation. The measured results in this repository come from the measurement workflow in [docs/measurement-workers.md](docs/measurement-workers.md), not from `bench.py eval`.
-
-## Repository layout
-
-- `scripts/bench.py`: the entry point. Its `eval` subcommand runs evaluations and is implemented in `scripts/eval_tools.py`. Measurement workers use `prepare`, `check`, `sbatch-command`, `inspect`, `export` and `import`.
-- `release/manifests/`: the task manifests, and the Harbor config templates of the next-v1 and train tasks. `scripts/build_manifests.py` writes them.
-- `catalog/`: the task catalog, the measurement population and the frozen split ([catalog/README.md](catalog/README.md)).
-- `runtime/`, `inference/`, `patches/`: the locks for Harbor, Qwen Code and vLLM, and the reviewed Harbor and task patches.
-- `images/`: build recipes of the images ([images/README.md](images/README.md)).
-- `validation/`, `ledger/`, `configs/`: the qualification checkers, the measurement ledger and the protocol files.
-- `docs/`: protocol and decisions. [measurement-workers.md](docs/measurement-workers.md) covers the measurement, and [artifacts.md](docs/artifacts.md) covers fetching assets by hand.
-- `archive/`: superseded scripts and phase-era documents ([archive/README.md](archive/README.md)).
-
-## Measurement workers
-
-The v1 difficulty measurement ran in batches claimed through the shared ledger. All 35 batches finished on 2026-11-15, and no batch is open. The worker instructions are in [docs/measurement-workers.md](docs/measurement-workers.md) and [AGENTS.md](AGENTS.md).
-
-## CPU regression checks
-
-```bash
-PYTHONPATH=src:scripts "$py" -m unittest tests.test_eval tests.test_manifests tests.test_frozen_split \
-  tests.test_release_portability tests.test_comparison tests.test_validation \
-  tests.test_reporting tests.test_training_purpose_exclusion tests.test_runtime_timeout_v2 \
-  tests.test_runtime_patch_chain tests.test_result_transfer tests.test_platform_support -v
-```
-
-These checks use small fixtures and do not count as benchmark runs. Older task-specific tests and scripts may also need the external qualification archive; their source is kept for review and reuse. See the [experiment protocol](docs/experiment-protocol.md), the [release scope](docs/release-scope.md) and [asset acquisition](docs/artifacts.md).
-
-## License
-
-The code, patches, checkers and documentation in this repository are licensed under the Apache License 2.0 (`LICENSE`). Task content derives from ADE-bench (Apache-2.0), Spider 2.0 / Spider2-DBT (MIT) and data-eng-bench (Apache-2.0). These and the other third-party components keep their own licenses; see `NOTICE` and `release/third-party-notices/`. The published images are based on Debian 13. `release/third-party-notices/os-sources-unique.tsv` lists the Debian source package and version behind every installed package, with a snapshot.debian.org link; `os-source-packages.tsv` gives the per-image list.
+The Spider2-DBT and ADE-bench tasks came to us as Harbor's packaged copies
+([harbor-datasets](https://huggingface.co/datasets/harborframework/harbor-datasets)). We run all the tasks with
+Harbor.

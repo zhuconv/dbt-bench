@@ -1,0 +1,614 @@
+{
+ "next-v2-ade-airbnb005-52d9341f950f": {
+  "aarch64": {
+   "path": "image-d4426696316cc0fc770f2e33c26e9cf33a46f658aee942427484b9c1152fad1d.sif",
+   "sha256": "d4426696316cc0fc770f2e33c26e9cf33a46f658aee942427484b9c1152fad1d"
+  },
+  "family": "ade-airbnb005",
+  "x86_64": {
+   "image_id": "sha256:8d3d0c8af7832060a5a6a0186e796e6cc39278feb47d3e649fbd17fef2fedf2f",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-8d3d0c8af7832060a5a6a0186e796e6cc39278feb47d3e649fbd17fef2fedf2f",
+   "registry_digest": "sha256:fb42b132613089e8c793c8677fb0b0bf9d9a52afa0e6bc55c4493b2ca571a0a8"
+  }
+ },
+ "next-v2-ade-airbnb007-91fc223c0265": {
+  "aarch64": {
+   "path": "image-aa4e3748c66d3d127259c1b31cf55cb61024c0720fb525a14e17ad15adef10bc.sif",
+   "sha256": "aa4e3748c66d3d127259c1b31cf55cb61024c0720fb525a14e17ad15adef10bc"
+  },
+  "family": "ade-airbnb007",
+  "x86_64": {
+   "image_id": "sha256:66d4390ff86b9a28280756f69707b3517963d7a3c6b901cd9c89c35a2ac10f60",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-66d4390ff86b9a28280756f69707b3517963d7a3c6b901cd9c89c35a2ac10f60",
+   "registry_digest": "sha256:dd54b49af1fbbc73ced6900caaed4895935a3bffa89e6cb190c6eb3001175df9"
+  }
+ },
+ "next-v2-ade-ana-eng003-38ed1eff135d": {
+  "aarch64": {
+   "path": "image-078379ba9b30041c5ea6e0998b7cb7c5314f5005c434f29a230ee308b088b6e0.sif",
+   "sha256": "078379ba9b30041c5ea6e0998b7cb7c5314f5005c434f29a230ee308b088b6e0"
+  },
+  "family": "ade-ana-eng003",
+  "x86_64": {
+   "image_id": "sha256:564e93b0d4a3dfedc29595466745b90b5aeebd0f7d65685bd54105b0c6fd1019",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-564e93b0d4a3dfedc29595466745b90b5aeebd0f7d65685bd54105b0c6fd1019",
+   "registry_digest": "sha256:0a195a22a6a38f9a0e0aab2261ba9d85a11ba8a2b4ef7a80c6d366e21a30a8eb"
+  }
+ },
+ "next-v2-ade-ana-eng004-2c0e8cbfa51d": {
+  "aarch64": {
+   "path": "image-7817af09f71156ef18577551f01fd50f7ee988a1927e5d5e42c8950be9c4782c.sif",
+   "sha256": "7817af09f71156ef18577551f01fd50f7ee988a1927e5d5e42c8950be9c4782c"
+  },
+  "family": "ade-ana-eng004",
+  "x86_64": {
+   "image_id": "sha256:315cf0b2d619d23d031909f1c6c92cca5fb9e5201ff3979b271c6c5d214d1e25",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-315cf0b2d619d23d031909f1c6c92cca5fb9e5201ff3979b271c6c5d214d1e25",
+   "registry_digest": "sha256:4cb8851f7487063efad6b33a488a36245062221d215e70ac4644a411852a935e"
+  }
+ },
+ "next-v2-ade-ana-eng005-467dc860cf05": {
+  "aarch64": {
+   "path": "image-e2839311ecb4c9f59f419e2925ab822b2d894734bb9eac8dbf59696275913356.sif",
+   "sha256": "e2839311ecb4c9f59f419e2925ab822b2d894734bb9eac8dbf59696275913356"
+  },
+  "family": "ade-ana-eng005",
+  "x86_64": {
+   "image_id": "sha256:43e3261c4bf33362bd127b1f11e6d2da199f9aa8ef00e93c731f0857e996384d",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-43e3261c4bf33362bd127b1f11e6d2da199f9aa8ef00e93c731f0857e996384d",
+   "registry_digest": "sha256:7d8e925246f3efc2a1ad9711863d72af82a700ba856684e5c8f4a3e3bda63ac2"
+  }
+ },
+ "next-v2-ade-ana-eng006-411a96c9b0a2": {
+  "aarch64": {
+   "path": "image-f06f1bd15d825a39212405c1098b2a0305ebd3acc66f0ec3705137a988b89962.sif",
+   "sha256": "f06f1bd15d825a39212405c1098b2a0305ebd3acc66f0ec3705137a988b89962"
+  },
+  "family": "ade-ana-eng006",
+  "x86_64": {
+   "image_id": "sha256:99a3c02adc89e35a20bbcc951d1fe6c12f64ff8a9a886b60025d5d271c85485a",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-99a3c02adc89e35a20bbcc951d1fe6c12f64ff8a9a886b60025d5d271c85485a",
+   "registry_digest": "sha256:e698c7f17664b54108a286b2c51a5f815aaac2420c850ce85f819bb171761fac"
+  }
+ },
+ "next-v2-ade-f1002-6a78d242d926": {
+  "aarch64": {
+   "path": "image-3ac7a46a1e64309cb58a2fe29f860d6bfe4288cff655e0948bfd47b05cde56ae.sif",
+   "sha256": "3ac7a46a1e64309cb58a2fe29f860d6bfe4288cff655e0948bfd47b05cde56ae"
+  },
+  "family": "ade-f1002",
+  "x86_64": {
+   "image_id": "sha256:c5e3a61865e72fa169995533f4f7fdc2f1257dc5527dc5160dc67fcb9aed495e",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-c5e3a61865e72fa169995533f4f7fdc2f1257dc5527dc5160dc67fcb9aed495e",
+   "registry_digest": "sha256:7624f36787aadab953665724ff414a53b7308ffbef52e21c9777cece550a1bbd"
+  }
+ },
+ "next-v2-ade-f1003-8aabc7570c24": {
+  "aarch64": {
+   "path": "image-6b900971b4753f6c5551b2b63ec9a34c94363f95df550c76cd1535b7b2354a40.sif",
+   "sha256": "6b900971b4753f6c5551b2b63ec9a34c94363f95df550c76cd1535b7b2354a40"
+  },
+  "family": "ade-f1003",
+  "x86_64": {
+   "image_id": "sha256:d0e7d6fd8ef9a7a7b0ff45cd0373fb4d4f905c5d24828055aa2a7fa866e160f4",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-d0e7d6fd8ef9a7a7b0ff45cd0373fb4d4f905c5d24828055aa2a7fa866e160f4",
+   "registry_digest": "sha256:392b5a3e52304e6de307a44aafe72f055cb2c20dba9ad82ab988be88f180da07"
+  }
+ },
+ "next-v2-ade-f1003-hard-8767c8339e25": {
+  "aarch64": {
+   "path": "image-7a7d29f36a6c203865d792bad6762402cf2eff86ce6af7b53473f12c37ea449b.sif",
+   "sha256": "7a7d29f36a6c203865d792bad6762402cf2eff86ce6af7b53473f12c37ea449b"
+  },
+  "family": "ade-f1003-hard",
+  "x86_64": {
+   "image_id": "sha256:724d1364ee3e551b8ca8b7b511e82f8bfdaa9b2d7cf3db9a6f1de7e0a9167d37",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-724d1364ee3e551b8ca8b7b511e82f8bfdaa9b2d7cf3db9a6f1de7e0a9167d37",
+   "registry_digest": "sha256:ff5a605295e609f237b814e488686ce5deabfae0d4f3c597e1885b156ef26905"
+  }
+ },
+ "next-v2-ade-f1009-972b9b1fc9af": {
+  "aarch64": {
+   "path": "image-fb99f3dcae9f316bbce991340e39e29a59e28425d6826296c82444fc2a1e94e8.sif",
+   "sha256": "fb99f3dcae9f316bbce991340e39e29a59e28425d6826296c82444fc2a1e94e8"
+  },
+  "family": "ade-f1009",
+  "x86_64": {
+   "image_id": "sha256:3c3f08b1e90ea02d235c6d8b8a41b575ce0d63f8f499da36b99b8b7d63c4f925",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-3c3f08b1e90ea02d235c6d8b8a41b575ce0d63f8f499da36b99b8b7d63c4f925",
+   "registry_digest": "sha256:9e4173cfe438792c4a80d6a4d653e1e15c1634b5837c472597619fbf4db98417"
+  }
+ },
+ "next-v2-ade-f1010-76de1662cc82": {
+  "aarch64": {
+   "path": "image-2c0aa4c3029446fe46505bfb1c4cc3d802a34e9d1ea5e6cc5be9fb51abd2632c.sif",
+   "sha256": "2c0aa4c3029446fe46505bfb1c4cc3d802a34e9d1ea5e6cc5be9fb51abd2632c"
+  },
+  "family": "ade-f1010",
+  "x86_64": {
+   "image_id": "sha256:5f0dcefbeaa137175f3aa2a51e0bf2f7e46108c3084382aa8d3f7d58deb08004",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-5f0dcefbeaa137175f3aa2a51e0bf2f7e46108c3084382aa8d3f7d58deb08004",
+   "registry_digest": "sha256:da7dc0b879d238564f9b49804db7a72bade74e5555d1d762d5c9a75973fc5a7e"
+  }
+ },
+ "next-v2-ade-f1010-medium-7c009c31d562": {
+  "aarch64": {
+   "path": "image-4cff6df62ead8fecf9cd16cfcba26f98c315299bbc14ed2bb9427a81275628fe.sif",
+   "sha256": "4cff6df62ead8fecf9cd16cfcba26f98c315299bbc14ed2bb9427a81275628fe"
+  },
+  "family": "ade-f1010-medium",
+  "x86_64": {
+   "image_id": "sha256:8b9c85b1aabfcda029fe013d7d02079b97dc95d0f9dc3f83ec67d4e33ee49ec0",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-8b9c85b1aabfcda029fe013d7d02079b97dc95d0f9dc3f83ec67d4e33ee49ec0",
+   "registry_digest": "sha256:a4b086fe9113afca3f300d64075b10eecd9c90ec4e350b63bbb478f5212ea135"
+  }
+ },
+ "next-v2-ade-f1011-2cdcdd56e2a2": {
+  "aarch64": {
+   "path": "image-fb6e4398cd1cac81b0dba396f2b54ca5791c235fc5bd7a19f7ed973654b6872a.sif",
+   "sha256": "fb6e4398cd1cac81b0dba396f2b54ca5791c235fc5bd7a19f7ed973654b6872a"
+  },
+  "family": "ade-f1011",
+  "x86_64": {
+   "image_id": "sha256:3189724e20da7908599b0a2f6a282c5fa6b26b53dde0be8cc9d08dab5e238454",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-3189724e20da7908599b0a2f6a282c5fa6b26b53dde0be8cc9d08dab5e238454",
+   "registry_digest": "sha256:3c39d48092257a6a927d444ace27eda24830a5842ed49d98bc8c4096619fb206"
+  }
+ },
+ "next-v2-ade-intercom001-ecc0cd0e0a00": {
+  "aarch64": {
+   "path": "image-0c63a81b6108c7a2648092a4e36d7a6c1c1e1418adeb8d0830fbe3a135e44d7d.sif",
+   "sha256": "0c63a81b6108c7a2648092a4e36d7a6c1c1e1418adeb8d0830fbe3a135e44d7d"
+  },
+  "family": "ade-intercom001",
+  "x86_64": {
+   "image_id": "sha256:a704dd05cfccd238ab674406e0318c504e1613a16f3d1e0da6dd2ff4da8b7f03",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-a704dd05cfccd238ab674406e0318c504e1613a16f3d1e0da6dd2ff4da8b7f03",
+   "registry_digest": "sha256:d66575851e5deb28471de0002ccb9394e8b4e5850ca04817fc3351a51ca7d436"
+  }
+ },
+ "next-v2-ade-intercom002-4df899e0bcab": {
+  "aarch64": {
+   "path": "image-687b45877d465403fba817457d2667dbb039244ff030be7d49a2f5957c1871c6.sif",
+   "sha256": "687b45877d465403fba817457d2667dbb039244ff030be7d49a2f5957c1871c6"
+  },
+  "family": "ade-intercom002",
+  "x86_64": {
+   "image_id": "sha256:0296530d7a01702cdef6dc53c53ad1c6eef8eea5b2a26831c6b37f0b3cdbb2dc",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-0296530d7a01702cdef6dc53c53ad1c6eef8eea5b2a26831c6b37f0b3cdbb2dc",
+   "registry_digest": "sha256:0698074d7839978e0c762c4cf22dee877ded4c2b94b4fcb84fce5dc67b5e6541"
+  }
+ },
+ "next-v2-ade-intercom003-1bff0d23cdd2": {
+  "aarch64": {
+   "path": "image-eda945f1a8655d0c934fb106bc855386107a124993fa5759c8238d893d5f7e45.sif",
+   "sha256": "eda945f1a8655d0c934fb106bc855386107a124993fa5759c8238d893d5f7e45"
+  },
+  "family": "ade-intercom003",
+  "x86_64": {
+   "image_id": "sha256:961d60d24e1946c5585eccc8409de43a5d6dd1a85ff9a2002642bf2ee04d7199",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-961d60d24e1946c5585eccc8409de43a5d6dd1a85ff9a2002642bf2ee04d7199",
+   "registry_digest": "sha256:c04614af1a41968f64167cb47bfbe7dfd05b2cb4f47d726fc5d62a00d6ee66c5"
+  }
+ },
+ "next-v2-deb-base-8d2b889261b3": {
+  "aarch64": {
+   "path": "image-36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d.sif",
+   "sha256": "36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d"
+  },
+  "family": "deb-base",
+  "x86_64": {
+   "image_id": "sha256:1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0",
+   "registry_digest": "sha256:77f7463d1c5f965d61808799153fd458dcb43160f10e134fc1a3cd9cda895383"
+  }
+ },
+ "next-v2-deb-consolidate-4e85bc9ff025": {
+  "aarch64": {
+   "path": "image-94a2dda9fb02f2824ea8c7e8450f33881ac1f7464fbe08e975ec84648a18b215.sif",
+   "sha256": "94a2dda9fb02f2824ea8c7e8450f33881ac1f7464fbe08e975ec84648a18b215"
+  },
+  "family": "deb-consolidate",
+  "x86_64": {
+   "image_id": "sha256:596aea107b0081927b537deaf9799eb4bf056fc16c72c4c34d959523f1805976",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-596aea107b0081927b537deaf9799eb4bf056fc16c72c4c34d959523f1805976",
+   "registry_digest": "sha256:49b4c05e405382be018d79d96cd3c7151354a82249d7ad457b8458db1329bc6f"
+  }
+ },
+ "next-v2-deb-exchange-rate-settlement-date-fda6c5b560b7": {
+  "aarch64": {
+   "path": "image-809fe36171f9f2f2e3295619af724b55a290e1c4d0eb3ef602ff31d5b5211019.sif",
+   "sha256": "809fe36171f9f2f2e3295619af724b55a290e1c4d0eb3ef602ff31d5b5211019"
+  },
+  "family": "deb-exchange-rate-settlement-date",
+  "x86_64": {
+   "image_id": "sha256:3fc8b28266128cc56df8827ff369df359980fbddedaae20c11ae1003c2dd2c8e",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-3fc8b28266128cc56df8827ff369df359980fbddedaae20c11ae1003c2dd2c8e",
+   "registry_digest": "sha256:9ca21be48b2ba809e0390fe4eb329291276008369174098010a4569814c63e93"
+  }
+ },
+ "next-v2-deb-schema-case-1a9dae9cbfb3": {
+  "aarch64": {
+   "path": "image-e782ad1bbbe282e52f65b78397606a4fc2dfee4ecd9f45dd9d9273b1d2589242.sif",
+   "sha256": "e782ad1bbbe282e52f65b78397606a4fc2dfee4ecd9f45dd9d9273b1d2589242"
+  },
+  "family": "deb-schema-case",
+  "x86_64": {
+   "image_id": "sha256:f41a72a59d15f79b9cf26c14b774c683c022848a272dc9c07bc81fbc5c91ce31",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-f41a72a59d15f79b9cf26c14b774c683c022848a272dc9c07bc81fbc5c91ce31",
+   "registry_digest": "sha256:3ce09b0ec3161f61f376171451cd77e5a048bac92a13cc85f743867adf2126c3"
+  }
+ },
+ "next-v2-deb-session-attribution-ea0402b5c79d": {
+  "aarch64": {
+   "path": "image-69ad49ac57f035ce69d9e8d6d3047516072942314a8f060b23d43c2fe832e7e7.sif",
+   "sha256": "69ad49ac57f035ce69d9e8d6d3047516072942314a8f060b23d43c2fe832e7e7"
+  },
+  "family": "deb-session-attribution",
+  "x86_64": {
+   "image_id": "sha256:cf2ddb6bda4d1ca923ead0ef84d74ed7324c5f65262ddaba092fcf7ace0a1ca8",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-cf2ddb6bda4d1ca923ead0ef84d74ed7324c5f65262ddaba092fcf7ace0a1ca8",
+   "registry_digest": "sha256:1e9406a9385651f75f90742f8c48ae14bf4995ab4b4ad02969e9fac34d9569b5"
+  }
+ },
+ "next-v2-spider-activity001-86ed174dd92b": {
+  "aarch64": {
+   "path": "image-a2b61f51a5ca21e6950840dd93326feacf5ab5ad5f78a43f3ca69cbf632a28e8.sif",
+   "sha256": "a2b61f51a5ca21e6950840dd93326feacf5ab5ad5f78a43f3ca69cbf632a28e8"
+  },
+  "family": "spider-activity001",
+  "x86_64": {
+   "image_id": "sha256:445ff5a4fd701e03eb2b522156fedec590765886fe859292f25ed53a66d793ea",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-445ff5a4fd701e03eb2b522156fedec590765886fe859292f25ed53a66d793ea",
+   "registry_digest": "sha256:e0ee38c1cb87efba94635e0ee859a8b13856c73e2dce22d343ec7db8a2f4b65a"
+  }
+ },
+ "next-v2-spider-airbnb002-8d86d4e71ebe": {
+  "aarch64": {
+   "path": "image-88f54cb4c90974e1cd6ab062d73490e147af1babadb3f90dadc7dfa98a834474.sif",
+   "sha256": "88f54cb4c90974e1cd6ab062d73490e147af1babadb3f90dadc7dfa98a834474"
+  },
+  "family": "spider-airbnb002",
+  "x86_64": {
+   "image_id": "sha256:e0bd899e336cb2ae692b653e50703fba63a2884dab9b0eee3781b55208a0d693",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-e0bd899e336cb2ae692b653e50703fba63a2884dab9b0eee3781b55208a0d693",
+   "registry_digest": "sha256:a95b20e8cd396183f1b9de47ebd949ae5eb8a8fa3f40fb2d4e898d65e45488be"
+  }
+ },
+ "next-v2-spider-app_reporting001-55330100e544": {
+  "aarch64": {
+   "path": "image-14224795746a2f028e74d139ba72cde5ae3e168e26caddee5404031df946f70b.sif",
+   "sha256": "14224795746a2f028e74d139ba72cde5ae3e168e26caddee5404031df946f70b"
+  },
+  "family": "spider-app_reporting001",
+  "x86_64": {
+   "image_id": "sha256:f4d4038745ca394f60eb5fbd0f87cc57458b46c2fa631ce517657551eff6193b",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-f4d4038745ca394f60eb5fbd0f87cc57458b46c2fa631ce517657551eff6193b",
+   "registry_digest": "sha256:7e57b502fee9f0c52aa56f019cd587b3d616b425a8dbb2c5d85dcc250d1125c7"
+  }
+ },
+ "next-v2-spider-app_reporting002-ec9f119ef74e": {
+  "aarch64": {
+   "path": "image-884c4cbec50574788ca1f04ace5caedde32b4557a2ffad27a7924dc3fcaf4657.sif",
+   "sha256": "884c4cbec50574788ca1f04ace5caedde32b4557a2ffad27a7924dc3fcaf4657"
+  },
+  "family": "spider-app_reporting002",
+  "x86_64": {
+   "image_id": "sha256:f4395d4b972a47a341b3e681196e8c24322c113cc795febdd11276821927fd85",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-f4395d4b972a47a341b3e681196e8c24322c113cc795febdd11276821927fd85",
+   "registry_digest": "sha256:520bffdb7173f196b110dcc0e6727c74b73cb79c7a4f0f530513e994b6979feb"
+  }
+ },
+ "next-v2-spider-apple_store001-8569e32d8b24": {
+  "aarch64": {
+   "path": "image-3880fbd6022b9b996c6a515ffe978924035eeb6668c4accbdd6993cff3951a87.sif",
+   "sha256": "3880fbd6022b9b996c6a515ffe978924035eeb6668c4accbdd6993cff3951a87"
+  },
+  "family": "spider-apple_store001",
+  "x86_64": {
+   "image_id": "sha256:d9a49734c51e64daab5e486c64b033f31c775502a6ab6000f279eff2d1b09061",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-d9a49734c51e64daab5e486c64b033f31c775502a6ab6000f279eff2d1b09061",
+   "registry_digest": "sha256:3ad686531b8a60e8f4d288e4ea49c971289c72f21d04dea71b91d87b62225181"
+  }
+ },
+ "next-v2-spider-f1001-c657b23cc8c0": {
+  "aarch64": {
+   "path": "image-0d2c453514557315fb5a2904701acadfe7212cd6131d4726610878f2a0b12bdd.sif",
+   "sha256": "0d2c453514557315fb5a2904701acadfe7212cd6131d4726610878f2a0b12bdd"
+  },
+  "family": "spider-f1001",
+  "x86_64": {
+   "image_id": "sha256:bc9f6103e4f56ef34b503a7d709504624564f1b08533be368fbf0c113c7940c8",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-bc9f6103e4f56ef34b503a7d709504624564f1b08533be368fbf0c113c7940c8",
+   "registry_digest": "sha256:befa95f992899ecdd4f886e49635d2bc4fe0022520af5944fad4185df1fcfb55"
+  }
+ },
+ "next-v2-spider-google_play001-6acebc9890a3": {
+  "aarch64": {
+   "path": "image-a8ee7057bca41cdffd1a6f32d32f7d0f43b37e5408a2529f479f6442f46af6bb.sif",
+   "sha256": "a8ee7057bca41cdffd1a6f32d32f7d0f43b37e5408a2529f479f6442f46af6bb"
+  },
+  "family": "spider-google_play001",
+  "x86_64": {
+   "image_id": "sha256:6f4755b5c3919421b5f40c270696000e5950ceb4fce847a6994a6ab3bd0ae7c7",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-6f4755b5c3919421b5f40c270696000e5950ceb4fce847a6994a6ab3bd0ae7c7",
+   "registry_digest": "sha256:8c6d85e8905da9a51759fd2b2dcc4fc59ee334a330beb7db75cc003aebc28d89"
+  }
+ },
+ "next-v2-spider-google_play002-eff4285b7602": {
+  "aarch64": {
+   "path": "image-3b759658d49b373547ca058e6dd48139b5bf9e04b7ffd8e5e7031967cef0dc93.sif",
+   "sha256": "3b759658d49b373547ca058e6dd48139b5bf9e04b7ffd8e5e7031967cef0dc93"
+  },
+  "family": "spider-google_play002",
+  "x86_64": {
+   "image_id": "sha256:f67addba41ee1cda108fba82a667c571a1a5b6e7d4d0303773d4aecc02a36cf3",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-f67addba41ee1cda108fba82a667c571a1a5b6e7d4d0303773d4aecc02a36cf3",
+   "registry_digest": "sha256:70283ec2e19b906b1df04c6a12c70cc7cc3317a7751f64d8847bfcd20224c805"
+  }
+ },
+ "next-v2-spider-greenhouse001-f834784d71d0": {
+  "aarch64": {
+   "path": "image-325ae562736a52e6cc3df24fd09545f98b290ce10d8fad7349bdac9bf1afeb22.sif",
+   "sha256": "325ae562736a52e6cc3df24fd09545f98b290ce10d8fad7349bdac9bf1afeb22"
+  },
+  "family": "spider-greenhouse001",
+  "x86_64": {
+   "image_id": "sha256:04974a364a314b4f7374a5b2834fbdc98eb1b45eeeab41f2a9e726b76307ab5e",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-04974a364a314b4f7374a5b2834fbdc98eb1b45eeeab41f2a9e726b76307ab5e",
+   "registry_digest": "sha256:4a4fd92f676cb0ad745dd6a4c4a6c9b6287a5cceb19aab78f121d22452a52bdf"
+  }
+ },
+ "next-v2-spider-hive001-08c896849133": {
+  "aarch64": {
+   "path": "image-a47a0ff1910ac48d53b106b2b78c97374f732d17603a79db558713a3abc5d4c5.sif",
+   "sha256": "a47a0ff1910ac48d53b106b2b78c97374f732d17603a79db558713a3abc5d4c5"
+  },
+  "family": "spider-hive001",
+  "x86_64": {
+   "image_id": "sha256:f7b4c89a0d95f9eecccef40d40658b0adab5c380254f9fbca44ce381537e4032",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-f7b4c89a0d95f9eecccef40d40658b0adab5c380254f9fbca44ce381537e4032",
+   "registry_digest": "sha256:e682e4a66e4d3cc3459a36e1d6d92c72f87e37f29d8dfacc2f978c658cf2e802"
+  }
+ },
+ "next-v2-spider-hubspot001-a0811b2896e1": {
+  "aarch64": {
+   "path": "image-2b6c55b742f55c9c6ca68a4952fd3074d400d4d986da5ab9cc6442ac9e25bc6b.sif",
+   "sha256": "2b6c55b742f55c9c6ca68a4952fd3074d400d4d986da5ab9cc6442ac9e25bc6b"
+  },
+  "family": "spider-hubspot001",
+  "x86_64": {
+   "image_id": "sha256:a354e590ff72351449db9ee5b04d153edb65b32426c8e09af094d1dfcd13d972",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-a354e590ff72351449db9ee5b04d153edb65b32426c8e09af094d1dfcd13d972",
+   "registry_digest": "sha256:70413177d810c3b46e76a6fd89c921af8b10384cdfc435cabfef99c74c147ac9"
+  }
+ },
+ "next-v2-spider-intercom001-53e7bd5f9877": {
+  "aarch64": {
+   "path": "image-b3d26a092ac6d5f8914b7a4484cedfb0b1bb353a501254dc5b0e0981a565be9a.sif",
+   "sha256": "b3d26a092ac6d5f8914b7a4484cedfb0b1bb353a501254dc5b0e0981a565be9a"
+  },
+  "family": "spider-intercom001",
+  "x86_64": {
+   "image_id": "sha256:98898aa932189c88f745887019be929e21ab1a76fc0accc7d8ca1c52662f7173",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-98898aa932189c88f745887019be929e21ab1a76fc0accc7d8ca1c52662f7173",
+   "registry_digest": "sha256:d5dd6e2a233616cba9a26e3f53c54624c02b2b119fdf2eab584b934e86395777"
+  }
+ },
+ "next-v2-spider-jira001-e4a11ff792d6": {
+  "aarch64": {
+   "path": "image-6a820a99ed4b0d016409dac79f7b5be1368428862a70b422d263b70138e99d17.sif",
+   "sha256": "6a820a99ed4b0d016409dac79f7b5be1368428862a70b422d263b70138e99d17"
+  },
+  "family": "spider-jira001",
+  "x86_64": {
+   "image_id": "sha256:0707029ff8dc546a50677334c1d7448f3ac26b1bd204988112b2f7dd0b26a743",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-0707029ff8dc546a50677334c1d7448f3ac26b1bd204988112b2f7dd0b26a743",
+   "registry_digest": "sha256:602cfa337da2615d338b33e805acf978a5163107868089613aced412a652d0cf"
+  }
+ },
+ "next-v2-spider-lever001-d938efa0605d": {
+  "aarch64": {
+   "path": "image-433380c72933df54bd49b2447d271afdbddaed00f311903febc3ef5715dd794e.sif",
+   "sha256": "433380c72933df54bd49b2447d271afdbddaed00f311903febc3ef5715dd794e"
+  },
+  "family": "spider-lever001",
+  "x86_64": {
+   "image_id": "sha256:f9370d4416f6ded1557a58d73b9c939e27c19b688cb259d93a7156edf1d82f84",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-f9370d4416f6ded1557a58d73b9c939e27c19b688cb259d93a7156edf1d82f84",
+   "registry_digest": "sha256:de1be6600239bb3a3bdc54f860f4df0ddf88a7fc047c7cddfeca00100ad5bfeb"
+  }
+ },
+ "next-v2-spider-marketo001-d55fa8bac0aa": {
+  "aarch64": {
+   "path": "image-b7e40b98939ff5a570058164bc315f7ee066366b8571e7d3d5f1c4c128630d95.sif",
+   "sha256": "b7e40b98939ff5a570058164bc315f7ee066366b8571e7d3d5f1c4c128630d95"
+  },
+  "family": "spider-marketo001",
+  "x86_64": {
+   "image_id": "sha256:ad36f888ba252d23ecaeb45425532818f8127c498557464e8058de3b01c93be6",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-ad36f888ba252d23ecaeb45425532818f8127c498557464e8058de3b01c93be6",
+   "registry_digest": "sha256:47559a6e4aba9f1dda4e026a8e29cc6f654b2757e80f7b3bd6e081304ac8fca2"
+  }
+ },
+ "next-v2-spider-pendo001-2f77054e09eb": {
+  "aarch64": {
+   "path": "image-3bc4d9976a3229d7c859b2cb6ac96ce23b3c92b246a491c207966ec9ae17fc6b.sif",
+   "sha256": "3bc4d9976a3229d7c859b2cb6ac96ce23b3c92b246a491c207966ec9ae17fc6b"
+  },
+  "family": "spider-pendo001",
+  "x86_64": {
+   "image_id": "sha256:440a25357c88329e7c6c676f3d341617811f0755215c5153ce52adbc3f45f35a",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-440a25357c88329e7c6c676f3d341617811f0755215c5153ce52adbc3f45f35a",
+   "registry_digest": "sha256:ec832b0362a04cc1ccc744725813aadc97a7f1ef7437554bd9d57d762acb1430"
+  }
+ },
+ "next-v2-spider-qualtrics001-8e5ad4757a64": {
+  "aarch64": {
+   "path": "image-18dd93d64a552f7658c0576a1d2385fea78ee3f4b44ff91b6326f387646ccd80.sif",
+   "sha256": "18dd93d64a552f7658c0576a1d2385fea78ee3f4b44ff91b6326f387646ccd80"
+  },
+  "family": "spider-qualtrics001",
+  "x86_64": {
+   "image_id": "sha256:d6530b625b6ff7feed83945df2efcffa86c7d0b117856bda7498c2f1abba1d42",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-d6530b625b6ff7feed83945df2efcffa86c7d0b117856bda7498c2f1abba1d42",
+   "registry_digest": "sha256:43d21316f951546c322b11bd3987005c5c5d4a17a455e5577fe6bf9e0e9be716"
+  }
+ },
+ "next-v2-spider-quickbooks001-843ce1f27b0b": {
+  "aarch64": {
+   "path": "image-f77f5c9ed38931b2339e53cfe3b43338bfe24840f73ea13b1e72270338b1669b.sif",
+   "sha256": "f77f5c9ed38931b2339e53cfe3b43338bfe24840f73ea13b1e72270338b1669b"
+  },
+  "family": "spider-quickbooks001",
+  "x86_64": {
+   "image_id": "sha256:b11aea97ba050def9d8509b90906f8682433421e8bae3fcac9902da4d1008760",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-b11aea97ba050def9d8509b90906f8682433421e8bae3fcac9902da4d1008760",
+   "registry_digest": "sha256:88818d94a9a42e04c63e45cecab89b8176eb8e9204cf7d8793aaf0d2d0b4d472"
+  }
+ },
+ "next-v2-spider-quickbooks002-a8bbf2149e63": {
+  "aarch64": {
+   "path": "image-1cd1e16420baffe4f0feef60544bab92776dd38cfbd24ccaae36775d56fe03ba.sif",
+   "sha256": "1cd1e16420baffe4f0feef60544bab92776dd38cfbd24ccaae36775d56fe03ba"
+  },
+  "family": "spider-quickbooks002",
+  "x86_64": {
+   "image_id": "sha256:c1c6f82dde24610757167c121156db6c272ecb5182d18b3a05403890c0da11bf",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-c1c6f82dde24610757167c121156db6c272ecb5182d18b3a05403890c0da11bf",
+   "registry_digest": "sha256:9119d17da3074555b294309e8a661be61a8c9c7b1d0b9cb8d92e34ce8dfce0fc"
+  }
+ },
+ "next-v2-spider-recharge001-ff34d31f1e07": {
+  "aarch64": {
+   "path": "image-9cf0658a2cd54f799e0774289f9c86d35114d80aef09598948bef1a933e06350.sif",
+   "sha256": "9cf0658a2cd54f799e0774289f9c86d35114d80aef09598948bef1a933e06350"
+  },
+  "family": "spider-recharge001",
+  "x86_64": {
+   "image_id": "sha256:58b9057651341f01f561ba347a7da363d8d0668b8713c7efdc8f9c7b11ebb1e1",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-58b9057651341f01f561ba347a7da363d8d0668b8713c7efdc8f9c7b11ebb1e1",
+   "registry_digest": "sha256:8efa9ec7890a0f3de586c7cbc1295d7d2503f18ef062cec374a4f7dd7e30559f"
+  }
+ },
+ "next-v2-spider-recharge002-f759e66e140d": {
+  "aarch64": {
+   "path": "image-eaf23d399f7c2099deb612cab7f38d5330545b35af446cbc2c1091d2d7192c73.sif",
+   "sha256": "eaf23d399f7c2099deb612cab7f38d5330545b35af446cbc2c1091d2d7192c73"
+  },
+  "family": "spider-recharge002",
+  "x86_64": {
+   "image_id": "sha256:0218aa64295f5aa0fbb755826d1e85d67cbb1c35d307aaef389992a71048f25f",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-0218aa64295f5aa0fbb755826d1e85d67cbb1c35d307aaef389992a71048f25f",
+   "registry_digest": "sha256:f350bf1946b64fc1d864de4ce4b8bd70e92c9dcbafa738ca1d23877f096cdcdc"
+  }
+ },
+ "next-v2-spider-shopify002-d9a16f523bc4": {
+  "aarch64": {
+   "path": "image-8bfe7ab984d0e5dc7827cbbdec5f0f59b7a463f5e64e24ce3611540baa365499.sif",
+   "sha256": "8bfe7ab984d0e5dc7827cbbdec5f0f59b7a463f5e64e24ce3611540baa365499"
+  },
+  "family": "spider-shopify002",
+  "x86_64": {
+   "image_id": "sha256:52cc25b669ddbd0b0be0bf0307534ddf34219cfab9ae11b3441848180ca525ec",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-52cc25b669ddbd0b0be0bf0307534ddf34219cfab9ae11b3441848180ca525ec",
+   "registry_digest": "sha256:321daa511d0e0010a9775dad3bfc8b29e71b66e8c21a7a21bf13b953fbb623aa"
+  }
+ },
+ "next-v2-spider-shopify_holistic_reporting001-83633fb61fa7": {
+  "aarch64": {
+   "path": "image-9d27d5c650c40bff44be7cb996bbe9037ddb205a386321888158b6ac0e3c0eb2.sif",
+   "sha256": "9d27d5c650c40bff44be7cb996bbe9037ddb205a386321888158b6ac0e3c0eb2"
+  },
+  "family": "spider-shopify_holistic_reporting001",
+  "x86_64": {
+   "image_id": "sha256:30b0bc022493bbb01eabb50afe1fb671f9cca797a30f233890f2c1b1a4a8c4ad",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-30b0bc022493bbb01eabb50afe1fb671f9cca797a30f233890f2c1b1a4a8c4ad",
+   "registry_digest": "sha256:bb024a009a9f25b08232a2a7c2799658c4cccbe84ab0c4234fb88e13fd282250"
+  }
+ },
+ "next-v2-spider-social_media001-6da692ebb114": {
+  "aarch64": {
+   "path": "image-8ee110400b707258233a6e6586b7910f7a5bd5e5a641785e1c0a45eeb512b88c.sif",
+   "sha256": "8ee110400b707258233a6e6586b7910f7a5bd5e5a641785e1c0a45eeb512b88c"
+  },
+  "family": "spider-social_media001",
+  "x86_64": {
+   "image_id": "sha256:840cdb948a514f6f7d30e6fe0519f5b5a255d2469884c5e2c50dff70936bb069",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-840cdb948a514f6f7d30e6fe0519f5b5a255d2469884c5e2c50dff70936bb069",
+   "registry_digest": "sha256:d2788583ad79ee126b461e51338307acc070eb8eb254869f1568cdc20a23a55f"
+  }
+ },
+ "next-v2-spider-tickit001-0111d0adcfc2": {
+  "aarch64": {
+   "path": "image-fe04c04f304efe88cced47dfc7a372751de0ea577785c695984406e7f193ced6.sif",
+   "sha256": "fe04c04f304efe88cced47dfc7a372751de0ea577785c695984406e7f193ced6"
+  },
+  "family": "spider-tickit001",
+  "x86_64": {
+   "image_id": "sha256:2e0d9940b3aad2c78bc40786067572f9a1712e3644a4d93648cae915aff4c2e4",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-2e0d9940b3aad2c78bc40786067572f9a1712e3644a4d93648cae915aff4c2e4",
+   "registry_digest": "sha256:2e9612366c31f047f11298e6b3ad53f8f78828765e1bbc2711a61c7f45a7cf44"
+  }
+ },
+ "next-v2-spider-tickit002-d26cf28004e3": {
+  "aarch64": {
+   "path": "image-55c3da875d435f1f7969dac8caf3292ddc40a8fd23abb6d62e0a69589d5ee992.sif",
+   "sha256": "55c3da875d435f1f7969dac8caf3292ddc40a8fd23abb6d62e0a69589d5ee992"
+  },
+  "family": "spider-tickit002",
+  "x86_64": {
+   "image_id": "sha256:ceee5d3f427135df0b7b83265c7a45f6a4a60abee1b6fc3f6f8b5c6baf79aa6a",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-ceee5d3f427135df0b7b83265c7a45f6a4a60abee1b6fc3f6f8b5c6baf79aa6a",
+   "registry_digest": "sha256:814dc9ecfb12d0aa41ae4bd0cc3e5a5babe1444a1f51945c580c44b217fcb329"
+  }
+ },
+ "next-v2-spider-workday001-2235b85931ed": {
+  "aarch64": {
+   "path": "image-02ffcd958bede93d6a47113038670f7261c0f27d925d16648906d081bb109f5f.sif",
+   "sha256": "02ffcd958bede93d6a47113038670f7261c0f27d925d16648906d081bb109f5f"
+  },
+  "family": "spider-workday001",
+  "x86_64": {
+   "image_id": "sha256:e92cbcf71026ce194a30326fcd07e9a0270226d2f02ba2308770abb300978a32",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-e92cbcf71026ce194a30326fcd07e9a0270226d2f02ba2308770abb300978a32",
+   "registry_digest": "sha256:0439ee6a74e9fcb69ab1d263df8d9a31bb504a20ada543eb565c2ed681af966f"
+  }
+ },
+ "next-v2-spider-workday002-4d890b0f554b": {
+  "aarch64": {
+   "path": "image-d5989668e96267a8996a89924591230d0b0a681623eafc4a147b004a175a7995.sif",
+   "sha256": "d5989668e96267a8996a89924591230d0b0a681623eafc4a147b004a175a7995"
+  },
+  "family": "spider-workday002",
+  "x86_64": {
+   "image_id": "sha256:670ac34a94e8f2c8f9b7f1b923e65804deaa936c9743d3cc408fddaa5f7db6b0",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-670ac34a94e8f2c8f9b7f1b923e65804deaa936c9743d3cc408fddaa5f7db6b0",
+   "registry_digest": "sha256:f9302870cb5cbab57208777dc9e2c0c0b3be2302e5cd1b4d50f7072afe591e0b"
+  }
+ },
+ "next-v2-spider-xero_new001-a5a851e29953": {
+  "aarch64": {
+   "path": "image-21c4bbe2c70fd2f0a8506268c5b68ac27185a01dc0d280cb0fde68c3c229c551.sif",
+   "sha256": "21c4bbe2c70fd2f0a8506268c5b68ac27185a01dc0d280cb0fde68c3c229c551"
+  },
+  "family": "spider-xero_new001",
+  "x86_64": {
+   "image_id": "sha256:2e1b05a70cb3d078529ee7a8eebbbe1b65141cea8147122c540756b07ef82975",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-2e1b05a70cb3d078529ee7a8eebbbe1b65141cea8147122c540756b07ef82975",
+   "registry_digest": "sha256:9ad7bf78b561c8c912c4cf61f027c3646936938e5ce911bb9d140c5876c72c06"
+  }
+ },
+ "next-v2-spider-xero_new002-c0a977c18857": {
+  "aarch64": {
+   "path": "image-35f73951b07db93434b32b9651f715d22018e9a3c26005f7640c0376bd38a5f8.sif",
+   "sha256": "35f73951b07db93434b32b9651f715d22018e9a3c26005f7640c0376bd38a5f8"
+  },
+  "family": "spider-xero_new002",
+  "x86_64": {
+   "image_id": "sha256:9c098ef14b9c44b84ed4d3d07c41796358d298bada5c8ae54706e1ae3e36e164",
+   "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-9c098ef14b9c44b84ed4d3d07c41796358d298bada5c8ae54706e1ae3e36e164",
+   "registry_digest": "sha256:5616831ee87bd90994c2408239fadc8914b8e37e4de64845727cf4b7abc4c13d"
+  }
+ }
+}

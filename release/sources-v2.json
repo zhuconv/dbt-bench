@@ -1,0 +1,263 @@
+{
+ "written_by": {
+  "tool": "build_release_texts.py",
+  "sha256": "37db980170f11c95c60864d7e56b75f12331ef5cde9fce1b5f8cb5a8b1b6f607"
+ },
+ "request": "2026-12-02: the license texts that DATA-NOTICE.md lists under \"License texts\": LICENSES/, DEB's NOTICE, which the release carries as release/third-party-notices/deb-notice.txt, and the GPL-3.0 text for components/gpl-3.0/, each with its source URL, the SPDX release and sha256",
+ "spdx_release": {
+  "repository": "https://github.com/spdx/license-list-data",
+  "tag": "v3.29.0",
+  "tag_object": "76c9a79bb7d2bf851143b76b3935a4d7cbaa644b",
+  "commit": "31ba1a50e5397e00a304dbadc76531740e89ee48",
+  "tag_checked": "git ls-remote https://github.com/spdx/license-list-data refs/tags/v3.29.0 -> 76c9a79b (tag), ^{} 31ba1a50 (commit)",
+  "same_as": "the release pinned for the license texts in the task images (pytest-json-ctrf's MIT.txt there is b05785f9f18e)"
+ },
+ "files": [
+  {
+   "path": "LICENSES/Apache-2.0.txt",
+   "license": "Apache-2.0",
+   "source": {
+    "repository": "https://github.com/spdx/license-list-data",
+    "tag": "v3.29.0",
+    "tag_object": "76c9a79bb7d2bf851143b76b3935a4d7cbaa644b",
+    "commit": "31ba1a50e5397e00a304dbadc76531740e89ee48",
+    "path": "text/Apache-2.0.txt",
+    "url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/Apache-2.0.txt",
+    "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+    "bytes": 10280,
+    "fetched_utc": "2026-12-02T07:07:40Z"
+   },
+   "changed": null,
+   "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+   "bytes": 10280
+  },
+  {
+   "path": "LICENSES/MIT.txt",
+   "license": "MIT",
+   "source": {
+    "repository": "https://github.com/spdx/license-list-data",
+    "tag": "v3.29.0",
+    "tag_object": "76c9a79bb7d2bf851143b76b3935a4d7cbaa644b",
+    "commit": "31ba1a50e5397e00a304dbadc76531740e89ee48",
+    "path": "text/MIT.txt",
+    "url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/MIT.txt",
+    "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+    "bytes": 1078,
+    "fetched_utc": "2026-12-02T07:07:40Z"
+   },
+   "changed": {
+    "what": "the copyright line: SPDX's placeholder replaced by the upstream's notice",
+    "from": "Copyright (c) <year> <copyright holders>",
+    "to": "Copyright (c) 2024 bird_sql",
+    "notice_of": "Spider2 (xlang-ai/Spider2), its LICENSE at cafb867313aab4e674652054198f383cf4018943 (sources.lock spider2 upstream_revision)",
+    "upstream_license": {
+     "url": "https://raw.githubusercontent.com/xlang-ai/Spider2/cafb867313aab4e674652054198f383cf4018943/LICENSE",
+     "sha256": "fc8aef2000733079c37d42876179d928ae1634dbe088b81bf54e0f14c68aa1a3",
+     "bytes": 1065,
+     "fetched_utc": "2026-12-02T07:08:32Z",
+     "same_words_as_this_file": true
+    }
+   },
+   "sha256": "17a8bec50b794d8555cc59c134d9d20d0cd5ad1e9a05685dd6423f03c3eab485",
+   "bytes": 1065
+  },
+  {
+   "path": "LICENSES/BSD-2-Clause.txt",
+   "license": "BSD-2-Clause",
+   "source": {
+    "repository": "https://github.com/spdx/license-list-data",
+    "tag": "v3.29.0",
+    "tag_object": "76c9a79bb7d2bf851143b76b3935a4d7cbaa644b",
+    "commit": "31ba1a50e5397e00a304dbadc76531740e89ee48",
+    "path": "text/BSD-2-Clause.txt",
+    "url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/BSD-2-Clause.txt",
+    "sha256": "f32fb3b417a194167cfad068223fc975ba96c5960513a10f66a3c28720aec1df",
+    "bytes": 1267,
+    "fetched_utc": "2026-12-02T07:07:40Z"
+   },
+   "changed": {
+    "what": "the copyright line: SPDX's placeholder replaced by the upstream's notice",
+    "from": "Copyright (c) <year> <owner> ",
+    "to": "Copyright (c) 2014, Dale Scott\nAll rights reserved.",
+    "notice_of": "MyWind (dalers/mywind), its LICENSE at 0036c3ca2f2a010b77c7880a3b4badf85dbcfc7a (the default branch's head when read; the data's own commit is not known)",
+    "upstream_license": {
+     "url": "https://raw.githubusercontent.com/dalers/mywind/0036c3ca2f2a010b77c7880a3b4badf85dbcfc7a/LICENSE",
+     "sha256": "0d1b41d70ec1117c1d7a63cbee7c534bce98cfd688db313e2bf119bf0dc00e35",
+     "bytes": 1292,
+     "fetched_utc": "2026-12-02T07:08:32Z",
+     "same_words_as_this_file": false
+    },
+    "differs_from_upstream": "Word for word the same except the list markers: upstream writes \"*\" for SPDX's \"1.\" and \"2.\". SPDX's template makes both the copyright line and the markers variables. The copyright line is the upstream's notice, kept whole: \"Copyright (c) 2014, Dale Scott\", with \"All rights reserved.\""
+   },
+   "sha256": "76a702cfdac11469b1bfc5425fdbb4a1662c8552d30835033a0c0529bab802e9",
+   "bytes": 1289
+  },
+  {
+   "path": "LICENSES/CC-BY-4.0.txt",
+   "license": "CC-BY-4.0",
+   "source": {
+    "repository": "https://github.com/spdx/license-list-data",
+    "tag": "v3.29.0",
+    "tag_object": "76c9a79bb7d2bf851143b76b3935a4d7cbaa644b",
+    "commit": "31ba1a50e5397e00a304dbadc76531740e89ee48",
+    "path": "text/CC-BY-4.0.txt",
+    "url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/CC-BY-4.0.txt",
+    "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+    "bytes": 17023,
+    "fetched_utc": "2026-12-02T07:07:40Z"
+   },
+   "changed": null,
+   "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+   "bytes": 17023
+  },
+  {
+   "path": "LICENSES/CC-BY-SA-4.0.txt",
+   "license": "CC-BY-SA-4.0",
+   "source": {
+    "repository": "https://github.com/spdx/license-list-data",
+    "tag": "v3.29.0",
+    "tag_object": "76c9a79bb7d2bf851143b76b3935a4d7cbaa644b",
+    "commit": "31ba1a50e5397e00a304dbadc76531740e89ee48",
+    "path": "text/CC-BY-SA-4.0.txt",
+    "url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/CC-BY-SA-4.0.txt",
+    "sha256": "cde7883b9050a1104f4ac19a1572aafd6e5d7323b68351aaf51fbf4beba54966",
+    "bytes": 18375,
+    "fetched_utc": "2026-12-02T07:07:40Z"
+   },
+   "changed": null,
+   "sha256": "cde7883b9050a1104f4ac19a1572aafd6e5d7323b68351aaf51fbf4beba54966",
+   "bytes": 18375
+  },
+  {
+   "path": "LICENSES/CC-BY-NC-SA-4.0.txt",
+   "license": "CC-BY-NC-SA-4.0",
+   "source": {
+    "repository": "https://github.com/spdx/license-list-data",
+    "tag": "v3.29.0",
+    "tag_object": "76c9a79bb7d2bf851143b76b3935a4d7cbaa644b",
+    "commit": "31ba1a50e5397e00a304dbadc76531740e89ee48",
+    "path": "text/CC-BY-NC-SA-4.0.txt",
+    "url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/CC-BY-NC-SA-4.0.txt",
+    "sha256": "600ca4e25fe11762b75a97e714707fab48bb778374e92d24c6ca068791661c11",
+    "bytes": 19018,
+    "fetched_utc": "2026-12-02T07:07:40Z"
+   },
+   "changed": null,
+   "sha256": "600ca4e25fe11762b75a97e714707fab48bb778374e92d24c6ca068791661c11",
+   "bytes": 19018
+  },
+  {
+   "path": "components/gpl-3.0/GPL-3.0.txt",
+   "license": "GPL-3.0",
+   "source": {
+    "repository": "https://github.com/spdx/license-list-data",
+    "tag": "v3.29.0",
+    "tag_object": "76c9a79bb7d2bf851143b76b3935a4d7cbaa644b",
+    "commit": "31ba1a50e5397e00a304dbadc76531740e89ee48",
+    "path": "text/GPL-3.0-only.txt",
+    "url": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/GPL-3.0-only.txt",
+    "sha256": "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0",
+    "bytes": 34674,
+    "fetched_utc": "2026-12-02T07:07:40Z"
+   },
+   "same_bytes_as": "https://raw.githubusercontent.com/spdx/license-list-data/31ba1a50e5397e00a304dbadc76531740e89ee48/text/GPL-3.0-or-later.txt",
+   "changed": null,
+   "sha256": "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0",
+   "bytes": 34674,
+   "why_this_name": "the upstream LICENSE (tnightengale/dbt-activity-schema) says neither \"only\" nor \"or later\" (DATA-NOTICE, activity); the two SPDX files are byte-identical"
+  },
+  {
+   "path": "release/third-party-notices/deb-notice.txt",
+   "source": {
+    "repository": "https://github.com/Snowflake-Labs/data-eng-bench",
+    "commit": "a3278ad102829a6084dde086244a0ef665a8011c",
+    "commit_from": "repo/sources.lock.yaml, sources.deb (revision = upstream_revision; adapter_revision upstream_harbor_tasks)",
+    "path": "NOTICE",
+    "url": "https://raw.githubusercontent.com/Snowflake-Labs/data-eng-bench/a3278ad102829a6084dde086244a0ef665a8011c/NOTICE",
+    "fetched_utc": "2026-12-01T18:49Z",
+    "copied_from": {
+     "what": "our copy of that file, fetched at that commit",
+     "sha256": "9353aad1df76099d45c1f66e29652e6a0d572c75670dd8efff929ba34176788a"
+    },
+    "master_identical_on": "2026-12-01T18:50Z"
+   },
+   "in_repository": {
+    "what": "the repository's own copy, which the release uses; the same bytes",
+    "repository": "https://github.com/zhuconv/dbt-bench",
+    "commit": "98ff6e218da5b83712a5529b9035eb5d8ff1575e",
+    "path": "release/third-party-notices/deb-notice.txt",
+    "url": "https://raw.githubusercontent.com/zhuconv/dbt-bench/98ff6e218da5b83712a5529b9035eb5d8ff1575e/release/third-party-notices/deb-notice.txt",
+    "fetched_utc": "2026-12-03T02:45:10Z"
+   },
+   "changed": null,
+   "sha256": "9353aad1df76099d45c1f66e29652e6a0d572c75670dd8efff929ba34176788a",
+   "bytes": 1694
+  }
+ ],
+ "notice_search": {
+  "what": "root listings of the Apache-2.0 upstreams at the commits taken, for NOTICE files (Apache-2.0 4(d)); only data-eng-bench has one",
+  "fetched_utc": "2026-12-02T07:09:03Z",
+  "listings": [
+   {
+    "listing": "Snowflake-Labs_data-eng-bench.json",
+    "sha256": "15e0b7dfdd952036c0781034da225df3cbf5167c5d57ac7484a341b11e009a28",
+    "entries": 16,
+    "notice_files": [
+     "NOTICE"
+    ]
+   },
+   {
+    "listing": "cloudera_dbt-hive-example.json",
+    "sha256": "8760e29b2cd523c44e818e7f0cf1c11342fbafcd838fec778f60188b39f119d6",
+    "entries": 5,
+    "notice_files": []
+   },
+   {
+    "listing": "dbt-labs_ade-bench.json",
+    "sha256": "659f39f5f6c6f31da8ce92ebe0a8714af8a511a774d5f5947e74aa1331dfcae8",
+    "entries": 24,
+    "notice_files": []
+   },
+   {
+    "listing": "garystafford_dbt-redshift-demo.json",
+    "sha256": "1b13d02b444cc55e70277759add87ba0710f3216aae8db52e9f4ac621191413a",
+    "entries": 14,
+    "notice_files": []
+   },
+   {
+    "listing": "gh_ade_sub.json",
+    "sha256": "5d4ca2d72eea5d5f5fb5c28728fb82b2140638178f2da8e7a8fff375a59101f6",
+    "entries": 48,
+    "notice_files": []
+   },
+   {
+    "listing": "harbor-framework_harbor-datasets.json",
+    "sha256": "57771fc569a3bc8cc5c16ab722cf38ea0724f336bc30fa7f61a18164c57889c3",
+    "entries": 4,
+    "notice_files": []
+   },
+   {
+    "listing": "hf_root.json",
+    "sha256": "fb66596fe32b65998a1c1f45be4c762e375002cf3c9d173cea2610f72d04f01a",
+    "entries": 5,
+    "notice_files": []
+   },
+   {
+    "listing": "hf_spider2.json",
+    "sha256": "c0832bcd52d267ee59662b34d1b178b66a30f0884d0b1285037c594b510e4d4a",
+    "entries": 64,
+    "notice_files": []
+   },
+   {
+    "listing": "xlang-ai_Spider2.json",
+    "sha256": "e17e3f7053e09f33ab18fe8f24e230e204cea0ce006ad673ced8f73a71522b54",
+    "entries": 8,
+    "notice_files": []
+   }
+  ],
+  "apis": [
+   "https://api.github.com/repos/<owner>/<repo>/contents/?ref=<commit>",
+   "https://huggingface.co/api/datasets/harborframework/harbor-datasets/tree/<rev>[/<dir>]"
+  ]
+ }
+}

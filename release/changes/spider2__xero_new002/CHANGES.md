@@ -1,0 +1,49 @@
+# Changes in next-v2: spider2__xero_new002
+
+Base: original original-f979402d70800c46 (tree f979402d7080). change.json sha256 194ccffefeb3.
+
+| change | categories | paths |
+|---|---|---|
+| C1 | E4 | env/clock-pin, env/env.json |
+| C2 | E1 | instruction.md |
+| C3 | T2 | solution |
+| C4 | V2 | verifier |
+| C5 | E4 | env/clock-pin/README.md, env/clock-pin/apptainer-clock-pin.def.in, env/env.json |
+
+## C1 (E4)
+
+The upstream balance-sheet SQL reads current_date: the calendar spine runs to the current month + 1 and the year-end CTE casts <current year>||'-2-29' (organization fiscal year ends 02-29). Gold was built with current_date in September 2024. On the real clock (2026-11-25) the real solution fails ('Conversion Error: date field value out of range: "2026-2-29"'); in 2028 it would build but differ. Pin dbt's wall clock to 2024-09-08T12:00:00Z through /usr/local/bin/dbt (env/clock-pin, pinned-epoch 1725796800). Only dbt processes see the pinned date; the native verifier only reads the database. env/env.json declares the clock_pin item (LAYOUT 6.2 env layout), which the image family's clock_pin step reads. It was added on 2026-11-25: without it the x86 images had no /opt/dbt-bench-clock, and the real solution failed there on the real clock (verifier-port witness case, out/verifier-pilot).
+
+## C2 (E1)
+
+LAYOUT v1 4.3: dbt packages are installed at build time and the container has no network. The `dbt deps` bullet becomes our review's final sentence (2026-11-25): "The dbt packages this project uses are already installed, and there is no network access." `dbt deps` works offline with the store, so there is no "do not run" line. Nothing else in the instruction changes.
+
+## C3 (T2)
+
+Replace the copy-gold solve.sh with a real input-based solution: the fivetran/dbt_xero v0.6.2 models (Apache-2.0, byte-identical to upstream, the 2026-11-07 public-SQL lead) built by `dbt run` from the task's raw Xero tables. Under the pinned clock it passes the unchanged native verifier twice with identical outputs (xero__balance_sheet_report); vs gold all values agree to 9 significant digits (float tails <= 1.2e-10).
+
+### Replaced reference (C3, T2): the original solution
+
+- **What:** `solution/config.json` (a0946f43e423), `solution/gold.duckdb` (f2e970f02296), `solution/solve.sh` (d836f544c370); upstream https://huggingface.co/datasets/harborframework/harbor-datasets at 82d1fb0c144d28b1fd9852006cee0a39e74bd4a8 (datasets/spider2-dbt/xero_new002/solution). Kept verbatim under `original/` in the change set; never run.
+- **Result:** native score 1.0; port verdict fail (deliverables:xero__balance_sheet_report, workflow:xero__balance_sheet_report).
+  - `main.xero__balance_sheet_report`: 1170 of 1170 gold rows differ (0 cells; the original has 0 rows).
+    - (table): `(relation)` is "absent" in the original, "1170 rows" in gold.
+- **Problem:** `original/solution/solve.sh` L37-52: For each table config.json names, it copies the expected output from /solution/gold.duckdb (L24; the same bytes as tests/gold.duckdb), ATTACHed read-only at L34, into the task database: DROP VIEW and DROP TABLE (L40-L41), then CREATE TABLE AS SELECT * FROM gold_db.<table> (L45). It writes no dbt model and reads none of the task's inputs. Here it copies 1 table(s): xero__balance_sheet_report.
+- **Problem:** `original/solution/config.json` L5-7: condition_tabs: the tables the script copies from gold.
+- **Why not used:** contradicts instruction.md L18: "Complete or fix the dbt models to produce the correct table outputs. Run `dbt run` to execute the transformations."; contradicts instruction.md L24: "- Run `dbt run` to execute all models".
+
+## C4 (V2)
+
+next-v2 verifier port (our review verifier/PORTING.md c32e066b30d6; pendo001 pattern). After the trusted rebuild of the agent's own models, the deliverables are compared by column name: xero__balance_sheet_report in every gold column, against gold base tables. Native: test_dbt.py checks xero__balance_sheet_report: 6 of 8 columns (not date_month, source_relation). Built with tools/port_verifier.py on next-v2-spider-xero_new002-d6de0ce6e8b8 (x86_64 build) and our review's official assembled tree (index-env.json 6809e12038d5, env-258e0bc1baa649cb); the instruction promises no rerun, so the rebuild runs once (PORTING rule 6; searched for idempotent, incremental, rerun/re-run, run again, second run, run twice). Cases run with tools/run_cases.py at 1 CPU with --oracle, whose solve.sh is this set's solution/ (the assembled tree already carried it; evidence/verifier/solution-note.json). 4/4 as expected: real-solution, oracle score 1; mut-balance-sheet-report-source-relation, tables-without-models score 0, and native alone accepts 2 of those (mut-balance-sheet-report-source-relation, tables-without-models); every negative names the failure it expects (expect_failed in its case.json) and failed there, none timed out or ended as verifier_error, at normal load (highest 1-minute load 43.18 on 64 cores). Budget: native 200 s + added 380 s, within the task's verifier timeout of 600 s (task.toml) less 10 s. The slowest case took 22 s in the verifier.
+
+## C5 (E4)
+
+Release wording for the clock pin: the aarch64 build of the clock shim is recorded, and the clock-pin notes no longer name build hosts or internal roles. env/clock-pin/README.md (a2db4a78e801 -> 81ea867ea533) is the copy all six clock-pinned tasks now share: line 3 says what the folder is ('An env input of the task's image family') instead of naming its owners, and the build lines record both shims by sha256, x86_64 1c30f416c44c and aarch64 0da2ff4a3b30, each from two byte-equal builds of pinclock.c (d929105419c7) in the pinned gcc image (its arm64 variant for aarch64); no other line changes. env/clock-pin/apptainer-clock-pin.def.in (c7fe65008c39 -> df9929665054) changes only on line 1, which now ends '(ARM64; also works on x86_64).' and no longer names a build host. env/env.json (392d4e588085 -> f570dd60f8fa): "schema" becomes "next-v2-env/1", and its files list gives the two new sha256; the pinned epoch (1725796800), pinclock.c, dbt-wrapper.sh and Dockerfile.clock-pin are unchanged. evidence/shim-aarch64.json is the aarch64 build record: the shim's sha256, the compiler image digest and command, the two builds byte-equal, an AArch64 ELF, and a pin test in which `date` under the shim gave the pinned hour of its test epoch (2026-11-08T12) instead of the real one. Earlier citations now carry the new sha256: env/env.json in C1. No check reads these notes and the shim's code is unchanged, so the verdicts stand. The clock-pin folder is part of the task's image recipe, so the task gets a new env_id; it is re-assembled and piloted.
+
+## Stage full (normalization full-3, LAYOUT 3.2 step 3)
+
+Task version `next-v2-16954ef8672ed044`; archive `spider2__xero_new002--next-v2-16954ef8672ed044.tar.gz` (sha256 5bee0affcca8). These paths differ from the env stage:
+
+- `task.toml`: `docker_image = "next-v2-spider-xero_new002-c0a977c18857"`, the environment's id (not set before).
+- `environment/next-v2-image.json`: new; names the environment `next-v2-spider-xero_new002-c0a977c18857` (family `spider-xero_new002`), which tools/deploy_task.py maps to the image for each backend.
+- `tests/`: the next-v2 verifier, byte for byte from pilot `pilot-2` (port record sha256 b02857780306, verifier `next-v2-verifier-a32771c7829d`): 15 paths, except that `tests/next-v2/task.json` also names the aarch64 environment files (2 files). They come from the aarch64 facts (sha256 0f3a0a986c7c), recorded in the task's aarch64 image under the verifier's rule for a second architecture: Python, site-packages, home and the dbt package trees equal to x86_64's, and the start inventory and every expected output byte for byte the same.

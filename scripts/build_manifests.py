@@ -14,17 +14,30 @@ Sources, all public:
                                                 a repository file already records must not change
 
 Writes release/manifests/{test-v1,eval-test-v1,train-v1}.json and copies the templates of the
-next-v1 and train versions to release/manifests/templates/. It pulls no image, sends no model
-request and uploads nothing. --check regenerates into a temporary directory and fails if the
-committed manifests differ.
+next-v1 and train versions to release/manifests/templates/.
+
+DBT Bench v2 adds release/manifests/{test-v2,train-v2}.json, built from committed v2 records:
+  release/splits-v2.json                        each v2 task's label
+  release/assets-v2.json                        the archives on Release assets-v2-<date> and the
+                                                pushed images (written when they were published)
+  release/jobs/, release/changes/               the Harbor job config per architecture and each
+                                                task's CHANGES.md
+  ghcr.io/zhuconv/dbt-bench-images              linux-arm64: as above; linux-amd64: a Docker image
+                                                whose manifest's config digest must equal the
+                                                recorded image id
+
+It pulls no image, sends no model request and uploads nothing. --check regenerates into a
+temporary directory and fails if the committed manifests differ.
 """
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import shutil
 import sys
 import tarfile
 import tempfile
+import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'src'), str(ROOT / 'scripts')]
@@ -272,6 +285,132 @@ def stale_files(new, committed):
     return sorted(k for k in a.keys() | b.keys() if k not in a or k not in b or a[k].read_bytes() != b[k].read_bytes())
 
 
+# DBT Bench v2: one manifest per split, from committed v2 records only.
+V2_SPLIT = 'release/splits-v2.json'
+V2_ASSETS = 'release/assets-v2.json'
+V2_JOBS = {'linux-amd64': 'release/jobs/job-docker.json', 'linux-arm64': 'release/jobs/job-apptainer.json'}
+V2_PATCHES = 'release/runtime-patches-v2.json'
+V2_CHANGES = 'release/changes'
+V2_RELEASE = 'https://github.com/zhuconv/dbt-bench/releases/download/'
+DOCKER_REF = 'ghcr.io/zhuconv/dbt-bench-images:'
+V2_PROTOCOL = {
+    'harbor': '0.25.0 (runtime/uv.lock)',
+    'checked_with': 'Harbor oracle and nop agents on every task, one attempt, timeout multiplier 1.0',
+    'linux-amd64': 'Docker; scripts/deploy_task.py --backend docker --network no-network; release/jobs/job-docker.json',
+    'linux-arm64': 'Apptainer with the patches in release/runtime-patches-v2.json; scripts/deploy_task.py --backend '
+                   'apptainer --network keep; release/jobs/job-apptainer.json',
+}
+V2_DESCRIPTIONS = {
+    'test-v2': {'title': 'DBT Bench v2, test split',
+                'description': 'The test tasks of DBT Bench v2. Archives are on Release {tag}.',
+                'training_use': 'prohibited: test-split tasks and their trajectories must never be used for training'},
+    'train-v2': {'title': 'DBT Bench v2, train split',
+                 'description': 'The train tasks of DBT Bench v2. Archives are on Release {tag}.',
+                 'training_use': 'allowed: rollouts generated on these train tasks may be used as training data'},
+}
+
+
+def docker_lookup(tag):
+    """(registry digest, config digest, image bytes) of ghcr.io/zhuconv/dbt-bench-images:<tag>, anonymously.
+
+    The config digest is the image id that Docker reports for the pulled image.
+    """
+    with urllib.request.urlopen(f'{worker.REGISTRY}/token?scope=repository:{worker.IMAGE_REPO}:pull', timeout=60) as r:
+        token = json.load(r)['token']
+    accept = 'application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json'
+    with urllib.request.urlopen(worker._registry_request(token, f'manifests/{tag}', accept), timeout=60) as r:
+        body, header = r.read(), r.headers.get('Docker-Content-Digest')
+    digest = 'sha256:' + hashlib.sha256(body).hexdigest()
+    if header and header != digest:
+        raise RuntimeError(f'{tag}: the registry digest header does not match the manifest bytes')
+    m = json.loads(body)
+    if 'config' not in m or 'layers' not in m:
+        raise ValueError(f'{tag}: expected a single-platform image manifest')
+    return digest, m['config']['digest'], m['config']['size'] + sum(x['size'] for x in m['layers'])
+
+
+def v2_images(rec, sif_lookup, image_lookup):
+    arm, amd = rec['linux-arm64'], rec['linux-amd64']
+    digest, config, size = image_lookup(amd['tag'])
+    if config != amd['image_id']:
+        raise ValueError(f'{amd["tag"]}: the registry image id {config} differs from {amd["image_id"]}')
+    if amd.get('registry_digest') and amd['registry_digest'] != digest:
+        raise ValueError(f'{amd["tag"]}: registry digest {digest} differs from {amd["registry_digest"]} in {V2_ASSETS}')
+    return {
+        'linux-arm64': image(arm['tag'], arm['sif_sha256'], arm['bytes'], sif_lookup, arm.get('registry_digest'),
+                             V2_ASSETS if arm.get('registry_digest') else None),
+        'linux-amd64': {'available': True, 'tag': amd['tag'], 'ref': DOCKER_REF + amd['tag'], 'image_id': config,
+                        'bytes': size, 'registry_digest': digest,
+                        'registry_digest_source': V2_ASSETS if amd.get('registry_digest') else 'GHCR lookup'},
+    }
+
+
+def v2_task(root, key, label, a, tag, jobs):
+    changes = f'{V2_CHANGES}/{key}/CHANGES.md'
+    entry = {
+        'task_key': key, 'task_version': a['task_version'], 'source': a['source'], 'split': label,
+        'origin': f'DBT Bench v2 (Release {tag})',
+        'archive': {'url': V2_RELEASE + f'{tag}/{a["filename"]}', 'filename': a['filename'], 'bytes': a['bytes'],
+                    'sha256': a['sha256'], 'extract_subdir': key, 'tree_sha256': a['tree_sha256'],
+                    'tests_tree_sha256': a['tests_tree_sha256']},
+        'job_configs': jobs,
+        'native_budgets_sec': {'agent': a['agent_timeout_sec'], 'verifier': a['verifier_timeout_sec']},
+        'changes': io.evidence_ref(root / changes, root),
+    }
+    if 'license' in a:
+        entry['license'] = a['license']
+    return entry
+
+
+def manifest_v2(name, tasks, inputs, split_ref, tag, with_images):
+    m = {'schema_version': 1, 'name': name,
+         **{k: v.format(tag=tag) for k, v in V2_DESCRIPTIONS[name].items()},
+         'protocol': V2_PROTOCOL, 'split': split_ref, 'generated_by': 'scripts/build_manifests.py', 'inputs': inputs}
+    if with_images:
+        m['image_registry'] = 'ghcr.io/zhuconv/dbt-bench-images'
+        m['registry_check'] = ('Every tag resolved anonymously at generation time to this registry digest: on '
+                               'linux-arm64 to one SIF layer with this sif_sha256 and size, the image identity; on '
+                               'linux-amd64 to an image manifest whose config digest is this image_id. Verify the '
+                               'identity after every pull.')
+        m['architectures'] = {arch: {'tasks_with_image': sum(1 for t in tasks if t['images'][arch]['available']),
+                                     'tasks_without_image': sorted(t['task_key'] for t in tasks
+                                                                   if not t['images'][arch]['available'])}
+                              for arch in ARCHES}
+    m['task_count'] = len(tasks)
+    m['tasks'] = sorted(tasks, key=lambda t: t['task_key'])
+    return m
+
+
+def build_v2(root, output, sif_lookup=registry_lookup, image_lookup=docker_lookup, with_images=True):
+    """Write test-v2.json and train-v2.json into output; return them. with_images=False is for staging
+    before the images are pushed: the image entries are left out."""
+    root, output = Path(root), Path(output)
+    doc = io.read_json(root / V2_SPLIT)
+    labels = {t['key']: t['split'] for t in doc['tasks']}
+    rec = io.read_json(root / V2_ASSETS)
+    if set(rec['archives']) != set(labels):
+        raise ValueError(f'{V2_ASSETS} and {V2_SPLIT} name different tasks')
+    tag = rec['release_tag']
+    jobs = {arch: io.evidence_ref(root / p, root) for arch, p in V2_JOBS.items()}
+    inputs = [io.evidence_ref(root / p, root) for p in (V2_SPLIT, V2_ASSETS, *V2_JOBS.values(), V2_PATCHES)]
+    split_ref = {**io.evidence_ref(root / V2_SPLIT, root), 'source': doc['source']}
+    by_split = {'test': [], 'train': []}
+    for key in sorted(labels):
+        a = rec['archives'][key]
+        t = v2_task(root, key, labels[key], a, tag, jobs)
+        if with_images:
+            t['images'] = v2_images(rec['images'][a['env_id']], sif_lookup, image_lookup)
+        by_split[labels[key]].append(t)
+    if any(len(by_split[s]) != doc['counts'][s] for s in by_split):
+        raise ValueError(f'Manifest sizes differ from the counts in {V2_SPLIT}')
+    result = {f'{s}-v2': manifest_v2(f'{s}-v2', by_split[s], inputs, split_ref, tag, with_images)
+              for s in ('test', 'train')}
+    output.mkdir(parents=True, exist_ok=True)
+    for name, value in result.items():
+        io.write_json(output / f'{name}.json', value)
+    return result
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--gpu-kit', type=Path, help='a downloaded gpu-kit-v1.tar (default: download it)')
@@ -281,6 +420,7 @@ def main():
         kit = open_kit(a.gpu_kit, tmp)
         target = Path(tmp) / 'out' if a.check else ROOT / OUTPUT
         result = build(ROOT, kit, target)
+        result.update(build_v2(ROOT, target))
         stale = stale_files(target, ROOT / OUTPUT) if a.check else []
     summary = {name: {'tasks': m['task_count'], **{arch: m['architectures'][arch]['tasks_with_image'] for arch in ARCHES}}
                for name, m in result.items()}
