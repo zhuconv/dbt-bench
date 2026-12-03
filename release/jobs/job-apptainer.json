@@ -1,0 +1,19 @@
+{
+  "job_name": "oracle-nop",
+  "jobs_dir": "jobs",
+  "n_attempts": 1,
+  "n_concurrent_trials": 8,
+  "timeout_multiplier": 1.0,
+  "retry": {"max_retries": 0},
+  "environment": {
+    "type": "singularity",
+    "env": {"DB_TYPE": "duckdb"},
+    "kwargs": {"singularity_no_mount": "home,tmp,cwd,hostfs,bind-paths"}
+  },
+  "agents": [
+    {"name": "oracle", "env": {"DB_TYPE": "duckdb"}},
+    {"name": "nop", "env": {"DB_TYPE": "duckdb"}}
+  ],
+  "verifier": {"env": {"DB_TYPE": "duckdb"}},
+  "datasets": [{"path": "tasks"}]
+}

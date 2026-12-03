@@ -1,0 +1,614 @@
+{
+ "source": {
+  "version": "v3-s2-frozen-2026-11-17",
+  "sha256": "535584b60d5fd6a8cce5906bf648425952887ba2b73067b6a843f30408b98245"
+ },
+ "note": "Each task keeps the label of its key in the source split, frozen on 2026-11-17 for the first version. Labels were assigned by family, so related tasks share a label.",
+ "labels": {
+  "train": "may be trained on",
+  "test": "held out of our own training"
+ },
+ "counts": {
+  "tasks": 97,
+  "train": 73,
+  "test": 24,
+  "by_benchmark": {
+   "ADE-bench": {
+    "train": 12,
+    "test": 4
+   },
+   "DEB": {
+    "train": 41,
+    "test": 10
+   },
+   "Spider2-DBT": {
+    "train": 20,
+    "test": 10
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task": "ade-bench-airbnb005",
+   "benchmark": "ADE-bench",
+   "key": "ade__ade-bench-airbnb005",
+   "split": "train"
+  },
+  {
+   "task": "ade-bench-airbnb007",
+   "benchmark": "ADE-bench",
+   "key": "ade__ade-bench-airbnb007",
+   "split": "train"
+  },
+  {
+   "task": "ade-bench-ana-eng003",
+   "benchmark": "ADE-bench",
+   "key": "ade__ade-bench-ana-eng003",
+   "split": "test"
+  },
+  {
+   "task": "ade-bench-ana-eng004",
+   "benchmark": "ADE-bench",
+   "key": "ade__ade-bench-ana-eng004",
+   "split": "test"
+  },
+  {
+   "task": "ade-bench-ana-eng005",
+   "benchmark": "ADE-bench",
+   "key": "ade__ade-bench-ana-eng005",
+   "split": "test"
+  },
+  {
+   "task": "ade-bench-ana-eng006",
+   "benchmark": "ADE-bench",
+   "key": "ade__ade-bench-ana-eng006",
+   "split": "test"
+  },
+  {
+   "task": "ade-bench-f1002",
+   "benchmark": "ADE-bench",
+   "key": "ade__ade-bench-f1002",
+   "split": "train"
+  },
+  {
+   "task": "ade-bench-f1003",
+   "benchmark": "ADE-bench",
+   "key": "ade__ade-bench-f1003",
+   "split": "train"
+  },
+  {
+   "task": "ade-bench-f1003-hard",
+   "benchmark": "ADE-bench",
+   "key": "ade__ade-bench-f1003-hard",
+   "split": "train"
+  },
+  {
+   "task": "ade-bench-f1009",
+   "benchmark": "ADE-bench",
+   "key": "ade__ade-bench-f1009",
+   "split": "train"
+  },
+  {
+   "task": "ade-bench-f1010",
+   "benchmark": "ADE-bench",
+   "key": "ade__ade-bench-f1010",
+   "split": "train"
+  },
+  {
+   "task": "ade-bench-f1010-medium",
+   "benchmark": "ADE-bench",
+   "key": "ade__ade-bench-f1010-medium",
+   "split": "train"
+  },
+  {
+   "task": "ade-bench-f1011",
+   "benchmark": "ADE-bench",
+   "key": "ade__ade-bench-f1011",
+   "split": "train"
+  },
+  {
+   "task": "ade-bench-intercom001",
+   "benchmark": "ADE-bench",
+   "key": "ade__ade-bench-intercom001",
+   "split": "train"
+  },
+  {
+   "task": "ade-bench-intercom002",
+   "benchmark": "ADE-bench",
+   "key": "ade__ade-bench-intercom002",
+   "split": "train"
+  },
+  {
+   "task": "ade-bench-intercom003",
+   "benchmark": "ADE-bench",
+   "key": "ade__ade-bench-intercom003",
+   "split": "train"
+  },
+  {
+   "task": "dbt-abc-classification",
+   "benchmark": "DEB",
+   "key": "deb__dbt-abc-classification",
+   "split": "train"
+  },
+  {
+   "task": "dbt-basket-composition-analysis",
+   "benchmark": "DEB",
+   "key": "deb__dbt-basket-composition-analysis",
+   "split": "train"
+  },
+  {
+   "task": "dbt-calculate-running-balance",
+   "benchmark": "DEB",
+   "key": "deb__dbt-calculate-running-balance",
+   "split": "train"
+  },
+  {
+   "task": "dbt-channel-attribution-analysis",
+   "benchmark": "DEB",
+   "key": "deb__dbt-channel-attribution-analysis",
+   "split": "train"
+  },
+  {
+   "task": "dbt-consolidate",
+   "benchmark": "DEB",
+   "key": "deb__dbt-consolidate",
+   "split": "train"
+  },
+  {
+   "task": "dbt-coupon-effectiveness",
+   "benchmark": "DEB",
+   "key": "deb__dbt-coupon-effectiveness",
+   "split": "test"
+  },
+  {
+   "task": "dbt-customer-churn-cohorts",
+   "benchmark": "DEB",
+   "key": "deb__dbt-customer-churn-cohorts",
+   "split": "train"
+  },
+  {
+   "task": "dbt-customer-churn-early-warning",
+   "benchmark": "DEB",
+   "key": "deb__dbt-customer-churn-early-warning",
+   "split": "train"
+  },
+  {
+   "task": "dbt-customer-cltv-forecasting",
+   "benchmark": "DEB",
+   "key": "deb__dbt-customer-cltv-forecasting",
+   "split": "train"
+  },
+  {
+   "task": "dbt-customer-cohort-retention",
+   "benchmark": "DEB",
+   "key": "deb__dbt-customer-cohort-retention",
+   "split": "train"
+  },
+  {
+   "task": "dbt-customer-geographic",
+   "benchmark": "DEB",
+   "key": "deb__dbt-customer-geographic",
+   "split": "train"
+  },
+  {
+   "task": "dbt-customer-lifetime-value",
+   "benchmark": "DEB",
+   "key": "deb__dbt-customer-lifetime-value",
+   "split": "train"
+  },
+  {
+   "task": "dbt-customer-ltv-fix",
+   "benchmark": "DEB",
+   "key": "deb__dbt-customer-ltv-fix",
+   "split": "train"
+  },
+  {
+   "task": "dbt-customer-order-analytics",
+   "benchmark": "DEB",
+   "key": "deb__dbt-customer-order-analytics",
+   "split": "train"
+  },
+  {
+   "task": "dbt-customer-risk-scoring",
+   "benchmark": "DEB",
+   "key": "deb__dbt-customer-risk-scoring",
+   "split": "test"
+  },
+  {
+   "task": "dbt-daily-order-summary",
+   "benchmark": "DEB",
+   "key": "deb__dbt-daily-order-summary",
+   "split": "train"
+  },
+  {
+   "task": "dbt-exchange-rate-settlement-date",
+   "benchmark": "DEB",
+   "key": "deb__dbt-exchange-rate-settlement-date",
+   "split": "train"
+  },
+  {
+   "task": "dbt-fix-cac-payback-waterfall",
+   "benchmark": "DEB",
+   "key": "deb__dbt-fix-cac-payback-waterfall",
+   "split": "train"
+  },
+  {
+   "task": "dbt-fix-email-attribution",
+   "benchmark": "DEB",
+   "key": "deb__dbt-fix-email-attribution",
+   "split": "test"
+  },
+  {
+   "task": "dbt-fix-multi-touch-attribution",
+   "benchmark": "DEB",
+   "key": "deb__dbt-fix-multi-touch-attribution",
+   "split": "test"
+  },
+  {
+   "task": "dbt-fix-paid-search-attribution",
+   "benchmark": "DEB",
+   "key": "deb__dbt-fix-paid-search-attribution",
+   "split": "test"
+  },
+  {
+   "task": "dbt-fix-repeat-purchase-cohort-revenue",
+   "benchmark": "DEB",
+   "key": "deb__dbt-fix-repeat-purchase-cohort-revenue",
+   "split": "train"
+  },
+  {
+   "task": "dbt-fraud-detection-model",
+   "benchmark": "DEB",
+   "key": "deb__dbt-fraud-detection-model",
+   "split": "train"
+  },
+  {
+   "task": "dbt-fulfillment-sla",
+   "benchmark": "DEB",
+   "key": "deb__dbt-fulfillment-sla",
+   "split": "train"
+  },
+  {
+   "task": "dbt-harbor-product-affinity",
+   "benchmark": "DEB",
+   "key": "deb__dbt-harbor-product-affinity",
+   "split": "train"
+  },
+  {
+   "task": "dbt-harbor-warehouse-capacity",
+   "benchmark": "DEB",
+   "key": "deb__dbt-harbor-warehouse-capacity",
+   "split": "train"
+  },
+  {
+   "task": "dbt-hr-analytics",
+   "benchmark": "DEB",
+   "key": "deb__dbt-hr-analytics",
+   "split": "train"
+  },
+  {
+   "task": "dbt-inventory-analysis",
+   "benchmark": "DEB",
+   "key": "deb__dbt-inventory-analysis",
+   "split": "test"
+  },
+  {
+   "task": "dbt-inventory-stockout-risk",
+   "benchmark": "DEB",
+   "key": "deb__dbt-inventory-stockout-risk",
+   "split": "train"
+  },
+  {
+   "task": "dbt-loyalty-points-analysis",
+   "benchmark": "DEB",
+   "key": "deb__dbt-loyalty-points-analysis",
+   "split": "train"
+  },
+  {
+   "task": "dbt-order-fulfillment-metrics",
+   "benchmark": "DEB",
+   "key": "deb__dbt-order-fulfillment-metrics",
+   "split": "train"
+  },
+  {
+   "task": "dbt-order-interval-metrics",
+   "benchmark": "DEB",
+   "key": "deb__dbt-order-interval-metrics",
+   "split": "train"
+  },
+  {
+   "task": "dbt-order-reconciliation",
+   "benchmark": "DEB",
+   "key": "deb__dbt-order-reconciliation",
+   "split": "test"
+  },
+  {
+   "task": "dbt-payment-fraud-analysis",
+   "benchmark": "DEB",
+   "key": "deb__dbt-payment-fraud-analysis",
+   "split": "train"
+  },
+  {
+   "task": "dbt-price-elasticity",
+   "benchmark": "DEB",
+   "key": "deb__dbt-price-elasticity",
+   "split": "train"
+  },
+  {
+   "task": "dbt-product-category-analytics",
+   "benchmark": "DEB",
+   "key": "deb__dbt-product-category-analytics",
+   "split": "train"
+  },
+  {
+   "task": "dbt-product-performance-metrics",
+   "benchmark": "DEB",
+   "key": "deb__dbt-product-performance-metrics",
+   "split": "train"
+  },
+  {
+   "task": "dbt-product-sales-velocity",
+   "benchmark": "DEB",
+   "key": "deb__dbt-product-sales-velocity",
+   "split": "train"
+  },
+  {
+   "task": "dbt-retail-task-04-market-roi",
+   "benchmark": "DEB",
+   "key": "deb__dbt-retail-task-04-market-roi",
+   "split": "train"
+  },
+  {
+   "task": "dbt-retail-task-07-cart-recovery",
+   "benchmark": "DEB",
+   "key": "deb__dbt-retail-task-07-cart-recovery",
+   "split": "train"
+  },
+  {
+   "task": "dbt-retail-task-10-trust-risk",
+   "benchmark": "DEB",
+   "key": "deb__dbt-retail-task-10-trust-risk",
+   "split": "train"
+  },
+  {
+   "task": "dbt-rfm-customer-segmentation",
+   "benchmark": "DEB",
+   "key": "deb__dbt-rfm-customer-segmentation",
+   "split": "train"
+  },
+  {
+   "task": "dbt-rfm-customer-segmentation-2",
+   "benchmark": "DEB",
+   "key": "deb__dbt-rfm-customer-segmentation-2",
+   "split": "train"
+  },
+  {
+   "task": "dbt-sales-funnel-analysis",
+   "benchmark": "DEB",
+   "key": "deb__dbt-sales-funnel-analysis",
+   "split": "test"
+  },
+  {
+   "task": "dbt-session-attribution",
+   "benchmark": "DEB",
+   "key": "deb__dbt-session-attribution",
+   "split": "train"
+  },
+  {
+   "task": "dbt-supplier-payment-optimization",
+   "benchmark": "DEB",
+   "key": "deb__dbt-supplier-payment-optimization",
+   "split": "test"
+  },
+  {
+   "task": "dbt-supplier-scorecard",
+   "benchmark": "DEB",
+   "key": "deb__dbt-supplier-scorecard",
+   "split": "train"
+  },
+  {
+   "task": "dbt-test-orders-filter",
+   "benchmark": "DEB",
+   "key": "deb__dbt-test-orders-filter",
+   "split": "train"
+  },
+  {
+   "task": "dbt-three-way-matching",
+   "benchmark": "DEB",
+   "key": "deb__dbt-three-way-matching",
+   "split": "test"
+  },
+  {
+   "task": "dbt-web-session-analytics",
+   "benchmark": "DEB",
+   "key": "deb__dbt-web-session-analytics",
+   "split": "train"
+  },
+  {
+   "task": "dbt-weekly-sales-growth",
+   "benchmark": "DEB",
+   "key": "deb__dbt-weekly-sales-growth",
+   "split": "train"
+  },
+  {
+   "task": "activity001",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__activity001",
+   "split": "train"
+  },
+  {
+   "task": "airbnb002",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__airbnb002",
+   "split": "train"
+  },
+  {
+   "task": "app_reporting001",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__app_reporting001",
+   "split": "train"
+  },
+  {
+   "task": "app_reporting002",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__app_reporting002",
+   "split": "train"
+  },
+  {
+   "task": "apple_store001",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__apple_store001",
+   "split": "train"
+  },
+  {
+   "task": "f1001",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__f1001",
+   "split": "train"
+  },
+  {
+   "task": "google_play001",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__google_play001",
+   "split": "train"
+  },
+  {
+   "task": "google_play002",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__google_play002",
+   "split": "train"
+  },
+  {
+   "task": "greenhouse001",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__greenhouse001",
+   "split": "train"
+  },
+  {
+   "task": "hive001",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__hive001",
+   "split": "train"
+  },
+  {
+   "task": "hubspot001",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__hubspot001",
+   "split": "test"
+  },
+  {
+   "task": "intercom001",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__intercom001",
+   "split": "train"
+  },
+  {
+   "task": "jira001",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__jira001",
+   "split": "train"
+  },
+  {
+   "task": "lever001",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__lever001",
+   "split": "train"
+  },
+  {
+   "task": "marketo001",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__marketo001",
+   "split": "test"
+  },
+  {
+   "task": "pendo001",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__pendo001",
+   "split": "train"
+  },
+  {
+   "task": "qualtrics001",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__qualtrics001",
+   "split": "test"
+  },
+  {
+   "task": "quickbooks001",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__quickbooks001",
+   "split": "train"
+  },
+  {
+   "task": "quickbooks002",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__quickbooks002",
+   "split": "train"
+  },
+  {
+   "task": "recharge001",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__recharge001",
+   "split": "test"
+  },
+  {
+   "task": "recharge002",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__recharge002",
+   "split": "test"
+  },
+  {
+   "task": "shopify002",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__shopify002",
+   "split": "test"
+  },
+  {
+   "task": "shopify_holistic_reporting001",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__shopify_holistic_reporting001",
+   "split": "test"
+  },
+  {
+   "task": "social_media001",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__social_media001",
+   "split": "test"
+  },
+  {
+   "task": "tickit001",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__tickit001",
+   "split": "test"
+  },
+  {
+   "task": "tickit002",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__tickit002",
+   "split": "test"
+  },
+  {
+   "task": "workday001",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__workday001",
+   "split": "train"
+  },
+  {
+   "task": "workday002",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__workday002",
+   "split": "train"
+  },
+  {
+   "task": "xero_new001",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__xero_new001",
+   "split": "train"
+  },
+  {
+   "task": "xero_new002",
+   "benchmark": "Spider2-DBT",
+   "key": "spider2__xero_new002",
+   "split": "train"
+  }
+ ]
+}

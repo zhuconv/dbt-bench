@@ -1,0 +1,38 @@
+{
+  "harbor_version": "0.25.0",
+  "scope": "DBT Bench v2: the linux-arm64 (Apptainer) runs apply these three, in this order, to the runtime/uv.lock install of Harbor. The linux-amd64 (Docker) runs use that install unpatched.",
+  "runtime_lock": {
+    "path": "runtime/uv.lock",
+    "sha256": "a47c7fa5f6ce4924f6cfcf28e4f0cda3755af100ffc5fac8c1b2133f27361edd"
+  },
+  "instructions": "patches/HARBOR-APPTAINER-V2.md",
+  "patches": [
+    {
+      "id": "harbor-025-apptainer-exec-v1",
+      "path": "patches/harbor-025-apptainer-exec-v1/change.patch",
+      "sha256": "7ade42ffbf452914bf6ef6caa3b5e611b24980db853a300d379257b64704a897",
+      "metadata": {
+        "path": "patches/harbor-025-apptainer-exec-v1/metadata.json",
+        "sha256": "79871e2c9f32009b60240e9e6d2cc7c729fe9a17fea5fc5498e4dab1ccc988bf"
+      }
+    },
+    {
+      "id": "harbor-025-apptainer-lifecycle-v1",
+      "path": "patches/harbor-025-apptainer-lifecycle-v1/change.patch",
+      "sha256": "e8c39489177c9353f7f4f9b9efdf4e728aa84093e14bed40b1b76dbda19c71f5",
+      "metadata": {
+        "path": "patches/harbor-025-apptainer-lifecycle-v1/metadata.json",
+        "sha256": "bbaca83ba53df5eeb91f23a2ce22d04577a768cabc5392f90ec95ce55a224ad2"
+      }
+    },
+    {
+      "id": "harbor-025-apptainer-timeout-v2",
+      "path": "patches/harbor-025-apptainer-timeout-v2/patch.diff",
+      "sha256": "59b405b9d98c304200c9d158bafc4d60ed18e5b403f89c8493def322f95f77ea",
+      "metadata": {
+        "path": "patches/harbor-025-apptainer-timeout-v2/metadata.json",
+        "sha256": "24079b1ce1708aa6c4bc70d51ab8241ac64b7030ae457232dbfbb4ccc1362204"
+      }
+    }
+  ]
+}
