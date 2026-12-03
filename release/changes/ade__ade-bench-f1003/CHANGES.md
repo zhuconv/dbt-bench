@@ -1,0 +1,29 @@
+# Changes in next-v2: ade__ade-bench-f1003
+
+Base: original original-8c3f5a676a0bc4d1 (tree 8c3f5a676a0b). change.json sha256 507b5f2052a3.
+
+| change | categories | paths |
+|---|---|---|
+| C1 | V2 | verifier |
+| C2 | V2 | verifier/port.json |
+| C3 | T1 | instruction.md |
+
+## C1 (V2)
+
+Port of the validated f1-other-v1 audit (check.py b04077ec2dff, derive_expected.py 6cf8f4c24c96, workflow as in check.py) to the next-v2 added layer. The answer is analysis__answer, one VARCHAR column 'answer', keyed and non-null. derive.py computes the tied top-N models from the start DB's raw tables with the audited code unchanged, and its metrics equal the audit's expected.json. Exactly two answer sets are accepted, by our review's decision of 2026-11-25 (T1 default). One is the audit's 3 rows: most_retirements, most_wins, oldest_race_winners_in_modern_era. The other is those 3 plus the given most_fastest_laps, the upstream oracle's answer. The instruction supports both and native accepts both. No gold, native test or instruction changes. Everything scores as expected: the old cases, the shipped oracle, and the new cases (both sets as witnesses; as negatives, a wrong 4th, a stable model, wrong names, duplicates and nulls). Re-recorded with named failures (verifier/case-expectations.json) at normal load. The verifier budget from the final re-check's floor table (2026-12-02) is entry C2 (port.json budget native 170 s / added 120 s).
+
+## C2 (V2)
+
+Verifier budget from the final re-check's floor table (research/budget/table-20261202T1359Z.md; our review's rule of 2026-12-02 applied again on the re-check's own times, and our review's ruling of 2026-12-02 quoted in evidence/verifier/budget.json: within the timeout the rule approves it, and there is no re-record, since no case timed out and a bigger budget can't change a finished verdict). port.json's budget goes from native 170 s + added 110 s to native 170 s + added 120 s. The rule: each side at least 3x its largest directly measured time in any normal-load run, witness or negative, on current code (native from the one-core runs; added from those runs and the recorded runs). The side below its floor was set by a stall in the re-check, which counts (our review: IO pressure is not part of normal load): added: audit-plus-wrong-fourth at 39.1 s (out/recheck/ade__ade-bench-f1003/g1/summary.json, run 20261202T122127Z-2688760; its budget-run maximum 8.5 s), 1-min load 35.23, IO pressure (full avg10 max) 39.17%. Floors: native 3 x 18.9 -> 60 s (nop), added 3 x 39.1 -> 120 s (audit-plus-wrong-fourth); ROOM 290 s (300 s timeout - 10). Each side goes to max(current, floor), within ROOM (rule 'raise'). The budget gives native 170 s (8.99x) and added 120 s (3.07x). Package and timeout unchanged; the shipped tests (task.json's budget) change. Re-assembled and piloted by our review: the oracle and the slowest case at one CPU under the new budget (re-check record).
+
+## C3 (T1)
+
+Deps sentence (LAYOUT 4.3; our review's ruling of 2026-12-02 on this sentence): instruction.md gets one last line, after a blank line: 'The dbt packages this project uses are already installed, and there is no network access.' The project declares dbt packages; they are installed in the image (LAYOUT 4.3: dbt deps works offline from the image's store), and the task runs without network. The last line, after one blank line (the old text without its trailing newlines, a blank line, the sentence), so no earlier line moves. The 65 instructions that carry LAYOUT 4.3's sentence have no single place: the 30 Spider ones a bullet under Execution Requirements, 3 lines from the end; the 35 DEB ones mostly under dbt Profile Setup, 8-9 lines from the end (there it would move later lines, among them T1 sentences that change entries cite by line); ADE instructions have no such section. Our review's rule: 'If they have no fixed place, make it the last line, so no cited line moves.' The instruction's sha256 goes from 9fdf9734aed9 to a920099456a8; every earlier line is unchanged. No check reads the instruction, so the verdicts stand; the task is re-assembled and piloted (oracle and nop).
+
+## Stage full (normalization full-3, LAYOUT 3.2 step 3)
+
+Task version `next-v2-4b66bca9dc8514b3`; archive `ade__ade-bench-f1003--next-v2-4b66bca9dc8514b3.tar.gz` (sha256 50dde23f25e2). These paths differ from the env stage:
+
+- `task.toml`: `docker_image = "next-v2-ade-f1003-8aabc7570c24"`, the environment's id (not set before).
+- `environment/next-v2-image.json`: new; names the environment `next-v2-ade-f1003-8aabc7570c24` (family `ade-f1003`), which tools/deploy_task.py maps to the image for each backend.
+- `tests/`: the next-v2 verifier, byte for byte from pilot `pilot-3` (port record sha256 5782f3aa8b02, verifier `next-v2-verifier-a32771c7829d`): 17 paths, except that `tests/next-v2/task.json` also names the aarch64 environment files (none). They come from the aarch64 facts (sha256 a9795d172a6b), recorded in the task's aarch64 image under the verifier's rule for a second architecture: Python, site-packages, home and the dbt package trees equal to x86_64's, and the start inventory and every expected output byte for byte the same.
