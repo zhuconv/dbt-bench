@@ -1,0 +1,1902 @@
+{
+ "archives": {
+  "ade__ade-bench-airbnb005": {
+   "agent_timeout_sec": 600.0,
+   "bytes": 1251962,
+   "env_id": "next-v2-ade-airbnb005-52d9341f950f",
+   "filename": "ade__ade-bench-airbnb005--next-v2-476b7cb3e9c0c1e9.tar.gz",
+   "sha256": "c745d1f36be77fe38bdb9a2a9d41d4f3129e7be5522eec25c0692ca91b8d5f14",
+   "source": "ade",
+   "task_version": "next-v2-476b7cb3e9c0c1e9",
+   "tests_tree_sha256": "bac69e81ba442c2963a947500c5f09d6ded4a195a83bc0b8cf715fcee5df42ab",
+   "tree_sha256": "476b7cb3e9c0c1e9cc3cde57a70841153a4662de67a7ee58de7d5b8f8f86a863",
+   "verifier_timeout_sec": 300.0
+  },
+  "ade__ade-bench-airbnb007": {
+   "agent_timeout_sec": 600.0,
+   "bytes": 7636546,
+   "env_id": "next-v2-ade-airbnb007-91fc223c0265",
+   "filename": "ade__ade-bench-airbnb007--next-v2-cfa19aea6aeb1fac.tar.gz",
+   "sha256": "e02f540a909bb839561232ec059d05eb8751d5a03c2b86daa9eb12b38a7a038b",
+   "source": "ade",
+   "task_version": "next-v2-cfa19aea6aeb1fac",
+   "tests_tree_sha256": "bba873ed037f991c18f5cfeb99407e1643f1fa82925ef98f703d9b52708b785d",
+   "tree_sha256": "cfa19aea6aeb1fac5aedd72c6ea75c5a33ecb09fa33d6651e129e0a023d01e52",
+   "verifier_timeout_sec": 500.0
+  },
+  "ade__ade-bench-ana-eng003": {
+   "agent_timeout_sec": 600.0,
+   "bytes": 71828,
+   "env_id": "next-v2-ade-ana-eng003-38ed1eff135d",
+   "filename": "ade__ade-bench-ana-eng003--next-v2-287f3f98530554e8.tar.gz",
+   "sha256": "a103e159ec0c2700207a7a1e77802d1f57b43bec52f861bbc86303723676f5c0",
+   "source": "ade",
+   "task_version": "next-v2-287f3f98530554e8",
+   "tests_tree_sha256": "bfb9c00617f42a586223dea8f4872ee959dce3185063b6349edd0eb387fc382e",
+   "tree_sha256": "287f3f98530554e8448df607e6746535ba420534b521236136993b14c0083936",
+   "verifier_timeout_sec": 300.0
+  },
+  "ade__ade-bench-ana-eng004": {
+   "agent_timeout_sec": 600.0,
+   "bytes": 80956,
+   "env_id": "next-v2-ade-ana-eng004-2c0e8cbfa51d",
+   "filename": "ade__ade-bench-ana-eng004--next-v2-a12f73fbdc8fd3a9.tar.gz",
+   "sha256": "09044761536ca9055023de820db34a0d70720fd03423b544a7c62890d531d89a",
+   "source": "ade",
+   "task_version": "next-v2-a12f73fbdc8fd3a9",
+   "tests_tree_sha256": "8f582ded38bbbe33a98fe5a8205ed9b56d84d0aa3a9202f90027c1997d309aac",
+   "tree_sha256": "a12f73fbdc8fd3a9ee51b4b11c710037fdeca3caf1a71776c927ca59080a622b",
+   "verifier_timeout_sec": 300.0
+  },
+  "ade__ade-bench-ana-eng005": {
+   "agent_timeout_sec": 600.0,
+   "bytes": 74097,
+   "env_id": "next-v2-ade-ana-eng005-467dc860cf05",
+   "filename": "ade__ade-bench-ana-eng005--next-v2-d41ca8efabdc64cb.tar.gz",
+   "sha256": "23e5a33277d2f8a0d4ae18119f45170611e06217f9007fd0170f2e0691f08495",
+   "source": "ade",
+   "task_version": "next-v2-d41ca8efabdc64cb",
+   "tests_tree_sha256": "0ba979964d30d5cd4beb50c39e854c579ae29a481667e524c5886972cb37aa75",
+   "tree_sha256": "d41ca8efabdc64cbb30cc1e993c87c8d6b266b106cfa4923958175b531bc46a2",
+   "verifier_timeout_sec": 300.0
+  },
+  "ade__ade-bench-ana-eng006": {
+   "agent_timeout_sec": 600.0,
+   "bytes": 87108,
+   "env_id": "next-v2-ade-ana-eng006-411a96c9b0a2",
+   "filename": "ade__ade-bench-ana-eng006--next-v2-c6a9f9dd74088693.tar.gz",
+   "sha256": "74539daa00b2cb1ce1d47713bea040ce855ccd2df20dfcc473552a3a63ef75e9",
+   "source": "ade",
+   "task_version": "next-v2-c6a9f9dd74088693",
+   "tests_tree_sha256": "81b1f179fecb51a78bf8081103a840e2d3205b83577a71fa01e8d041e18d53e4",
+   "tree_sha256": "c6a9f9dd74088693fb5cb4bbc46d66ef93bc2e0e35abfd6fe9bf4d3f3ba61656",
+   "verifier_timeout_sec": 300.0
+  },
+  "ade__ade-bench-f1002": {
+   "agent_timeout_sec": 600.0,
+   "bytes": 143574,
+   "env_id": "next-v2-ade-f1002-6a78d242d926",
+   "filename": "ade__ade-bench-f1002--next-v2-85b335559b17d108.tar.gz",
+   "sha256": "b55528cd8a33412156cbef98eeade87a46eb135efa9dfef8fb9d6ac16c7122d1",
+   "source": "ade",
+   "task_version": "next-v2-85b335559b17d108",
+   "tests_tree_sha256": "960192b1945ee2dbf8cd3b0a5d7e516aeaf9d4ea4b6b760c06269c969e55ed18",
+   "tree_sha256": "85b335559b17d108b07278ea33f2012afdff4be0e4d0a944601bdbf86e575051",
+   "verifier_timeout_sec": 300.0
+  },
+  "ade__ade-bench-f1003": {
+   "agent_timeout_sec": 600.0,
+   "bytes": 72246,
+   "env_id": "next-v2-ade-f1003-8aabc7570c24",
+   "filename": "ade__ade-bench-f1003--next-v2-4b66bca9dc8514b3.tar.gz",
+   "sha256": "50dde23f25e207fc1b64cdc47ed4b3895178c9c1fa56bc3403b339c96b3bb941",
+   "source": "ade",
+   "task_version": "next-v2-4b66bca9dc8514b3",
+   "tests_tree_sha256": "6f2d4711fc505ff1c9d7ece784e8031baa3f799e334d1df9d0a4935ed70190a3",
+   "tree_sha256": "4b66bca9dc8514b32c0e62da3f202d4a4beed7b8b546b57623565d904be6e4aa",
+   "verifier_timeout_sec": 300.0
+  },
+  "ade__ade-bench-f1003-hard": {
+   "agent_timeout_sec": 600.0,
+   "bytes": 76371,
+   "env_id": "next-v2-ade-f1003-hard-8767c8339e25",
+   "filename": "ade__ade-bench-f1003-hard--next-v2-2ee4bd9c5196e483.tar.gz",
+   "sha256": "642383e6e1c8c176b6e4695527e734de1509f7c350ea25fc67b4c0e26ac1cc03",
+   "source": "ade",
+   "task_version": "next-v2-2ee4bd9c5196e483",
+   "tests_tree_sha256": "46b0ee4f98597c51015263e47bbb74d2a94012313a0393d18590f9f6b5cdd220",
+   "tree_sha256": "2ee4bd9c5196e4837d4239bb5255165d53c1d7143ccdc2057ca40e1da0779b23",
+   "verifier_timeout_sec": 300.0
+  },
+  "ade__ade-bench-f1009": {
+   "agent_timeout_sec": 600.0,
+   "bytes": 78121,
+   "env_id": "next-v2-ade-f1009-972b9b1fc9af",
+   "filename": "ade__ade-bench-f1009--next-v2-f5c32c76ce2bed2d.tar.gz",
+   "sha256": "c2611f4019384725a34603318a010e6933e0f60032e327457b59a0468e5f5b41",
+   "source": "ade",
+   "task_version": "next-v2-f5c32c76ce2bed2d",
+   "tests_tree_sha256": "ddaab45cb87a07b9b354e728a9feba6c66780539ffc228e38a6a59e4e3cdae14",
+   "tree_sha256": "f5c32c76ce2bed2d670ed7b758fd510f4401be53ca82b36f12fa85990ab47d08",
+   "verifier_timeout_sec": 300.0
+  },
+  "ade__ade-bench-f1010": {
+   "agent_timeout_sec": 600.0,
+   "bytes": 107392,
+   "env_id": "next-v2-ade-f1010-76de1662cc82",
+   "filename": "ade__ade-bench-f1010--next-v2-53128b3b27fed2b1.tar.gz",
+   "sha256": "65a09b58b174e5d31f65984a0c1c86643530eec91bb70939f733ce4a1ea6454f",
+   "source": "ade",
+   "task_version": "next-v2-53128b3b27fed2b1",
+   "tests_tree_sha256": "3415c90dcce7f7b4660f6241c157027cc5a0b44d25bd2c27882a75764787182d",
+   "tree_sha256": "53128b3b27fed2b1710e0d5d955127919b4f84d8696209cbdd5e029cf90fa796",
+   "verifier_timeout_sec": 300.0
+  },
+  "ade__ade-bench-f1010-medium": {
+   "agent_timeout_sec": 600.0,
+   "bytes": 108442,
+   "env_id": "next-v2-ade-f1010-medium-7c009c31d562",
+   "filename": "ade__ade-bench-f1010-medium--next-v2-be4ac78a27e07f8f.tar.gz",
+   "sha256": "a11b1d83c39c802c0bf540d9af2b0b8968a23e65aa32283390d70a854fffca01",
+   "source": "ade",
+   "task_version": "next-v2-be4ac78a27e07f8f",
+   "tests_tree_sha256": "0d15b6a509ae552dea52068a5f935917689483fec70e3a361ec34895819d928c",
+   "tree_sha256": "be4ac78a27e07f8f710490e2577c82d5d22b9cdacc51c4234f0e747f37f0f097",
+   "verifier_timeout_sec": 300.0
+  },
+  "ade__ade-bench-f1011": {
+   "agent_timeout_sec": 600.0,
+   "bytes": 79286,
+   "env_id": "next-v2-ade-f1011-2cdcdd56e2a2",
+   "filename": "ade__ade-bench-f1011--next-v2-c5dd9b2f11132027.tar.gz",
+   "sha256": "6b6803ba5ce515116764633f3834604c64608352419dbd196d705c3446fccae9",
+   "source": "ade",
+   "task_version": "next-v2-c5dd9b2f11132027",
+   "tests_tree_sha256": "f833b945202d706e8e542e16c6148f2ebdf799bdd93af16510f35646b19289e6",
+   "tree_sha256": "c5dd9b2f1113202746588ef8d7c024869075cef6974801d398c3717208fec641",
+   "verifier_timeout_sec": 300.0
+  },
+  "ade__ade-bench-intercom001": {
+   "agent_timeout_sec": 600.0,
+   "bytes": 76113,
+   "env_id": "next-v2-ade-intercom001-ecc0cd0e0a00",
+   "filename": "ade__ade-bench-intercom001--next-v2-f1c6552b00ef8145.tar.gz",
+   "sha256": "d97c02712eab6474055c94b0e4e70b9840bfa8ed2147d1c1fd357911e880ae75",
+   "source": "ade",
+   "task_version": "next-v2-f1c6552b00ef8145",
+   "tests_tree_sha256": "b6509870e44261774b7cd9e39befa83b30f542b591300a0e3ad07d4beb07bf1e",
+   "tree_sha256": "f1c6552b00ef81455eb0f02b6b9312b733b4d53caf1a1c6e915c96dff2b79619",
+   "verifier_timeout_sec": 300.0
+  },
+  "ade__ade-bench-intercom002": {
+   "agent_timeout_sec": 600.0,
+   "bytes": 77390,
+   "env_id": "next-v2-ade-intercom002-4df899e0bcab",
+   "filename": "ade__ade-bench-intercom002--next-v2-a944e86fe7b8a210.tar.gz",
+   "sha256": "cfb8e598f76f8f601e1011fb8634daa404e55072759f2460cb2497de0631debf",
+   "source": "ade",
+   "task_version": "next-v2-a944e86fe7b8a210",
+   "tests_tree_sha256": "926ce036f46f7b107f9e4d9306f53f13a58effd1d05eec1ccd8ffcdef677253a",
+   "tree_sha256": "a944e86fe7b8a2106636e163eacf29aab67e5e1a105f84d3b80568b38f69e92f",
+   "verifier_timeout_sec": 300.0
+  },
+  "ade__ade-bench-intercom003": {
+   "agent_timeout_sec": 600.0,
+   "bytes": 76711,
+   "env_id": "next-v2-ade-intercom003-1bff0d23cdd2",
+   "filename": "ade__ade-bench-intercom003--next-v2-7eef9ab59ebfb1c8.tar.gz",
+   "sha256": "6fa8c51a265627e189b989efd51e40600daa4a9409279bcf95ecac849c362d1a",
+   "source": "ade",
+   "task_version": "next-v2-7eef9ab59ebfb1c8",
+   "tests_tree_sha256": "d5602fbf07c8eadcb64e87ba86751ff148f1087852b3895ac623e55f8264bc3c",
+   "tree_sha256": "7eef9ab59ebfb1c8f6e1147a6a006b6005f8cbf3279dc3de903311afc0441c2f",
+   "verifier_timeout_sec": 300.0
+  },
+  "deb__dbt-abc-classification": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 287970,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-abc-classification--next-v2-b5acf382f09ca832.tar.gz",
+   "sha256": "d09408c67b01744424ff93368df31a4cf43cfb2a8b9698344f750c060918c009",
+   "source": "deb",
+   "task_version": "next-v2-b5acf382f09ca832",
+   "tests_tree_sha256": "06cedddc302121edb4b210526b13d0f48dffb14071f4c0033111ef95bbdaf013",
+   "tree_sha256": "b5acf382f09ca832ce6633eaa6a33eb406f7cc58909e654a99e74ca8070fbd26",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-basket-composition-analysis": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 287412,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-basket-composition-analysis--next-v2-e492e3b5e2f11875.tar.gz",
+   "sha256": "8ee8632efa51df6d9307984808ccfe3489fc874405e004f74cfd2c8af6fe0acf",
+   "source": "deb",
+   "task_version": "next-v2-e492e3b5e2f11875",
+   "tests_tree_sha256": "99ca0f283011cfd33991039e8eac254466bb87b7046c5ac21e765ad702133303",
+   "tree_sha256": "e492e3b5e2f118752f26e094472de2e76ecae7d0134bcfb4f8c6af07037a7a11",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-calculate-running-balance": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 525588,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-calculate-running-balance--next-v2-ed6a8f3a0b8e47b2.tar.gz",
+   "sha256": "5728dd2f2e381792110344be279f6d05fce925c5aef1141b7b1971d957b53c8c",
+   "source": "deb",
+   "task_version": "next-v2-ed6a8f3a0b8e47b2",
+   "tests_tree_sha256": "58e98c67275d60d73ac6c5538924a6512e03acbbc7dc89edc3bcb79414f90861",
+   "tree_sha256": "ed6a8f3a0b8e47b2c017de2a72045ae34cc65e39f047ebc651054b90b6fb8bd8",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-channel-attribution-analysis": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 261245,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-channel-attribution-analysis--next-v2-fff21dccf0611fae.tar.gz",
+   "sha256": "def13e182013ceefd1444dafdec2e2889cc7dd56c9621808136a3a4c772f61e4",
+   "source": "deb",
+   "task_version": "next-v2-fff21dccf0611fae",
+   "tests_tree_sha256": "50c83bfb7005673a9172978061921111277e6a0361feb03fbad23a400e2db9b9",
+   "tree_sha256": "fff21dccf0611fae7ead118aa0c0735f4bb94d398044a00a6b12bfdee1fdc2a8",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-consolidate": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 54732,
+   "env_id": "next-v2-deb-consolidate-4e85bc9ff025",
+   "filename": "deb__dbt-consolidate--next-v2-2276dbbd1d672237.tar.gz",
+   "sha256": "5d2559b1957300fad9eba356a1702cdebb728d37e6b6a2e0c8bc9aaacd5652e3",
+   "source": "deb",
+   "task_version": "next-v2-2276dbbd1d672237",
+   "tests_tree_sha256": "a0b1e61c196bfbadf15f80d21f4ffaedf4068fe9d8ddab6d034cd9b2bf1f283e",
+   "tree_sha256": "2276dbbd1d6722374d2d5fb4852e81a240c7c7f0e4a9fbcfa05a51b9c515428f",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-coupon-effectiveness": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 244805,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-coupon-effectiveness--next-v2-e1224e5155d98d09.tar.gz",
+   "sha256": "7f8ee5922cbea9d14087a80d24509ce6d97665395df962d34c6bc5a18f27c58f",
+   "source": "deb",
+   "task_version": "next-v2-e1224e5155d98d09",
+   "tests_tree_sha256": "ce5e0f2497382826be7cdb8ac429b53b28c09bdd8b4a9912f7e2f0aadc307835",
+   "tree_sha256": "e1224e5155d98d090da4d4474cbc858daf0ecef7ef7fd3f230e1afc08e7598b5",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-customer-churn-cohorts": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 370111,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-customer-churn-cohorts--next-v2-0dca60292b410c83.tar.gz",
+   "sha256": "3f734f05acc944f9007384a7962c2122adfc078a4e2e33a88c3ff943168f32a9",
+   "source": "deb",
+   "task_version": "next-v2-0dca60292b410c83",
+   "tests_tree_sha256": "cdc8d50d8af2c1f45517dc9e2bfaa6795883087821fbc3a0cd3beb1d34ea5f19",
+   "tree_sha256": "0dca60292b410c83ec46f9ef89279622cc7b2f8851e8035b71fc3b6a68806af5",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-customer-churn-early-warning": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 223389,
+   "env_id": "next-v2-deb-schema-case-1a9dae9cbfb3",
+   "filename": "deb__dbt-customer-churn-early-warning--next-v2-59e3618fb4f8463c.tar.gz",
+   "sha256": "d1cd8c43589f176e65181106210e9dfea18be5110915e017b8f1fa3044f95ada",
+   "source": "deb",
+   "task_version": "next-v2-59e3618fb4f8463c",
+   "tests_tree_sha256": "8ae68c7cd0a24e2f870204d5fb6429171522e31480dbebf5a1fc9d351c11ade6",
+   "tree_sha256": "59e3618fb4f8463c8b911156022a59ffea1a598b2139f7a61f915637738e2c55",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-customer-cltv-forecasting": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 224653,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-customer-cltv-forecasting--next-v2-b8e471dc356a8e49.tar.gz",
+   "sha256": "608970790e0db7edd3511110ace72174c0c11f2e6bb67964bd5e770646673b2b",
+   "source": "deb",
+   "task_version": "next-v2-b8e471dc356a8e49",
+   "tests_tree_sha256": "cf09517eb6c2aa1e840f1d0f28806dbde8266110202eeccfc8598f7bfaab4f0f",
+   "tree_sha256": "b8e471dc356a8e490630badf77a1211622cb4e141a225b15e68718bcd8ae074b",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-customer-cohort-retention": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 227129,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-customer-cohort-retention--next-v2-f1967106b3e1afed.tar.gz",
+   "sha256": "b7e9f6ad08b27682ef180b23b35009917749c30af01b120ec00960c3018c8528",
+   "source": "deb",
+   "task_version": "next-v2-f1967106b3e1afed",
+   "tests_tree_sha256": "d4bf2095ba145fdcac542c748f6683d7a65e4a6070a3f19914797917b829ce6f",
+   "tree_sha256": "f1967106b3e1afedf8b6eab7a77177edb120c3dc0c3df6584b638a3c8f9dc9dc",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-customer-geographic": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 315780,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-customer-geographic--next-v2-31ff25972a796074.tar.gz",
+   "sha256": "ef2364c97b684cb651ec1f601f616a3e31135a1265067d25386f064796cde069",
+   "source": "deb",
+   "task_version": "next-v2-31ff25972a796074",
+   "tests_tree_sha256": "8d3db5dd5873a9453042a7dea5a3c67d2b621f79e24e183c5332804e5138aa77",
+   "tree_sha256": "31ff25972a796074a5f88b2a764b1b760d72b48860b8f81b9dcd99b17197c6b8",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-customer-lifetime-value": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 380055,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-customer-lifetime-value--next-v2-94e0206c4d756bc7.tar.gz",
+   "sha256": "3b7384309ab15763f13c33cbe7180c69a9e469261796632d2a46d417145e8ab6",
+   "source": "deb",
+   "task_version": "next-v2-94e0206c4d756bc7",
+   "tests_tree_sha256": "917c765ee1bf81932907386768e2429a88e9e764c91ce8ccb47613b710974054",
+   "tree_sha256": "94e0206c4d756bc701819e1f518d5434c187571758fa605c555b201471254364",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-customer-ltv-fix": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 318328,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-customer-ltv-fix--next-v2-bec81faaaef2092f.tar.gz",
+   "sha256": "0b9a093ac96e3f231286058114b2fd85f042f3959aaa35a88b1011fe8b50bbb1",
+   "source": "deb",
+   "task_version": "next-v2-bec81faaaef2092f",
+   "tests_tree_sha256": "45cf380adadde2c920e26b68cb1a6f51f7004f7bbe36d6bd365532200679e20a",
+   "tree_sha256": "bec81faaaef2092f9f87bc3527346589ec2f66a66dbba17dd165f989a8de645b",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-customer-order-analytics": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 240328,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-customer-order-analytics--next-v2-b64c0443af5e4b9c.tar.gz",
+   "sha256": "8eef5a40224d313399359ee3283ac5ac2b2467f5acc493c136fe197f09f47a6d",
+   "source": "deb",
+   "task_version": "next-v2-b64c0443af5e4b9c",
+   "tests_tree_sha256": "64c8467696979ad2a03f81fab2f557f0b420a86071141eab71c861f8776e7144",
+   "tree_sha256": "b64c0443af5e4b9ccb869224d9fa960101c535867f24a05bfc9f7a00a16c2955",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-customer-risk-scoring": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 250198,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-customer-risk-scoring--next-v2-503dc948ceeb76ec.tar.gz",
+   "sha256": "8f24cf79ba4236913a200295226679a4a4945246f60e6346e3044d81f723979f",
+   "source": "deb",
+   "task_version": "next-v2-503dc948ceeb76ec",
+   "tests_tree_sha256": "87736b7bc0334b494fa5ef0fe93d3903eab7fed932c269c57929964e629091bc",
+   "tree_sha256": "503dc948ceeb76ec989005ceea02d8fb5e0757ed1cc5ad0bb8e99ed897215858",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-daily-order-summary": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 224756,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-daily-order-summary--next-v2-9b047a8e38293a4e.tar.gz",
+   "sha256": "f5f8cdb659082d915d8a4afd0371093f692f1b958acd1774cf6663620de664a1",
+   "source": "deb",
+   "task_version": "next-v2-9b047a8e38293a4e",
+   "tests_tree_sha256": "b75beb74a2ffe83f3702e7ca224a346162207e21ad4818f65890ea072f12521b",
+   "tree_sha256": "9b047a8e38293a4e123d18fee2d52d2ac3c313804c34a35c799bdccf68ff6d04",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-exchange-rate-settlement-date": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 387451,
+   "env_id": "next-v2-deb-exchange-rate-settlement-date-fda6c5b560b7",
+   "filename": "deb__dbt-exchange-rate-settlement-date--next-v2-f810e41c013bba6c.tar.gz",
+   "sha256": "301af70780cbb9bd2bfff6905d1fc60cfe3feae64423d39648bcb9018244a831",
+   "source": "deb",
+   "task_version": "next-v2-f810e41c013bba6c",
+   "tests_tree_sha256": "ceb267bb38896b0f6c8726c52869783ae8da3169ea2162b7ccdd32c9a240a7c0",
+   "tree_sha256": "f810e41c013bba6cd030161911ea7adee6d916ca18c62e2d04b7f0a56eaa29f9",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-fix-cac-payback-waterfall": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 278130,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-fix-cac-payback-waterfall--next-v2-faab7cdad6f1d22d.tar.gz",
+   "sha256": "502fb6b41b540e29dc76c261934bcd6c8f43f49087edbf70cc1fa60545a06b81",
+   "source": "deb",
+   "task_version": "next-v2-faab7cdad6f1d22d",
+   "tests_tree_sha256": "c97b3672ae23502c43996ef9084672db100c4e86262802daf41978c1647e652f",
+   "tree_sha256": "faab7cdad6f1d22da31f9526bdb97f1d5f1bfa172378fcb43dae648b777794e9",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-fix-email-attribution": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 303274,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-fix-email-attribution--next-v2-4e8248fbbf89efb6.tar.gz",
+   "sha256": "0aa5fd2b9defb029da01aea24e3080dde04b4ae52bee310fafa21a70555033a0",
+   "source": "deb",
+   "task_version": "next-v2-4e8248fbbf89efb6",
+   "tests_tree_sha256": "cf501505e06731d6388b9ae64a2abf68a83ea871a08912a0110f5f9bfcf03d9e",
+   "tree_sha256": "4e8248fbbf89efb600c10518ca14c158efdeaf95dd3d5086de70e94f3e153d19",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-fix-multi-touch-attribution": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 287086,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-fix-multi-touch-attribution--next-v2-557508b80d1e4a34.tar.gz",
+   "sha256": "ca83c31e4af512258df146193d2bba2d5b51e9bf321d5fc678091ea2a4f38eee",
+   "source": "deb",
+   "task_version": "next-v2-557508b80d1e4a34",
+   "tests_tree_sha256": "1e8a017def4f8334595299bdcc12f963b98edfcde11e775df2256e68eabe5a7c",
+   "tree_sha256": "557508b80d1e4a34ea594b326bfcab22e6110923cc1ece7d2803dbf7e7313c5d",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-fix-paid-search-attribution": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 231473,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-fix-paid-search-attribution--next-v2-9b6cea39cc463241.tar.gz",
+   "sha256": "671b3bc7d82c42acd4c0b3c2e9c32457eb222574b7b40b384f0b996bd33a2fbf",
+   "source": "deb",
+   "task_version": "next-v2-9b6cea39cc463241",
+   "tests_tree_sha256": "c2625d8ae9eec467577d0dc69bde292446086c98a13f3803d6bf8a0a149c84f8",
+   "tree_sha256": "9b6cea39cc46324156af5c447a546460ba934ef998eda7916241a5a80b24965a",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-fix-repeat-purchase-cohort-revenue": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 292304,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-fix-repeat-purchase-cohort-revenue--next-v2-6e8a73575f983bb6.tar.gz",
+   "sha256": "c0a591dc92b00e3e3baac233d5b30e8b3a331f054f712480a8c04e45998e4abc",
+   "source": "deb",
+   "task_version": "next-v2-6e8a73575f983bb6",
+   "tests_tree_sha256": "5aed6e1644f4016b210d98095d41350a98443f8bf0a2a2ff61cbe51d554e71ea",
+   "tree_sha256": "6e8a73575f983bb668abbfe98e5fc39c5c192984b31b680f38a353a9edcecf2e",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-fraud-detection-model": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 338944,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-fraud-detection-model--next-v2-11292ef6b86032d1.tar.gz",
+   "sha256": "9607ef53db1b04ef75b7ced78c7a786c16ad1c188beb1153f86b934ed7e0e152",
+   "source": "deb",
+   "task_version": "next-v2-11292ef6b86032d1",
+   "tests_tree_sha256": "7cf6454854710fb56cc31d6e6ee8471f27b54fb4d3b8d21f538d55d5e5fc4e5b",
+   "tree_sha256": "11292ef6b86032d10adc4d057d494be29969245e32c527139b00a9b90000152d",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-fulfillment-sla": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 248148,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-fulfillment-sla--next-v2-c070e79e6b6b2b4c.tar.gz",
+   "sha256": "1ddf23d07b25ae4fabe792b9fb672b264423ea92f64bf910934b159448db633a",
+   "source": "deb",
+   "task_version": "next-v2-c070e79e6b6b2b4c",
+   "tests_tree_sha256": "58c755de37cd3821af69944b24ed4ba406b5fef06dab7e492f4aa6390a43abae",
+   "tree_sha256": "c070e79e6b6b2b4c80b751b498b70eb94f2527610ddf894bf34a97e9aaf7f46e",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-harbor-product-affinity": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 456490,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-harbor-product-affinity--next-v2-2bc5af10c56df2d3.tar.gz",
+   "sha256": "f9a53b43002b78163df4d0c1cbf14ff52f57764f085ace741fb837584476534b",
+   "source": "deb",
+   "task_version": "next-v2-2bc5af10c56df2d3",
+   "tests_tree_sha256": "bcff9b8cb885bace340b26c964b46ee5f79647262b113f120a0bfb45a75e49b6",
+   "tree_sha256": "2bc5af10c56df2d3415ce28fbdfb8f18cc5a1edee98aa545c98d5e5fdb5e7c73",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-harbor-warehouse-capacity": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 659051,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-harbor-warehouse-capacity--next-v2-80a55de99db62c63.tar.gz",
+   "sha256": "dd6682f187ded570be2974ac8ff03b02b83f4fa46b3a01b4b779420e772635bf",
+   "source": "deb",
+   "task_version": "next-v2-80a55de99db62c63",
+   "tests_tree_sha256": "7a0a1fdf08d8ba4e428d36f334eb015c3cb77cfd48c90dd900a99aee829c8914",
+   "tree_sha256": "80a55de99db62c63ee588505b8955b5e1b3da8d469e53d2ed4874ca0b1c3280a",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-hr-analytics": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 609930,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-hr-analytics--next-v2-13e25c4a05395af4.tar.gz",
+   "sha256": "e0f8f40e3b6d0f7d4ee14beac068885fc8b8cb6a34438c24bba70191403a6654",
+   "source": "deb",
+   "task_version": "next-v2-13e25c4a05395af4",
+   "tests_tree_sha256": "f85019687d9ee252ce10d757f97803eef845b464088b997409f345d20e7dfbe1",
+   "tree_sha256": "13e25c4a05395af4eb3f2acb15a8c08a3e3caa641e2f27e0d99f136b1237e896",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-inventory-analysis": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 346707,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-inventory-analysis--next-v2-d4751db03fae78db.tar.gz",
+   "sha256": "bea86005ed84bcbdde14b873c1e218df291fc93ed21acc48e6d32c6d65fbaf01",
+   "source": "deb",
+   "task_version": "next-v2-d4751db03fae78db",
+   "tests_tree_sha256": "9e96e3e9ed2a994b2f9ab880779b9fb976a86a860019dbc908f7afcde8093625",
+   "tree_sha256": "d4751db03fae78db13e0e3f24874830d8157edb3f4e1d40363bc01a8bc5724a6",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-inventory-stockout-risk": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 505229,
+   "env_id": "next-v2-deb-schema-case-1a9dae9cbfb3",
+   "filename": "deb__dbt-inventory-stockout-risk--next-v2-3edca28443702490.tar.gz",
+   "sha256": "e2468a5dfa00bd7728bee333a536a7a1f5e4f6a999dd883d2930fc5aeeb1e304",
+   "source": "deb",
+   "task_version": "next-v2-3edca28443702490",
+   "tests_tree_sha256": "1e4a250d32ce6aefab6e1fb5d5027b69f84aa580a898aaf8431c186a5a14b2af",
+   "tree_sha256": "3edca28443702490a174c94956ee631f4d1a23fda0179b87c1e870d3669f852e",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-loyalty-points-analysis": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 429577,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-loyalty-points-analysis--next-v2-221414536e1c21aa.tar.gz",
+   "sha256": "5139fcf6b7032b45d36ba8bce57edd896cb84ca5d47e6b11a1b6193e7d8ce436",
+   "source": "deb",
+   "task_version": "next-v2-221414536e1c21aa",
+   "tests_tree_sha256": "61c0e9385684358de41517c4d6d184dc18030e696ff050ff65402dc1751d842f",
+   "tree_sha256": "221414536e1c21aa9d79df06d1d62ea38488cc688516b5bccacb90be92d00523",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-order-fulfillment-metrics": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 448991,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-order-fulfillment-metrics--next-v2-72618aa3e851e2c8.tar.gz",
+   "sha256": "a966d64c7b4ad5a8e0791c9ad07e54e5836578b7bfa305913628ec6c157c2d22",
+   "source": "deb",
+   "task_version": "next-v2-72618aa3e851e2c8",
+   "tests_tree_sha256": "f88b8b0dd59ac56456b34d64398aa375583b1141ba5dbd70b27fba323479b0ef",
+   "tree_sha256": "72618aa3e851e2c8a2e1a1888fa88c3f6a675d37cace0c2b9247ca4843135bc2",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-order-interval-metrics": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 258973,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-order-interval-metrics--next-v2-a0d71d24e38ef294.tar.gz",
+   "sha256": "c027826252ddfb1a43b7bb136b99b326c9d21284f20e6fdb931289026043292b",
+   "source": "deb",
+   "task_version": "next-v2-a0d71d24e38ef294",
+   "tests_tree_sha256": "51a4559d2cd6b3c84b0bf1b8355b6b790a4fd0b4ee8bcf18e4841ff7c6749418",
+   "tree_sha256": "a0d71d24e38ef29484f39279ae0489744544cd42483fadae39776053a44ba253",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-order-reconciliation": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 608477,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-order-reconciliation--next-v2-41d180900257ef73.tar.gz",
+   "sha256": "a7ba55b4a46d30cf3b4ff7cee8f295d52f2e1aaa680ee796a6b93ebd52ca92da",
+   "source": "deb",
+   "task_version": "next-v2-41d180900257ef73",
+   "tests_tree_sha256": "e2b9508dedea54604288845c1dd3cf4e6564b5c08154c2feba5780d045366d20",
+   "tree_sha256": "41d180900257ef73b3e44744906824400a639734d4e1706b25df5f18eb2a2067",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-payment-fraud-analysis": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 405838,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-payment-fraud-analysis--next-v2-ae1117a012253283.tar.gz",
+   "sha256": "23854de4ce0250f0139e84a68724f673cbb943c0c1aef7cb65586aa5857ccf12",
+   "source": "deb",
+   "task_version": "next-v2-ae1117a012253283",
+   "tests_tree_sha256": "ae68553deffb3933ac50959e667e67e3cd8df4996ca7f765309f5c8815094727",
+   "tree_sha256": "ae1117a012253283668a37cbd5371d3add1f7efe7d3d8092a385a0cff16f31bc",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-price-elasticity": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 232755,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-price-elasticity--next-v2-ae6d47fc4af90f7e.tar.gz",
+   "sha256": "12a0d4f44e1fbfd034898025e592fd07aa6a6932948c8525174e49a675592897",
+   "source": "deb",
+   "task_version": "next-v2-ae6d47fc4af90f7e",
+   "tests_tree_sha256": "1dff9f6651be7ed56a200a31987c834e1f3e49cfe5fbb7ade9b6ec015e3b6258",
+   "tree_sha256": "ae6d47fc4af90f7e9bca56bba9f435ca7a19b9aa8b77118d40834b815855cca9",
+   "verifier_timeout_sec": 3600.0
+  },
+  "deb__dbt-product-category-analytics": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 330834,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-product-category-analytics--next-v2-885f53b4466b3e31.tar.gz",
+   "sha256": "a4b6ec6e27d34dfbf31c2a0a0980175e96437e0d6d0b03b3049faaae7dedb546",
+   "source": "deb",
+   "task_version": "next-v2-885f53b4466b3e31",
+   "tests_tree_sha256": "47911938d0e762f92f94fc10b6349d26818fdd75f48e8ecabda943bace8fc244",
+   "tree_sha256": "885f53b4466b3e31c42adc1600026e5aabc8db14fcaea4b9810a82f3b0bba659",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-product-performance-metrics": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 326551,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-product-performance-metrics--next-v2-d0306afe0101461f.tar.gz",
+   "sha256": "996275244f9109930f1987bbfda28cb3b207925278f41e196e75354596a930d3",
+   "source": "deb",
+   "task_version": "next-v2-d0306afe0101461f",
+   "tests_tree_sha256": "08092e29a1c336897cafc1b4c4253c89cefd099a508e4296012347c1b15a2252",
+   "tree_sha256": "d0306afe0101461f5f7cfcdcde94885ba1a8cb77b7263cea0d2bfaa4a9e59b6f",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-product-sales-velocity": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 363911,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-product-sales-velocity--next-v2-88b52f8255774d31.tar.gz",
+   "sha256": "59a0442c55ad27ee11c50c8035a29fe62ac7861996e86b1b5e7978a921d28426",
+   "source": "deb",
+   "task_version": "next-v2-88b52f8255774d31",
+   "tests_tree_sha256": "fa4b1f76d3933c1b418233c0da2ea544d2db67b667c4306ebd9613915570621e",
+   "tree_sha256": "88b52f8255774d319ec7318d7d3c82fe43dd6f3bbec6926ea0e00a57b97a59b2",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-retail-task-04-market-roi": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 388254,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-retail-task-04-market-roi--next-v2-af2d4e201041b8a5.tar.gz",
+   "sha256": "a4c85d9a2511487f859b9204bcac77a2a08b5c75873a891cd8a24933171c1cea",
+   "source": "deb",
+   "task_version": "next-v2-af2d4e201041b8a5",
+   "tests_tree_sha256": "8b53027e1afd100b7749ae83445d4a240b87fd4c24c255ffcc2da4ffe04a3eb6",
+   "tree_sha256": "af2d4e201041b8a54f6434f8081d760a5c7baaecd5e026fdda6453759f0cbe0a",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-retail-task-07-cart-recovery": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 1221814,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-retail-task-07-cart-recovery--next-v2-e8faeb3a2827f989.tar.gz",
+   "sha256": "a48bce415b66a14973542957219ecc94c8c58d68f4c4459fe5eba052bb99e5d4",
+   "source": "deb",
+   "task_version": "next-v2-e8faeb3a2827f989",
+   "tests_tree_sha256": "846d7d1512baf374584752c3350bfeb058c115f8934af92aed74c9ddbfc786cb",
+   "tree_sha256": "e8faeb3a2827f9893ffda268abb52f743f49730d0b07fc459e8132f31b631fcf",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-retail-task-10-trust-risk": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 713177,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-retail-task-10-trust-risk--next-v2-15871278190ada56.tar.gz",
+   "sha256": "7ae203599b803bfbd289fb2b8a7f538e18c604c8c632570213d8fbd79a170a63",
+   "source": "deb",
+   "task_version": "next-v2-15871278190ada56",
+   "tests_tree_sha256": "02eff60b22e6e50e9f67bef10c18ada19de6afec80a33a00ee6a2e41e2b110dc",
+   "tree_sha256": "15871278190ada563bd244d16cd9a360c4662d61fa197b23d4cc86b08c74c1ab",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-rfm-customer-segmentation": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 416461,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-rfm-customer-segmentation--next-v2-aac3229a30a24f91.tar.gz",
+   "sha256": "91c73ff9f5a77f09a68112b63f50e52af64b9bf58e72c27e80ae840306765015",
+   "source": "deb",
+   "task_version": "next-v2-aac3229a30a24f91",
+   "tests_tree_sha256": "a5c9cd703bdb483b92817068419c351d13038b2017a6a11c7312fdcb35a007e7",
+   "tree_sha256": "aac3229a30a24f91aac2b8e221fec1b4df28b0ea8c57bb7823a566481a8afc19",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-rfm-customer-segmentation-2": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 361886,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-rfm-customer-segmentation-2--next-v2-0cbaf4f4ec834e0e.tar.gz",
+   "sha256": "3d53ee68ea61b13050c74832b73bfcca5b56ebe9f3a23b24220ba35ca5e46968",
+   "source": "deb",
+   "task_version": "next-v2-0cbaf4f4ec834e0e",
+   "tests_tree_sha256": "e54f7c74d5b46065de5c46e58aa8a207d730b66850cfba9862a617174861e12b",
+   "tree_sha256": "0cbaf4f4ec834e0ea795250c9c60eae80c84979f07b8a01037e8ec4dd0fad42c",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-sales-funnel-analysis": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 507379,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-sales-funnel-analysis--next-v2-ecc6c85513423a15.tar.gz",
+   "sha256": "3897f486c91b7de4a0a3e24a238eaa9cbe58dcae07f1369f16815b619749d624",
+   "source": "deb",
+   "task_version": "next-v2-ecc6c85513423a15",
+   "tests_tree_sha256": "e42e922e3e384df8082ed78d057d54342e2c6a580d054903356c84cfff6d7087",
+   "tree_sha256": "ecc6c85513423a155e1c4ad14355ab4a3861cb17b8faebcbf88d0bac0eda9d83",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-session-attribution": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 288138,
+   "env_id": "next-v2-deb-session-attribution-ea0402b5c79d",
+   "filename": "deb__dbt-session-attribution--next-v2-aed9e04bac42e3ea.tar.gz",
+   "sha256": "2faa99987531789a0bcddd1b314c212f3d0eb62871e32b8cceb230d1bdf77cd1",
+   "source": "deb",
+   "task_version": "next-v2-aed9e04bac42e3ea",
+   "tests_tree_sha256": "dc771ae5e4101919c9f9afa06046426808e22658bd877449ece43c0c7839aff9",
+   "tree_sha256": "aed9e04bac42e3ea98d59e5bf4b487dce0cef1e29ec8d496a9e5140933ced302",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-supplier-payment-optimization": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 342820,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-supplier-payment-optimization--next-v2-22c181d8514cc3ab.tar.gz",
+   "sha256": "c9b6efcc0b037ea482504bd15852c12685871cfe4ada7f764bfa5bba4968d5a3",
+   "source": "deb",
+   "task_version": "next-v2-22c181d8514cc3ab",
+   "tests_tree_sha256": "b93b5c5d24320fb7bd2a04ef60439fbd76202ad852664c4dff8d49e0ed70b268",
+   "tree_sha256": "22c181d8514cc3abdd91b7a5902187164d64a148b23c67e576b9f5f071f71b03",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-supplier-scorecard": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 232452,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-supplier-scorecard--next-v2-b82a91e319a3fdab.tar.gz",
+   "sha256": "324d45a8b66b9351b6a5e8cbdb01fbe4529e980ddd79442e0838d80f6a57082a",
+   "source": "deb",
+   "task_version": "next-v2-b82a91e319a3fdab",
+   "tests_tree_sha256": "239edeae775b6a7b4253e26518e6558929cb03dbba17379648313eb5743065e9",
+   "tree_sha256": "b82a91e319a3fdabcbd7b336540ff09b86beab52e95c25915469c001fec78d31",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-test-orders-filter": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 841351,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-test-orders-filter--next-v2-e5b7e5267c02d34d.tar.gz",
+   "sha256": "db7a64ca125fe9da3e569f3b5c20ceda9e344152c5406765dac386db5714c59f",
+   "source": "deb",
+   "task_version": "next-v2-e5b7e5267c02d34d",
+   "tests_tree_sha256": "2cf1b693e6d63c767871ca8b85a0fc57dac28b4eba061f8e4e562a8fd54fbe84",
+   "tree_sha256": "e5b7e5267c02d34d546a3a8994b6d974a5d6de65b3a5b05fe5e5f4cd93b34d36",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-three-way-matching": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 422383,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-three-way-matching--next-v2-d53a0f36a1667e2d.tar.gz",
+   "sha256": "325ebcf695c1c95109b6a0da5e0650174ecac60fc9c1149ac4a9b4571ccbf4be",
+   "source": "deb",
+   "task_version": "next-v2-d53a0f36a1667e2d",
+   "tests_tree_sha256": "bae26a89c30775c0e1b3a90d5d9b77b7d1895ad0c121ac1bf802c7d83a98b992",
+   "tree_sha256": "d53a0f36a1667e2df234f10569e4d5f3abea1fc3311c18a44d7b94e89d95a8df",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-web-session-analytics": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 701289,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-web-session-analytics--next-v2-36ec8ffa9d74d09e.tar.gz",
+   "sha256": "c275727fcf5ba004d3337d1713cfd8b5a3fbc6397a5b53a2f39b26daed9f22c3",
+   "source": "deb",
+   "task_version": "next-v2-36ec8ffa9d74d09e",
+   "tests_tree_sha256": "7ab2d9c4442eeed775beabaa37bb556965efcc98c3d1547d4f4f4accb6dbfdac",
+   "tree_sha256": "36ec8ffa9d74d09e5bbec4e45f86436f97297a113d156ae95a5c0be8f8e1989b",
+   "verifier_timeout_sec": 3000.0
+  },
+  "deb__dbt-weekly-sales-growth": {
+   "agent_timeout_sec": 4000.0,
+   "bytes": 231560,
+   "env_id": "next-v2-deb-base-8d2b889261b3",
+   "filename": "deb__dbt-weekly-sales-growth--next-v2-346ae5450f0a95ee.tar.gz",
+   "sha256": "7b2bd2301470debd964e367d30092cb4171e42a00fa23f803b88aeed6507a428",
+   "source": "deb",
+   "task_version": "next-v2-346ae5450f0a95ee",
+   "tests_tree_sha256": "dc28b98ad3fcbf1bbc79b7f0b64647b0d98f96c84df297696e485d792c1f8469",
+   "tree_sha256": "346ae5450f0a95eecfb432732a4719ca312aa97ee7cb81186c4f964c2fcd8fac",
+   "verifier_timeout_sec": 3000.0
+  },
+  "spider2__activity001": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 277718,
+   "env_id": "next-v2-spider-activity001-86ed174dd92b",
+   "filename": "spider2__activity001--next-v2-5c59e51eb04bf1a5.tar.gz",
+   "license": {
+    "component": "components/gpl-3.0/",
+    "notice": {
+     "archive_member": "spider2__activity001--NOTICE.txt",
+     "sha256": "47cf42391e6ea98e26e95c6e8b29e8501e59cad8418282c4b8f1b704debef290"
+    },
+    "spdx": "GPL-3.0",
+    "text": {
+     "archive_member": "spider2__activity001--GPL-3.0.txt",
+     "release_asset": "spider2__activity001--GPL-3.0.txt",
+     "sha256": "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0"
+    }
+   },
+   "sha256": "e138a4969a1a2b34e4f7fc7b5a605672ff610cc733116864bedbcea014b510d8",
+   "source": "spider2",
+   "task_version": "next-v2-5c59e51eb04bf1a5",
+   "tests_tree_sha256": "818138d5d95021588dc3b879a26f542a31583f65c44b36e5d6d3cd677de3bb0d",
+   "tree_sha256": "5c59e51eb04bf1a570527521e18c4f939bc84d67f11cb8afa81deab234297fef",
+   "verifier_timeout_sec": 600.0
+  },
+  "spider2__airbnb002": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 163063355,
+   "env_id": "next-v2-spider-airbnb002-8d86d4e71ebe",
+   "filename": "spider2__airbnb002--next-v2-5fa6bd58b35781d2.tar.gz",
+   "sha256": "26441e426fd674f8f0c76252502f6906b2d98d28502b601f0c65ec7c67fa2662",
+   "source": "spider2",
+   "task_version": "next-v2-5fa6bd58b35781d2",
+   "tests_tree_sha256": "340229bb3e67164da96876a2f6a904502a2f7a3bcb095317f84baeba7c152d55",
+   "tree_sha256": "5fa6bd58b35781d2ac3d1db69224afb84b61a519ab4e076222cfcf5a383b4a6a",
+   "verifier_timeout_sec": 600.0
+  },
+  "spider2__app_reporting001": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 2962161,
+   "env_id": "next-v2-spider-app_reporting001-55330100e544",
+   "filename": "spider2__app_reporting001--next-v2-889dc0511a04af8f.tar.gz",
+   "sha256": "1c7807cf065d6e4b84daa92cb02d7c86ebdd0112667d3080fdca5abc34a21152",
+   "source": "spider2",
+   "task_version": "next-v2-889dc0511a04af8f",
+   "tests_tree_sha256": "3d9e6518872eb6804be5a6926151eb7012dd09fff44c7c095306be34beee7c71",
+   "tree_sha256": "889dc0511a04af8f5f9a24d47658e9c7adb16310ded1676573695be6ccc67211",
+   "verifier_timeout_sec": 600.0
+  },
+  "spider2__app_reporting002": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 2961923,
+   "env_id": "next-v2-spider-app_reporting002-ec9f119ef74e",
+   "filename": "spider2__app_reporting002--next-v2-1e6b94c1feb87a7c.tar.gz",
+   "sha256": "05351f258dee10139475ec2848585c596be82cbc5416f038a54b990ce15021a9",
+   "source": "spider2",
+   "task_version": "next-v2-1e6b94c1feb87a7c",
+   "tests_tree_sha256": "d22f669704a90b1679d59f55b7f323519e93b0b2150b9df95127351022d187bf",
+   "tree_sha256": "1e6b94c1feb87a7c2981fb54b603dc16fa7785dea22e9ccfe1448b4fc2226e8d",
+   "verifier_timeout_sec": 600.0
+  },
+  "spider2__apple_store001": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 997708,
+   "env_id": "next-v2-spider-apple_store001-8569e32d8b24",
+   "filename": "spider2__apple_store001--next-v2-58c7a8c25f6dbffd.tar.gz",
+   "sha256": "53237d3e73cef13d40a7740c02bae11e94a31dc4d929f3878be6ff91a5546e80",
+   "source": "spider2",
+   "task_version": "next-v2-58c7a8c25f6dbffd",
+   "tests_tree_sha256": "abada0ddf4ca00eae72979d227f7a4aa4b4d5d2c389b6a6e02e42cf528123063",
+   "tree_sha256": "58c7a8c25f6dbffd3e2918ee1b7d119aba0dd7aa865311ed415cd53d4319a957",
+   "verifier_timeout_sec": 600.0
+  },
+  "spider2__f1001": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 7774321,
+   "env_id": "next-v2-spider-f1001-c657b23cc8c0",
+   "filename": "spider2__f1001--next-v2-a1fde0f3d62228c3.tar.gz",
+   "sha256": "2b66153233dfe9d26d0a057c6e13c74c0982498066c1bda17c4c04081c514b58",
+   "source": "spider2",
+   "task_version": "next-v2-a1fde0f3d62228c3",
+   "tests_tree_sha256": "9c53e55c968c6cce60f5f3b21af56a0728c8d6d679e14a6e8ce8c092f8f4289b",
+   "tree_sha256": "a1fde0f3d62228c3dc3e9428d34d1a5061d1ffe53721d8e9cd5284d5df3ffc22",
+   "verifier_timeout_sec": 600.0
+  },
+  "spider2__google_play001": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 1081629,
+   "env_id": "next-v2-spider-google_play001-6acebc9890a3",
+   "filename": "spider2__google_play001--next-v2-081b61d409fa7906.tar.gz",
+   "sha256": "341554f7a985d3f442450b81cd5aaaa806ad6094d53465a0c405e890dd6943e9",
+   "source": "spider2",
+   "task_version": "next-v2-081b61d409fa7906",
+   "tests_tree_sha256": "c6e5d9e9d0e464942671147fdae8030def62fe575d09e86ca0db5037cb35a370",
+   "tree_sha256": "081b61d409fa79068fe3d1b1c1861b7b1fb15b7f6d01bf8f8bc58d9f688a262f",
+   "verifier_timeout_sec": 600.0
+  },
+  "spider2__google_play002": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 1075174,
+   "env_id": "next-v2-spider-google_play002-eff4285b7602",
+   "filename": "spider2__google_play002--next-v2-7cf0a584b52d70b8.tar.gz",
+   "sha256": "5664a6989dc7a3c1204de3c11db6209ad4c98ee18628d6727ee28afc898269b4",
+   "source": "spider2",
+   "task_version": "next-v2-7cf0a584b52d70b8",
+   "tests_tree_sha256": "93b4f10272b03a6a32181804d72bd88bb0e1621d8d95da3cd7448fa0ba933bb8",
+   "tree_sha256": "7cf0a584b52d70b8e1377bb06483921bdc2c86899fcfb60779f00e6196901fec",
+   "verifier_timeout_sec": 600.0
+  },
+  "spider2__greenhouse001": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 972557,
+   "env_id": "next-v2-spider-greenhouse001-f834784d71d0",
+   "filename": "spider2__greenhouse001--next-v2-55c514dbdf5c48d6.tar.gz",
+   "sha256": "18e380772f808ded99a7338b033ded2645bba2710068c18a2460ca13b2b1984c",
+   "source": "spider2",
+   "task_version": "next-v2-55c514dbdf5c48d6",
+   "tests_tree_sha256": "8bbeb2b4bca0a2b66871fd4c483a43d766ce5ab7d286a7c06e913f841f7d974c",
+   "tree_sha256": "55c514dbdf5c48d686c18aa523ebb9b402eb662e794b576c3b9b95939cd92548",
+   "verifier_timeout_sec": 600.0
+  },
+  "spider2__hive001": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 194726,
+   "env_id": "next-v2-spider-hive001-08c896849133",
+   "filename": "spider2__hive001--next-v2-fd5b988392564360.tar.gz",
+   "sha256": "8784e9eb9ff706a2c3b6c2b88bbb5052615121b01086c261ab832e399f43aa77",
+   "source": "spider2",
+   "task_version": "next-v2-fd5b988392564360",
+   "tests_tree_sha256": "474007c05821ab8aff913331ef7bd25de3e4c344df8a841199c18e0db02facd5",
+   "tree_sha256": "fd5b988392564360ad7da6fdcfd0ccc3a8e1cab219d9a50e62dde44ae8e3980c",
+   "verifier_timeout_sec": 600.0
+  },
+  "spider2__hubspot001": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 1905781,
+   "env_id": "next-v2-spider-hubspot001-a0811b2896e1",
+   "filename": "spider2__hubspot001--next-v2-72a6e41411662621.tar.gz",
+   "sha256": "afc67b0c34673f4a0139bdd72de05201fdac64a0fb9473d75361675e58948a5c",
+   "source": "spider2",
+   "task_version": "next-v2-72a6e41411662621",
+   "tests_tree_sha256": "0194050ef620631cea61545187f1ce7aef6848764cb4eb3dcfc646cd53c03fb0",
+   "tree_sha256": "72a6e414116626217bf94f06d8e3e9da755a2423f55da1e91520e6fbe0b3c999",
+   "verifier_timeout_sec": 600.0
+  },
+  "spider2__intercom001": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 887809,
+   "env_id": "next-v2-spider-intercom001-53e7bd5f9877",
+   "filename": "spider2__intercom001--next-v2-ae6d0bd7f818dd7c.tar.gz",
+   "sha256": "2cc7cca90cfa47749edd5b98fc95726c01957e3695130332bfb5f1efa29b65f7",
+   "source": "spider2",
+   "task_version": "next-v2-ae6d0bd7f818dd7c",
+   "tests_tree_sha256": "b343cfa253fcdf4bcc79f7f69194429ffb69f94ec421ea0a181160e60fc05148",
+   "tree_sha256": "ae6d0bd7f818dd7cc311248d085830d8143f7ba59f942fa4afb67a9e7f946d85",
+   "verifier_timeout_sec": 600.0
+  },
+  "spider2__jira001": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 883586,
+   "env_id": "next-v2-spider-jira001-e4a11ff792d6",
+   "filename": "spider2__jira001--next-v2-7a6da73fa2a5280c.tar.gz",
+   "sha256": "db778d860f9c292a0e14a1dba2ca4a71e61146901faeec106362ed39517052cd",
+   "source": "spider2",
+   "task_version": "next-v2-7a6da73fa2a5280c",
+   "tests_tree_sha256": "7a585c19e9026879463666ed15560474f100b47ff4a78ec9874c31df719346d4",
+   "tree_sha256": "7a6da73fa2a5280c384bc733d3a42509eef7df13cbf350448de424569e197248",
+   "verifier_timeout_sec": 600.0
+  },
+  "spider2__lever001": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 1070954,
+   "env_id": "next-v2-spider-lever001-d938efa0605d",
+   "filename": "spider2__lever001--next-v2-23dd77fe76b6d5ac.tar.gz",
+   "sha256": "906769755c2d2f65f82e9290a461f6d38e6cf06866deef56ce8887e93d14d28e",
+   "source": "spider2",
+   "task_version": "next-v2-23dd77fe76b6d5ac",
+   "tests_tree_sha256": "b75ba27c919f9955edc5c4fe6e20f36910ec74d9d20dd21c9615a43180e83335",
+   "tree_sha256": "23dd77fe76b6d5ac01527ab7da0888046e2a3eb116e56495007eb700bd6a5dff",
+   "verifier_timeout_sec": 600.0
+  },
+  "spider2__marketo001": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 13717935,
+   "env_id": "next-v2-spider-marketo001-d55fa8bac0aa",
+   "filename": "spider2__marketo001--next-v2-1ce1f4f2aea25834.tar.gz",
+   "sha256": "34aa34616b8b4f2fc6dceeb93d48b09a65352dd1dcb086efa19d565352b42fdd",
+   "source": "spider2",
+   "task_version": "next-v2-1ce1f4f2aea25834",
+   "tests_tree_sha256": "01d56ea93737046f2a5745b9b7563f716c426a9a116af5d2f21e230db9b08dd8",
+   "tree_sha256": "1ce1f4f2aea2583473552c37894a616e3f2e442da87eb4d317dd9e3e658afeb0",
+   "verifier_timeout_sec": 600.0
+  },
+  "spider2__pendo001": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 1064624,
+   "env_id": "next-v2-spider-pendo001-2f77054e09eb",
+   "filename": "spider2__pendo001--next-v2-f4e3d02b99f8ee99.tar.gz",
+   "sha256": "02a75c6aaead8c72475af9b5f21398ef866d9ecf7b8cee5aea39946ca9965f6e",
+   "source": "spider2",
+   "task_version": "next-v2-f4e3d02b99f8ee99",
+   "tests_tree_sha256": "6113f0b168168bc70c3014f68a3c2da8d9acde6f1701a6e5871c989d5dfb595c",
+   "tree_sha256": "f4e3d02b99f8ee993980b4f9f255f69eea2e0cbff58ec40d1afff1b9d59ce9d3",
+   "verifier_timeout_sec": 600.0
+  },
+  "spider2__qualtrics001": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 1021810,
+   "env_id": "next-v2-spider-qualtrics001-8e5ad4757a64",
+   "filename": "spider2__qualtrics001--next-v2-f53427d3ad8a976f.tar.gz",
+   "sha256": "0a5a5e669dd56b0f419e3822e5f7e168fc4866ad90dadef475869ab523eb0cd0",
+   "source": "spider2",
+   "task_version": "next-v2-f53427d3ad8a976f",
+   "tests_tree_sha256": "ba4518803ce67fb96f587f82303f038a21d7b1f196e4695a6e1688eb3cddfdf4",
+   "tree_sha256": "f53427d3ad8a976fece8dca44230906b09001fdd411b11a4f71c6af5b0aaa7e2",
+   "verifier_timeout_sec": 600.0
+  },
+  "spider2__quickbooks001": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 1596926,
+   "env_id": "next-v2-spider-quickbooks001-843ce1f27b0b",
+   "filename": "spider2__quickbooks001--next-v2-8806591edc4c6c38.tar.gz",
+   "sha256": "46d821cf28c1694d03267f97590d7f252e81f69cb947f7eff8e55fe293c56fad",
+   "source": "spider2",
+   "task_version": "next-v2-8806591edc4c6c38",
+   "tests_tree_sha256": "5430ceee19b1eefd4720aa70cb21b93dea97914fdc74179d845a3eb6e1c87727",
+   "tree_sha256": "8806591edc4c6c38648dc20aa943a3b4aee3a8e013a1a85bd69e6982d9bf2d55",
+   "verifier_timeout_sec": 600.0
+  },
+  "spider2__quickbooks002": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 1573354,
+   "env_id": "next-v2-spider-quickbooks002-a8bbf2149e63",
+   "filename": "spider2__quickbooks002--next-v2-e0ec04242124f21d.tar.gz",
+   "sha256": "f80bfe54bdb5ba6dbc73193ac22c6d4078b5b60a61eade48b45f9f9e70773f81",
+   "source": "spider2",
+   "task_version": "next-v2-e0ec04242124f21d",
+   "tests_tree_sha256": "a999a2c11be3720a4b2ce749b14d2b165cc609a0b6677cabbb2f4c88c583f7b9",
+   "tree_sha256": "e0ec04242124f21d4ac81400401af22ecab152e2ca086e58f3e8047b38d0af46",
+   "verifier_timeout_sec": 600.0
+  },
+  "spider2__recharge001": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 981047,
+   "env_id": "next-v2-spider-recharge001-ff34d31f1e07",
+   "filename": "spider2__recharge001--next-v2-be74deaf38fb1187.tar.gz",
+   "sha256": "f69228e1a23b6d156ec3d74afba90a3cc966230fa89b261db979f6a08a29d8e1",
+   "source": "spider2",
+   "task_version": "next-v2-be74deaf38fb1187",
+   "tests_tree_sha256": "6be5e9e321e0a930a7d1ac7409b4efc3e908006f925d22212d97dc888bb3a891",
+   "tree_sha256": "be74deaf38fb1187a28e09e6361f37f6693669ca825b76b03dbaa663ad8321ba",
+   "verifier_timeout_sec": 600.0
+  },
+  "spider2__recharge002": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 1017628,
+   "env_id": "next-v2-spider-recharge002-f759e66e140d",
+   "filename": "spider2__recharge002--next-v2-0137349b0d581741.tar.gz",
+   "sha256": "fe38c137e6f6277032610e2d98123191f91e4baac101bdbceb7df3c485d0661b",
+   "source": "spider2",
+   "task_version": "next-v2-0137349b0d581741",
+   "tests_tree_sha256": "378516bd000d844e6adbc87a6ca1b849f91ed7a37722a8f4ffe3628c5629d29b",
+   "tree_sha256": "0137349b0d58174174a55f2171139f3643eaf348a0b3f0553d59fdc15c555038",
+   "verifier_timeout_sec": 600.0
+  },
+  "spider2__shopify002": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 1456544,
+   "env_id": "next-v2-spider-shopify002-d9a16f523bc4",
+   "filename": "spider2__shopify002--next-v2-2855ed753850dfdd.tar.gz",
+   "sha256": "6315f7e27c2624ed151b70d9fea6732a9dedb82fee38faeb6cf41da46171f997",
+   "source": "spider2",
+   "task_version": "next-v2-2855ed753850dfdd",
+   "tests_tree_sha256": "947179a7d7418cca63cb9530c7f308a7495f1ba6f43413e3972c9c72d14b1df1",
+   "tree_sha256": "2855ed753850dfdd7035d85ea21ff0abb7e31648638aa8966d0bb027bfbfbb0a",
+   "verifier_timeout_sec": 600.0
+  },
+  "spider2__shopify_holistic_reporting001": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 499496,
+   "env_id": "next-v2-spider-shopify_holistic_reporting001-83633fb61fa7",
+   "filename": "spider2__shopify_holistic_reporting001--next-v2-5cd7249e41db9cee.tar.gz",
+   "sha256": "e2f02ed14f36f0b242c64085cb06f15ab7ee0886726a838ede5a4e7456740c22",
+   "source": "spider2",
+   "task_version": "next-v2-5cd7249e41db9cee",
+   "tests_tree_sha256": "2c358c9a93dc72ffb172231201968e4778ce8535c6cb8e5b104afb0c1bede6e5",
+   "tree_sha256": "5cd7249e41db9ceeff2440081004cd9295ed5c7dd9a0fdb9085dfc2a22dbff99",
+   "verifier_timeout_sec": 600.0
+  },
+  "spider2__social_media001": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 5676548,
+   "env_id": "next-v2-spider-social_media001-6da692ebb114",
+   "filename": "spider2__social_media001--next-v2-ec66976be5ed0459.tar.gz",
+   "sha256": "e1910ef909ba02df74978d89c4046d54b1a914c7ea64b5e93c576d9877dd4b85",
+   "source": "spider2",
+   "task_version": "next-v2-ec66976be5ed0459",
+   "tests_tree_sha256": "3d898bff4fa2928d25ee457275c1660f06abe32e3835d1d013953e09e2adf6d2",
+   "tree_sha256": "ec66976be5ed045971934a516696907f95f9da1dbfd851ec125b508c63c009f8",
+   "verifier_timeout_sec": 600.0
+  },
+  "spider2__tickit001": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 34538166,
+   "env_id": "next-v2-spider-tickit001-0111d0adcfc2",
+   "filename": "spider2__tickit001--next-v2-cc96d2e8e95f37ed.tar.gz",
+   "sha256": "27f894d768f8d151192fba1f274c750f1467e971f5f4fb04b9a0ed8e62f84f90",
+   "source": "spider2",
+   "task_version": "next-v2-cc96d2e8e95f37ed",
+   "tests_tree_sha256": "141da8ea473fc9e29a0caca6be85a5d6b7193821e9f002774664c9ff1154bce2",
+   "tree_sha256": "cc96d2e8e95f37edf97a8c67f0f6d2ab60e69de31abe3b74a5bc15dd61923bc6",
+   "verifier_timeout_sec": 600.0
+  },
+  "spider2__tickit002": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 34528710,
+   "env_id": "next-v2-spider-tickit002-d26cf28004e3",
+   "filename": "spider2__tickit002--next-v2-da9b4793d5af1a1c.tar.gz",
+   "sha256": "24390085469a8dd0b274b1af4534de76e76eda6de4d630df2b478b0c9d847ddf",
+   "source": "spider2",
+   "task_version": "next-v2-da9b4793d5af1a1c",
+   "tests_tree_sha256": "ef4b6c1f80e03fabb38d800c2ad3a1ff6d58ea89c3ef7ca7dd63bc30bbd36966",
+   "tree_sha256": "da9b4793d5af1a1c439fb39837efc455e99d4c3a700db9edc72ed61189caad68",
+   "verifier_timeout_sec": 600.0
+  },
+  "spider2__workday001": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 701676,
+   "env_id": "next-v2-spider-workday001-2235b85931ed",
+   "filename": "spider2__workday001--next-v2-af2795eb7fbb235e.tar.gz",
+   "sha256": "01591dd73ad355b4409ea714a94692390da91f1b6fff8fe3327700f7a6fc0271",
+   "source": "spider2",
+   "task_version": "next-v2-af2795eb7fbb235e",
+   "tests_tree_sha256": "4cc059f29491179c830725f97625f105cc53b3b2678d3cb1aac99d49c9c7600e",
+   "tree_sha256": "af2795eb7fbb235e713a55e4fa1d83301e210076fd6fe690baa6e2045142f0da",
+   "verifier_timeout_sec": 600.0
+  },
+  "spider2__workday002": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 698651,
+   "env_id": "next-v2-spider-workday002-4d890b0f554b",
+   "filename": "spider2__workday002--next-v2-4b3eda39726abe19.tar.gz",
+   "sha256": "5e04122153e9bd591bab8b5926e42df7b54fc04945a7cbf493e6a28b5eaa881f",
+   "source": "spider2",
+   "task_version": "next-v2-4b3eda39726abe19",
+   "tests_tree_sha256": "a17f123c33d2d8c9ca187668f4ad72fbda2cd231a57170f90b4610e393706d09",
+   "tree_sha256": "4b3eda39726abe19012d1eb899288f3bff95f86ba2cbc40c12917d4af248e401",
+   "verifier_timeout_sec": 600.0
+  },
+  "spider2__xero_new001": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 3122934,
+   "env_id": "next-v2-spider-xero_new001-a5a851e29953",
+   "filename": "spider2__xero_new001--next-v2-5de6ef27fe80807a.tar.gz",
+   "sha256": "fbf4a4127fd94c2c725e15a6ad0df0e0b9f5857cc3e116020d803d899e073674",
+   "source": "spider2",
+   "task_version": "next-v2-5de6ef27fe80807a",
+   "tests_tree_sha256": "5383182a3c2994a2bdb3a7bdad2fc562fe2ada32b61529b1a4bf41418dd3f80f",
+   "tree_sha256": "5de6ef27fe80807ac2aaf1e6e72009ef00523ee0fa124f080d7afa9b6e19bd2c",
+   "verifier_timeout_sec": 600.0
+  },
+  "spider2__xero_new002": {
+   "agent_timeout_sec": 1800.0,
+   "bytes": 3354692,
+   "env_id": "next-v2-spider-xero_new002-c0a977c18857",
+   "filename": "spider2__xero_new002--next-v2-16954ef8672ed044.tar.gz",
+   "sha256": "5bee0affcca8eae84ff3d75af47f462d2ded3907f7fc0af984c90ec16d3f5b03",
+   "source": "spider2",
+   "task_version": "next-v2-16954ef8672ed044",
+   "tests_tree_sha256": "cff3965673e7204899ebc99b877741879d1f54208d171384bb37ea21c61a981a",
+   "tree_sha256": "16954ef8672ed04433a11b5fcade3945559df58fbc4e07b505d6af5f38b44dd1",
+   "verifier_timeout_sec": 600.0
+  }
+ },
+ "artifact_store_url": "https://github.com/zhuconv/dbt-bench/releases/tag/assets-v2-20261203",
+ "image_registry": "ghcr.io/zhuconv/dbt-bench-images",
+ "images": {
+  "next-v2-ade-airbnb005-52d9341f950f": {
+   "family": "ade-airbnb005",
+   "linux-amd64": {
+    "image_id": "sha256:8d3d0c8af7832060a5a6a0186e796e6cc39278feb47d3e649fbd17fef2fedf2f",
+    "registry_digest": "sha256:fb42b132613089e8c793c8677fb0b0bf9d9a52afa0e6bc55c4493b2ca571a0a8",
+    "tag": "v2-linux-amd64-8d3d0c8af7832060a5a6a0186e796e6cc39278feb47d3e649fbd17fef2fedf2f"
+   },
+   "linux-arm64": {
+    "bytes": 341336064,
+    "registry_digest": "sha256:1d43f4e47ca66b79b5a151a846d08ff893566bd22e39ca497b99485ed841bd9d",
+    "sif_sha256": "d4426696316cc0fc770f2e33c26e9cf33a46f658aee942427484b9c1152fad1d",
+    "tag": "v2-linux-arm64-d4426696316cc0fc770f2e33c26e9cf33a46f658aee942427484b9c1152fad1d"
+   }
+  },
+  "next-v2-ade-airbnb007-91fc223c0265": {
+   "family": "ade-airbnb007",
+   "linux-amd64": {
+    "image_id": "sha256:66d4390ff86b9a28280756f69707b3517963d7a3c6b901cd9c89c35a2ac10f60",
+    "registry_digest": "sha256:dd54b49af1fbbc73ced6900caaed4895935a3bffa89e6cb190c6eb3001175df9",
+    "tag": "v2-linux-amd64-66d4390ff86b9a28280756f69707b3517963d7a3c6b901cd9c89c35a2ac10f60"
+   },
+   "linux-arm64": {
+    "bytes": 256659456,
+    "registry_digest": "sha256:369ad91e9646a674cd061c2b749d508f9a3aa97e30ff39841c5ec352a70889e8",
+    "sif_sha256": "aa4e3748c66d3d127259c1b31cf55cb61024c0720fb525a14e17ad15adef10bc",
+    "tag": "v2-linux-arm64-aa4e3748c66d3d127259c1b31cf55cb61024c0720fb525a14e17ad15adef10bc"
+   }
+  },
+  "next-v2-ade-ana-eng003-38ed1eff135d": {
+   "family": "ade-ana-eng003",
+   "linux-amd64": {
+    "image_id": "sha256:564e93b0d4a3dfedc29595466745b90b5aeebd0f7d65685bd54105b0c6fd1019",
+    "registry_digest": "sha256:0a195a22a6a38f9a0e0aab2261ba9d85a11ba8a2b4ef7a80c6d366e21a30a8eb",
+    "tag": "v2-linux-amd64-564e93b0d4a3dfedc29595466745b90b5aeebd0f7d65685bd54105b0c6fd1019"
+   },
+   "linux-arm64": {
+    "bytes": 215007232,
+    "registry_digest": "sha256:ea3c9abd2ac5bdb486aad42bf82e1a949c075a52b2d975e3664770f767a429e0",
+    "sif_sha256": "078379ba9b30041c5ea6e0998b7cb7c5314f5005c434f29a230ee308b088b6e0",
+    "tag": "v2-linux-arm64-078379ba9b30041c5ea6e0998b7cb7c5314f5005c434f29a230ee308b088b6e0"
+   }
+  },
+  "next-v2-ade-ana-eng004-2c0e8cbfa51d": {
+   "family": "ade-ana-eng004",
+   "linux-amd64": {
+    "image_id": "sha256:315cf0b2d619d23d031909f1c6c92cca5fb9e5201ff3979b271c6c5d214d1e25",
+    "registry_digest": "sha256:4cb8851f7487063efad6b33a488a36245062221d215e70ac4644a411852a935e",
+    "tag": "v2-linux-amd64-315cf0b2d619d23d031909f1c6c92cca5fb9e5201ff3979b271c6c5d214d1e25"
+   },
+   "linux-arm64": {
+    "bytes": 215060480,
+    "registry_digest": "sha256:4e14cec83cd0da0bcad9728571d763afad7e1e6a51009945bb7fcf9610c71a23",
+    "sif_sha256": "7817af09f71156ef18577551f01fd50f7ee988a1927e5d5e42c8950be9c4782c",
+    "tag": "v2-linux-arm64-7817af09f71156ef18577551f01fd50f7ee988a1927e5d5e42c8950be9c4782c"
+   }
+  },
+  "next-v2-ade-ana-eng005-467dc860cf05": {
+   "family": "ade-ana-eng005",
+   "linux-amd64": {
+    "image_id": "sha256:43e3261c4bf33362bd127b1f11e6d2da199f9aa8ef00e93c731f0857e996384d",
+    "registry_digest": "sha256:7d8e925246f3efc2a1ad9711863d72af82a700ba856684e5c8f4a3e3bda63ac2",
+    "tag": "v2-linux-amd64-43e3261c4bf33362bd127b1f11e6d2da199f9aa8ef00e93c731f0857e996384d"
+   },
+   "linux-arm64": {
+    "bytes": 215060480,
+    "registry_digest": "sha256:1d9c9b72778c3244d76e787f6fa26c82b5e55c1318fe8a0ed9eb283c68eca05c",
+    "sif_sha256": "e2839311ecb4c9f59f419e2925ab822b2d894734bb9eac8dbf59696275913356",
+    "tag": "v2-linux-arm64-e2839311ecb4c9f59f419e2925ab822b2d894734bb9eac8dbf59696275913356"
+   }
+  },
+  "next-v2-ade-ana-eng006-411a96c9b0a2": {
+   "family": "ade-ana-eng006",
+   "linux-amd64": {
+    "image_id": "sha256:99a3c02adc89e35a20bbcc951d1fe6c12f64ff8a9a886b60025d5d271c85485a",
+    "registry_digest": "sha256:e698c7f17664b54108a286b2c51a5f815aaac2420c850ce85f819bb171761fac",
+    "tag": "v2-linux-amd64-99a3c02adc89e35a20bbcc951d1fe6c12f64ff8a9a886b60025d5d271c85485a"
+   },
+   "linux-arm64": {
+    "bytes": 215048192,
+    "registry_digest": "sha256:2a5384a0eb98c259126289e310072049bbfd0dd1c298a6d3be70d88b4c862425",
+    "sif_sha256": "f06f1bd15d825a39212405c1098b2a0305ebd3acc66f0ec3705137a988b89962",
+    "tag": "v2-linux-arm64-f06f1bd15d825a39212405c1098b2a0305ebd3acc66f0ec3705137a988b89962"
+   }
+  },
+  "next-v2-ade-f1002-6a78d242d926": {
+   "family": "ade-f1002",
+   "linux-amd64": {
+    "image_id": "sha256:c5e3a61865e72fa169995533f4f7fdc2f1257dc5527dc5160dc67fcb9aed495e",
+    "registry_digest": "sha256:7624f36787aadab953665724ff414a53b7308ffbef52e21c9777cece550a1bbd",
+    "tag": "v2-linux-amd64-c5e3a61865e72fa169995533f4f7fdc2f1257dc5527dc5160dc67fcb9aed495e"
+   },
+   "linux-arm64": {
+    "bytes": 218689536,
+    "registry_digest": "sha256:a27bcd20a9a6bfe1a785e42063a212ed3076d2f2940608028285b241378291c9",
+    "sif_sha256": "3ac7a46a1e64309cb58a2fe29f860d6bfe4288cff655e0948bfd47b05cde56ae",
+    "tag": "v2-linux-arm64-3ac7a46a1e64309cb58a2fe29f860d6bfe4288cff655e0948bfd47b05cde56ae"
+   }
+  },
+  "next-v2-ade-f1003-8aabc7570c24": {
+   "family": "ade-f1003",
+   "linux-amd64": {
+    "image_id": "sha256:d0e7d6fd8ef9a7a7b0ff45cd0373fb4d4f905c5d24828055aa2a7fa866e160f4",
+    "registry_digest": "sha256:392b5a3e52304e6de307a44aafe72f055cb2c20dba9ad82ab988be88f180da07",
+    "tag": "v2-linux-amd64-d0e7d6fd8ef9a7a7b0ff45cd0373fb4d4f905c5d24828055aa2a7fa866e160f4"
+   },
+   "linux-arm64": {
+    "bytes": 218714112,
+    "registry_digest": "sha256:6a8926fa3130cc7ead9646edf513dfb16026ea5c5832a4be1919d151ac5160ea",
+    "sif_sha256": "6b900971b4753f6c5551b2b63ec9a34c94363f95df550c76cd1535b7b2354a40",
+    "tag": "v2-linux-arm64-6b900971b4753f6c5551b2b63ec9a34c94363f95df550c76cd1535b7b2354a40"
+   }
+  },
+  "next-v2-ade-f1003-hard-8767c8339e25": {
+   "family": "ade-f1003-hard",
+   "linux-amd64": {
+    "image_id": "sha256:724d1364ee3e551b8ca8b7b511e82f8bfdaa9b2d7cf3db9a6f1de7e0a9167d37",
+    "registry_digest": "sha256:ff5a605295e609f237b814e488686ce5deabfae0d4f3c597e1885b156ef26905",
+    "tag": "v2-linux-amd64-724d1364ee3e551b8ca8b7b511e82f8bfdaa9b2d7cf3db9a6f1de7e0a9167d37"
+   },
+   "linux-arm64": {
+    "bytes": 218722304,
+    "registry_digest": "sha256:0c751130198097ccacd0f2a05e9d82b1dab8f67ca0aaa823bf646f26d48784c3",
+    "sif_sha256": "7a7d29f36a6c203865d792bad6762402cf2eff86ce6af7b53473f12c37ea449b",
+    "tag": "v2-linux-arm64-7a7d29f36a6c203865d792bad6762402cf2eff86ce6af7b53473f12c37ea449b"
+   }
+  },
+  "next-v2-ade-f1009-972b9b1fc9af": {
+   "family": "ade-f1009",
+   "linux-amd64": {
+    "image_id": "sha256:3c3f08b1e90ea02d235c6d8b8a41b575ce0d63f8f499da36b99b8b7d63c4f925",
+    "registry_digest": "sha256:9e4173cfe438792c4a80d6a4d653e1e15c1634b5837c472597619fbf4db98417",
+    "tag": "v2-linux-amd64-3c3f08b1e90ea02d235c6d8b8a41b575ce0d63f8f499da36b99b8b7d63c4f925"
+   },
+   "linux-arm64": {
+    "bytes": 222580736,
+    "registry_digest": "sha256:2b9842c4e240334cf34d90831020ba97d52715f551b8e77ef5f51dbc7d4c92c3",
+    "sif_sha256": "fb99f3dcae9f316bbce991340e39e29a59e28425d6826296c82444fc2a1e94e8",
+    "tag": "v2-linux-arm64-fb99f3dcae9f316bbce991340e39e29a59e28425d6826296c82444fc2a1e94e8"
+   }
+  },
+  "next-v2-ade-f1010-76de1662cc82": {
+   "family": "ade-f1010",
+   "linux-amd64": {
+    "image_id": "sha256:5f0dcefbeaa137175f3aa2a51e0bf2f7e46108c3084382aa8d3f7d58deb08004",
+    "registry_digest": "sha256:da7dc0b879d238564f9b49804db7a72bade74e5555d1d762d5c9a75973fc5a7e",
+    "tag": "v2-linux-amd64-5f0dcefbeaa137175f3aa2a51e0bf2f7e46108c3084382aa8d3f7d58deb08004"
+   },
+   "linux-arm64": {
+    "bytes": 222568448,
+    "registry_digest": "sha256:cf3923f925722a69628aeea91a4efca8046a8df7d806d00da925cb197ba5d5b9",
+    "sif_sha256": "2c0aa4c3029446fe46505bfb1c4cc3d802a34e9d1ea5e6cc5be9fb51abd2632c",
+    "tag": "v2-linux-arm64-2c0aa4c3029446fe46505bfb1c4cc3d802a34e9d1ea5e6cc5be9fb51abd2632c"
+   }
+  },
+  "next-v2-ade-f1010-medium-7c009c31d562": {
+   "family": "ade-f1010-medium",
+   "linux-amd64": {
+    "image_id": "sha256:8b9c85b1aabfcda029fe013d7d02079b97dc95d0f9dc3f83ec67d4e33ee49ec0",
+    "registry_digest": "sha256:a4b086fe9113afca3f300d64075b10eecd9c90ec4e350b63bbb478f5212ea135",
+    "tag": "v2-linux-amd64-8b9c85b1aabfcda029fe013d7d02079b97dc95d0f9dc3f83ec67d4e33ee49ec0"
+   },
+   "linux-arm64": {
+    "bytes": 222539776,
+    "registry_digest": "sha256:dab75799bafdf89aa65a64a12669af24aa586052156d9aa2019717b963905313",
+    "sif_sha256": "4cff6df62ead8fecf9cd16cfcba26f98c315299bbc14ed2bb9427a81275628fe",
+    "tag": "v2-linux-arm64-4cff6df62ead8fecf9cd16cfcba26f98c315299bbc14ed2bb9427a81275628fe"
+   }
+  },
+  "next-v2-ade-f1011-2cdcdd56e2a2": {
+   "family": "ade-f1011",
+   "linux-amd64": {
+    "image_id": "sha256:3189724e20da7908599b0a2f6a282c5fa6b26b53dde0be8cc9d08dab5e238454",
+    "registry_digest": "sha256:3c39d48092257a6a927d444ace27eda24830a5842ed49d98bc8c4096619fb206",
+    "tag": "v2-linux-amd64-3189724e20da7908599b0a2f6a282c5fa6b26b53dde0be8cc9d08dab5e238454"
+   },
+   "linux-arm64": {
+    "bytes": 222539776,
+    "registry_digest": "sha256:5a5a07a9316563ec916adf97e06992045072ce2421a7298389dbf8ed59f7d473",
+    "sif_sha256": "fb6e4398cd1cac81b0dba396f2b54ca5791c235fc5bd7a19f7ed973654b6872a",
+    "tag": "v2-linux-arm64-fb6e4398cd1cac81b0dba396f2b54ca5791c235fc5bd7a19f7ed973654b6872a"
+   }
+  },
+  "next-v2-ade-intercom001-ecc0cd0e0a00": {
+   "family": "ade-intercom001",
+   "linux-amd64": {
+    "image_id": "sha256:a704dd05cfccd238ab674406e0318c504e1613a16f3d1e0da6dd2ff4da8b7f03",
+    "registry_digest": "sha256:d66575851e5deb28471de0002ccb9394e8b4e5850ca04817fc3351a51ca7d436",
+    "tag": "v2-linux-amd64-a704dd05cfccd238ab674406e0318c504e1613a16f3d1e0da6dd2ff4da8b7f03"
+   },
+   "linux-arm64": {
+    "bytes": 215171072,
+    "registry_digest": "sha256:62e6dfbaf6ac1cd643e1ffc51f85d9d0c7857606db8139164fc5288a9a88c3df",
+    "sif_sha256": "0c63a81b6108c7a2648092a4e36d7a6c1c1e1418adeb8d0830fbe3a135e44d7d",
+    "tag": "v2-linux-arm64-0c63a81b6108c7a2648092a4e36d7a6c1c1e1418adeb8d0830fbe3a135e44d7d"
+   }
+  },
+  "next-v2-ade-intercom002-4df899e0bcab": {
+   "family": "ade-intercom002",
+   "linux-amd64": {
+    "image_id": "sha256:0296530d7a01702cdef6dc53c53ad1c6eef8eea5b2a26831c6b37f0b3cdbb2dc",
+    "registry_digest": "sha256:0698074d7839978e0c762c4cf22dee877ded4c2b94b4fcb84fce5dc67b5e6541",
+    "tag": "v2-linux-amd64-0296530d7a01702cdef6dc53c53ad1c6eef8eea5b2a26831c6b37f0b3cdbb2dc"
+   },
+   "linux-arm64": {
+    "bytes": 215171072,
+    "registry_digest": "sha256:2e13ad5b4047f9dcd369192dcfd396a07920f48f682e5ed8c9dde71ebd1b50cc",
+    "sif_sha256": "687b45877d465403fba817457d2667dbb039244ff030be7d49a2f5957c1871c6",
+    "tag": "v2-linux-arm64-687b45877d465403fba817457d2667dbb039244ff030be7d49a2f5957c1871c6"
+   }
+  },
+  "next-v2-ade-intercom003-1bff0d23cdd2": {
+   "family": "ade-intercom003",
+   "linux-amd64": {
+    "image_id": "sha256:961d60d24e1946c5585eccc8409de43a5d6dd1a85ff9a2002642bf2ee04d7199",
+    "registry_digest": "sha256:c04614af1a41968f64167cb47bfbe7dfd05b2cb4f47d726fc5d62a00d6ee66c5",
+    "tag": "v2-linux-amd64-961d60d24e1946c5585eccc8409de43a5d6dd1a85ff9a2002642bf2ee04d7199"
+   },
+   "linux-arm64": {
+    "bytes": 215171072,
+    "registry_digest": "sha256:e29b3de76bd3b4c419f8dab426885cd52f304012e183a4e9710be203291754e9",
+    "sif_sha256": "eda945f1a8655d0c934fb106bc855386107a124993fa5759c8238d893d5f7e45",
+    "tag": "v2-linux-arm64-eda945f1a8655d0c934fb106bc855386107a124993fa5759c8238d893d5f7e45"
+   }
+  },
+  "next-v2-deb-base-8d2b889261b3": {
+   "family": "deb-base",
+   "linux-amd64": {
+    "image_id": "sha256:1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0",
+    "registry_digest": "sha256:77f7463d1c5f965d61808799153fd458dcb43160f10e134fc1a3cd9cda895383",
+    "tag": "v2-linux-amd64-1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0"
+   },
+   "linux-arm64": {
+    "bytes": 369377280,
+    "registry_digest": "sha256:db06c87abd8d26f6cc7ac4b06864aa6336707063b1a048213abbf9e685603846",
+    "sif_sha256": "36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d",
+    "tag": "v2-linux-arm64-36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d"
+   }
+  },
+  "next-v2-deb-consolidate-4e85bc9ff025": {
+   "family": "deb-consolidate",
+   "linux-amd64": {
+    "image_id": "sha256:596aea107b0081927b537deaf9799eb4bf056fc16c72c4c34d959523f1805976",
+    "registry_digest": "sha256:49b4c05e405382be018d79d96cd3c7151354a82249d7ad457b8458db1329bc6f",
+    "tag": "v2-linux-amd64-596aea107b0081927b537deaf9799eb4bf056fc16c72c4c34d959523f1805976"
+   },
+   "linux-arm64": {
+    "bytes": 369377280,
+    "registry_digest": "sha256:5d8a64afe26e151dad2f5e0d933ed5b9190694c245340d7aaa691564b5c1a779",
+    "sif_sha256": "94a2dda9fb02f2824ea8c7e8450f33881ac1f7464fbe08e975ec84648a18b215",
+    "tag": "v2-linux-arm64-94a2dda9fb02f2824ea8c7e8450f33881ac1f7464fbe08e975ec84648a18b215"
+   }
+  },
+  "next-v2-deb-exchange-rate-settlement-date-fda6c5b560b7": {
+   "family": "deb-exchange-rate-settlement-date",
+   "linux-amd64": {
+    "image_id": "sha256:3fc8b28266128cc56df8827ff369df359980fbddedaae20c11ae1003c2dd2c8e",
+    "registry_digest": "sha256:9ca21be48b2ba809e0390fe4eb329291276008369174098010a4569814c63e93",
+    "tag": "v2-linux-amd64-3fc8b28266128cc56df8827ff369df359980fbddedaae20c11ae1003c2dd2c8e"
+   },
+   "linux-arm64": {
+    "bytes": 369446912,
+    "registry_digest": "sha256:57f8439df18063e047aa7b1ae1ec9954191ca646e6af4c65c4dc7f2c4a4aa95e",
+    "sif_sha256": "809fe36171f9f2f2e3295619af724b55a290e1c4d0eb3ef602ff31d5b5211019",
+    "tag": "v2-linux-arm64-809fe36171f9f2f2e3295619af724b55a290e1c4d0eb3ef602ff31d5b5211019"
+   }
+  },
+  "next-v2-deb-schema-case-1a9dae9cbfb3": {
+   "family": "deb-schema-case",
+   "linux-amd64": {
+    "image_id": "sha256:f41a72a59d15f79b9cf26c14b774c683c022848a272dc9c07bc81fbc5c91ce31",
+    "registry_digest": "sha256:3ce09b0ec3161f61f376171451cd77e5a048bac92a13cc85f743867adf2126c3",
+    "tag": "v2-linux-amd64-f41a72a59d15f79b9cf26c14b774c683c022848a272dc9c07bc81fbc5c91ce31"
+   },
+   "linux-arm64": {
+    "bytes": 369373184,
+    "registry_digest": "sha256:1565f1c2fad5821e108da36cf880568f677c720f3e0e9a557bb526607078cfb1",
+    "sif_sha256": "e782ad1bbbe282e52f65b78397606a4fc2dfee4ecd9f45dd9d9273b1d2589242",
+    "tag": "v2-linux-arm64-e782ad1bbbe282e52f65b78397606a4fc2dfee4ecd9f45dd9d9273b1d2589242"
+   }
+  },
+  "next-v2-deb-session-attribution-ea0402b5c79d": {
+   "family": "deb-session-attribution",
+   "linux-amd64": {
+    "image_id": "sha256:cf2ddb6bda4d1ca923ead0ef84d74ed7324c5f65262ddaba092fcf7ace0a1ca8",
+    "registry_digest": "sha256:1e9406a9385651f75f90742f8c48ae14bf4995ab4b4ad02969e9fac34d9569b5",
+    "tag": "v2-linux-amd64-cf2ddb6bda4d1ca923ead0ef84d74ed7324c5f65262ddaba092fcf7ace0a1ca8"
+   },
+   "linux-arm64": {
+    "bytes": 369651712,
+    "registry_digest": "sha256:67ac28a5e3f5598f85642bc918f97b9fb602c249f9fa115e306509680991e512",
+    "sif_sha256": "69ad49ac57f035ce69d9e8d6d3047516072942314a8f060b23d43c2fe832e7e7",
+    "tag": "v2-linux-arm64-69ad49ac57f035ce69d9e8d6d3047516072942314a8f060b23d43c2fe832e7e7"
+   }
+  },
+  "next-v2-spider-activity001-86ed174dd92b": {
+   "family": "spider-activity001",
+   "linux-amd64": {
+    "image_id": "sha256:445ff5a4fd701e03eb2b522156fedec590765886fe859292f25ed53a66d793ea",
+    "registry_digest": "sha256:e0ee38c1cb87efba94635e0ee859a8b13856c73e2dce22d343ec7db8a2f4b65a",
+    "tag": "v2-linux-amd64-445ff5a4fd701e03eb2b522156fedec590765886fe859292f25ed53a66d793ea"
+   },
+   "linux-arm64": {
+    "bytes": 223072256,
+    "registry_digest": "sha256:a004f2def3793b97f81b35a183fc15306a905f1f36418a74ef3c0824164525a8",
+    "sif_sha256": "a2b61f51a5ca21e6950840dd93326feacf5ab5ad5f78a43f3ca69cbf632a28e8",
+    "tag": "v2-linux-arm64-a2b61f51a5ca21e6950840dd93326feacf5ab5ad5f78a43f3ca69cbf632a28e8"
+   }
+  },
+  "next-v2-spider-airbnb002-8d86d4e71ebe": {
+   "family": "spider-airbnb002",
+   "linux-amd64": {
+    "image_id": "sha256:e0bd899e336cb2ae692b653e50703fba63a2884dab9b0eee3781b55208a0d693",
+    "registry_digest": "sha256:a95b20e8cd396183f1b9de47ebd949ae5eb8a8fa3f40fb2d4e898d65e45488be",
+    "tag": "v2-linux-amd64-e0bd899e336cb2ae692b653e50703fba63a2884dab9b0eee3781b55208a0d693"
+   },
+   "linux-arm64": {
+    "bytes": 264523776,
+    "registry_digest": "sha256:56c3d25a2e5c88b97b287f95488d721f8000ac582f3a049241d184be5a252b4c",
+    "sif_sha256": "88f54cb4c90974e1cd6ab062d73490e147af1babadb3f90dadc7dfa98a834474",
+    "tag": "v2-linux-arm64-88f54cb4c90974e1cd6ab062d73490e147af1babadb3f90dadc7dfa98a834474"
+   }
+  },
+  "next-v2-spider-app_reporting001-55330100e544": {
+   "family": "spider-app_reporting001",
+   "linux-amd64": {
+    "image_id": "sha256:f4d4038745ca394f60eb5fbd0f87cc57458b46c2fa631ce517657551eff6193b",
+    "registry_digest": "sha256:7e57b502fee9f0c52aa56f019cd587b3d616b425a8dbb2c5d85dcc250d1125c7",
+    "tag": "v2-linux-amd64-f4d4038745ca394f60eb5fbd0f87cc57458b46c2fa631ce517657551eff6193b"
+   },
+   "linux-arm64": {
+    "bytes": 224198656,
+    "registry_digest": "sha256:1f1b62637f3f05c2b269abd985df5388d7c56e5aa69682227ee09c078dc9c55b",
+    "sif_sha256": "14224795746a2f028e74d139ba72cde5ae3e168e26caddee5404031df946f70b",
+    "tag": "v2-linux-arm64-14224795746a2f028e74d139ba72cde5ae3e168e26caddee5404031df946f70b"
+   }
+  },
+  "next-v2-spider-app_reporting002-ec9f119ef74e": {
+   "family": "spider-app_reporting002",
+   "linux-amd64": {
+    "image_id": "sha256:f4395d4b972a47a341b3e681196e8c24322c113cc795febdd11276821927fd85",
+    "registry_digest": "sha256:520bffdb7173f196b110dcc0e6727c74b73cb79c7a4f0f530513e994b6979feb",
+    "tag": "v2-linux-amd64-f4395d4b972a47a341b3e681196e8c24322c113cc795febdd11276821927fd85"
+   },
+   "linux-arm64": {
+    "bytes": 224198656,
+    "registry_digest": "sha256:3866468997e5ff5a48fea458b895ebfb97d44d9a46ecd3c2589e11568053e400",
+    "sif_sha256": "884c4cbec50574788ca1f04ace5caedde32b4557a2ffad27a7924dc3fcaf4657",
+    "tag": "v2-linux-arm64-884c4cbec50574788ca1f04ace5caedde32b4557a2ffad27a7924dc3fcaf4657"
+   }
+  },
+  "next-v2-spider-apple_store001-8569e32d8b24": {
+   "family": "spider-apple_store001",
+   "linux-amd64": {
+    "image_id": "sha256:d9a49734c51e64daab5e486c64b033f31c775502a6ab6000f279eff2d1b09061",
+    "registry_digest": "sha256:3ad686531b8a60e8f4d288e4ea49c971289c72f21d04dea71b91d87b62225181",
+    "tag": "v2-linux-amd64-d9a49734c51e64daab5e486c64b033f31c775502a6ab6000f279eff2d1b09061"
+   },
+   "linux-arm64": {
+    "bytes": 223715328,
+    "registry_digest": "sha256:428007d2cd54c0500273f2e4924515ef57ce82483e4b1001b9ea10b0e8e9a18a",
+    "sif_sha256": "3880fbd6022b9b996c6a515ffe978924035eeb6668c4accbdd6993cff3951a87",
+    "tag": "v2-linux-arm64-3880fbd6022b9b996c6a515ffe978924035eeb6668c4accbdd6993cff3951a87"
+   }
+  },
+  "next-v2-spider-f1001-c657b23cc8c0": {
+   "family": "spider-f1001",
+   "linux-amd64": {
+    "image_id": "sha256:bc9f6103e4f56ef34b503a7d709504624564f1b08533be368fbf0c113c7940c8",
+    "registry_digest": "sha256:befa95f992899ecdd4f886e49635d2bc4fe0022520af5944fad4185df1fcfb55",
+    "tag": "v2-linux-amd64-bc9f6103e4f56ef34b503a7d709504624564f1b08533be368fbf0c113c7940c8"
+   },
+   "linux-arm64": {
+    "bytes": 226746368,
+    "registry_digest": "sha256:1752c746321c99cb8b44d62a3773392491c333ebbeaa758365b44ff700c2134b",
+    "sif_sha256": "0d2c453514557315fb5a2904701acadfe7212cd6131d4726610878f2a0b12bdd",
+    "tag": "v2-linux-arm64-0d2c453514557315fb5a2904701acadfe7212cd6131d4726610878f2a0b12bdd"
+   }
+  },
+  "next-v2-spider-google_play001-6acebc9890a3": {
+   "family": "spider-google_play001",
+   "linux-amd64": {
+    "image_id": "sha256:6f4755b5c3919421b5f40c270696000e5950ceb4fce847a6994a6ab3bd0ae7c7",
+    "registry_digest": "sha256:8c6d85e8905da9a51759fd2b2dcc4fc59ee334a330beb7db75cc003aebc28d89",
+    "tag": "v2-linux-amd64-6f4755b5c3919421b5f40c270696000e5950ceb4fce847a6994a6ab3bd0ae7c7"
+   },
+   "linux-arm64": {
+    "bytes": 223723520,
+    "registry_digest": "sha256:671afdd59375fe091ad74c7acba19f7fa69e6df80638b48227eed8c5ea4ebd81",
+    "sif_sha256": "a8ee7057bca41cdffd1a6f32d32f7d0f43b37e5408a2529f479f6442f46af6bb",
+    "tag": "v2-linux-arm64-a8ee7057bca41cdffd1a6f32d32f7d0f43b37e5408a2529f479f6442f46af6bb"
+   }
+  },
+  "next-v2-spider-google_play002-eff4285b7602": {
+   "family": "spider-google_play002",
+   "linux-amd64": {
+    "image_id": "sha256:f67addba41ee1cda108fba82a667c571a1a5b6e7d4d0303773d4aecc02a36cf3",
+    "registry_digest": "sha256:70283ec2e19b906b1df04c6a12c70cc7cc3317a7751f64d8847bfcd20224c805",
+    "tag": "v2-linux-amd64-f67addba41ee1cda108fba82a667c571a1a5b6e7d4d0303773d4aecc02a36cf3"
+   },
+   "linux-arm64": {
+    "bytes": 223727616,
+    "registry_digest": "sha256:56f7a7546779b24c07d5ec8b97a6039d05a6368909cab80c50d9f4f18112879e",
+    "sif_sha256": "3b759658d49b373547ca058e6dd48139b5bf9e04b7ffd8e5e7031967cef0dc93",
+    "tag": "v2-linux-arm64-3b759658d49b373547ca058e6dd48139b5bf9e04b7ffd8e5e7031967cef0dc93"
+   }
+  },
+  "next-v2-spider-greenhouse001-f834784d71d0": {
+   "family": "spider-greenhouse001",
+   "linux-amd64": {
+    "image_id": "sha256:04974a364a314b4f7374a5b2834fbdc98eb1b45eeeab41f2a9e726b76307ab5e",
+    "registry_digest": "sha256:4a4fd92f676cb0ad745dd6a4c4a6c9b6287a5cceb19aab78f121d22452a52bdf",
+    "tag": "v2-linux-amd64-04974a364a314b4f7374a5b2834fbdc98eb1b45eeeab41f2a9e726b76307ab5e"
+   },
+   "linux-arm64": {
+    "bytes": 223698944,
+    "registry_digest": "sha256:6c1cff72a7bc14d50304dc0342c161293f985e4cfe47143903fd57702893efc5",
+    "sif_sha256": "325ae562736a52e6cc3df24fd09545f98b290ce10d8fad7349bdac9bf1afeb22",
+    "tag": "v2-linux-arm64-325ae562736a52e6cc3df24fd09545f98b290ce10d8fad7349bdac9bf1afeb22"
+   }
+  },
+  "next-v2-spider-hive001-08c896849133": {
+   "family": "spider-hive001",
+   "linux-amd64": {
+    "image_id": "sha256:f7b4c89a0d95f9eecccef40d40658b0adab5c380254f9fbca44ce381537e4032",
+    "registry_digest": "sha256:e682e4a66e4d3cc3459a36e1d6d92c72f87e37f29d8dfacc2f978c658cf2e802",
+    "tag": "v2-linux-amd64-f7b4c89a0d95f9eecccef40d40658b0adab5c380254f9fbca44ce381537e4032"
+   },
+   "linux-arm64": {
+    "bytes": 222904320,
+    "registry_digest": "sha256:52769b23281de8ab8b0d4199e5b248a6a360f306335c3314b498ffd03c89af2a",
+    "sif_sha256": "a47a0ff1910ac48d53b106b2b78c97374f732d17603a79db558713a3abc5d4c5",
+    "tag": "v2-linux-arm64-a47a0ff1910ac48d53b106b2b78c97374f732d17603a79db558713a3abc5d4c5"
+   }
+  },
+  "next-v2-spider-hubspot001-a0811b2896e1": {
+   "family": "spider-hubspot001",
+   "linux-amd64": {
+    "image_id": "sha256:a354e590ff72351449db9ee5b04d153edb65b32426c8e09af094d1dfcd13d972",
+    "registry_digest": "sha256:70413177d810c3b46e76a6fd89c921af8b10384cdfc435cabfef99c74c147ac9",
+    "tag": "v2-linux-amd64-a354e590ff72351449db9ee5b04d153edb65b32426c8e09af094d1dfcd13d972"
+   },
+   "linux-arm64": {
+    "bytes": 224022528,
+    "registry_digest": "sha256:fa8be2f4495c1694ea7c3c93aeefd8e07b81f307a4015ae6f3c4bee5bc8b2433",
+    "sif_sha256": "2b6c55b742f55c9c6ca68a4952fd3074d400d4d986da5ab9cc6442ac9e25bc6b",
+    "tag": "v2-linux-arm64-2b6c55b742f55c9c6ca68a4952fd3074d400d4d986da5ab9cc6442ac9e25bc6b"
+   }
+  },
+  "next-v2-spider-intercom001-53e7bd5f9877": {
+   "family": "spider-intercom001",
+   "linux-amd64": {
+    "image_id": "sha256:98898aa932189c88f745887019be929e21ab1a76fc0accc7d8ca1c52662f7173",
+    "registry_digest": "sha256:d5dd6e2a233616cba9a26e3f53c54624c02b2b119fdf2eab584b934e86395777",
+    "tag": "v2-linux-amd64-98898aa932189c88f745887019be929e21ab1a76fc0accc7d8ca1c52662f7173"
+   },
+   "linux-arm64": {
+    "bytes": 223608832,
+    "registry_digest": "sha256:fd9081f5f65a9e155223a4bf5288b070d0e778e9f228fccac7672948525ce717",
+    "sif_sha256": "b3d26a092ac6d5f8914b7a4484cedfb0b1bb353a501254dc5b0e0981a565be9a",
+    "tag": "v2-linux-arm64-b3d26a092ac6d5f8914b7a4484cedfb0b1bb353a501254dc5b0e0981a565be9a"
+   }
+  },
+  "next-v2-spider-jira001-e4a11ff792d6": {
+   "family": "spider-jira001",
+   "linux-amd64": {
+    "image_id": "sha256:0707029ff8dc546a50677334c1d7448f3ac26b1bd204988112b2f7dd0b26a743",
+    "registry_digest": "sha256:602cfa337da2615d338b33e805acf978a5163107868089613aced412a652d0cf",
+    "tag": "v2-linux-amd64-0707029ff8dc546a50677334c1d7448f3ac26b1bd204988112b2f7dd0b26a743"
+   },
+   "linux-arm64": {
+    "bytes": 223637504,
+    "registry_digest": "sha256:714a1282d55f77e307da849b5770cb3d3cdbf19f90ebb49cf8bc060a79c33f74",
+    "sif_sha256": "6a820a99ed4b0d016409dac79f7b5be1368428862a70b422d263b70138e99d17",
+    "tag": "v2-linux-arm64-6a820a99ed4b0d016409dac79f7b5be1368428862a70b422d263b70138e99d17"
+   }
+  },
+  "next-v2-spider-lever001-d938efa0605d": {
+   "family": "spider-lever001",
+   "linux-amd64": {
+    "image_id": "sha256:f9370d4416f6ded1557a58d73b9c939e27c19b688cb259d93a7156edf1d82f84",
+    "registry_digest": "sha256:de1be6600239bb3a3bdc54f860f4df0ddf88a7fc047c7cddfeca00100ad5bfeb",
+    "tag": "v2-linux-amd64-f9370d4416f6ded1557a58d73b9c939e27c19b688cb259d93a7156edf1d82f84"
+   },
+   "linux-arm64": {
+    "bytes": 223703040,
+    "registry_digest": "sha256:3f061cd34a88d9c7f8dab16927395958f6806c1204acbf0f5ee36d30632668a7",
+    "sif_sha256": "433380c72933df54bd49b2447d271afdbddaed00f311903febc3ef5715dd794e",
+    "tag": "v2-linux-arm64-433380c72933df54bd49b2447d271afdbddaed00f311903febc3ef5715dd794e"
+   }
+  },
+  "next-v2-spider-marketo001-d55fa8bac0aa": {
+   "family": "spider-marketo001",
+   "linux-amd64": {
+    "image_id": "sha256:ad36f888ba252d23ecaeb45425532818f8127c498557464e8058de3b01c93be6",
+    "registry_digest": "sha256:47559a6e4aba9f1dda4e026a8e29cc6f654b2757e80f7b3bd6e081304ac8fca2",
+    "tag": "v2-linux-amd64-ad36f888ba252d23ecaeb45425532818f8127c498557464e8058de3b01c93be6"
+   },
+   "linux-arm64": {
+    "bytes": 229806080,
+    "registry_digest": "sha256:779fc80290c00db5c213b5b579e936dad33d9670760ccb972c1a8734b75a2025",
+    "sif_sha256": "b7e40b98939ff5a570058164bc315f7ee066366b8571e7d3d5f1c4c128630d95",
+    "tag": "v2-linux-arm64-b7e40b98939ff5a570058164bc315f7ee066366b8571e7d3d5f1c4c128630d95"
+   }
+  },
+  "next-v2-spider-pendo001-2f77054e09eb": {
+   "family": "spider-pendo001",
+   "linux-amd64": {
+    "image_id": "sha256:440a25357c88329e7c6c676f3d341617811f0755215c5153ce52adbc3f45f35a",
+    "registry_digest": "sha256:ec832b0362a04cc1ccc744725813aadc97a7f1ef7437554bd9d57d762acb1430",
+    "tag": "v2-linux-amd64-440a25357c88329e7c6c676f3d341617811f0755215c5153ce52adbc3f45f35a"
+   },
+   "linux-arm64": {
+    "bytes": 223670272,
+    "registry_digest": "sha256:25d901d344e981b080904d62d5cabd5bf367caae6fe2b37ebee402b8d8ac77e0",
+    "sif_sha256": "3bc4d9976a3229d7c859b2cb6ac96ce23b3c92b246a491c207966ec9ae17fc6b",
+    "tag": "v2-linux-arm64-3bc4d9976a3229d7c859b2cb6ac96ce23b3c92b246a491c207966ec9ae17fc6b"
+   }
+  },
+  "next-v2-spider-qualtrics001-8e5ad4757a64": {
+   "family": "spider-qualtrics001",
+   "linux-amd64": {
+    "image_id": "sha256:d6530b625b6ff7feed83945df2efcffa86c7d0b117856bda7498c2f1abba1d42",
+    "registry_digest": "sha256:43d21316f951546c322b11bd3987005c5c5d4a17a455e5577fe6bf9e0e9be716",
+    "tag": "v2-linux-amd64-d6530b625b6ff7feed83945df2efcffa86c7d0b117856bda7498c2f1abba1d42"
+   },
+   "linux-arm64": {
+    "bytes": 223760384,
+    "registry_digest": "sha256:3bcd2f1c9be00e3cf9cdffd4ce3828ccf966e69df3c6410a67446706ae7bf585",
+    "sif_sha256": "18dd93d64a552f7658c0576a1d2385fea78ee3f4b44ff91b6326f387646ccd80",
+    "tag": "v2-linux-arm64-18dd93d64a552f7658c0576a1d2385fea78ee3f4b44ff91b6326f387646ccd80"
+   }
+  },
+  "next-v2-spider-quickbooks001-843ce1f27b0b": {
+   "family": "spider-quickbooks001",
+   "linux-amd64": {
+    "image_id": "sha256:b11aea97ba050def9d8509b90906f8682433421e8bae3fcac9902da4d1008760",
+    "registry_digest": "sha256:88818d94a9a42e04c63e45cecab89b8176eb8e9204cf7d8793aaf0d2d0b4d472",
+    "tag": "v2-linux-amd64-b11aea97ba050def9d8509b90906f8682433421e8bae3fcac9902da4d1008760"
+   },
+   "linux-arm64": {
+    "bytes": 224055296,
+    "registry_digest": "sha256:6223d9d979f90ff1f812aeae827b8a1088c91a49787cf18862a79ce7eb8d6f42",
+    "sif_sha256": "f77f5c9ed38931b2339e53cfe3b43338bfe24840f73ea13b1e72270338b1669b",
+    "tag": "v2-linux-arm64-f77f5c9ed38931b2339e53cfe3b43338bfe24840f73ea13b1e72270338b1669b"
+   }
+  },
+  "next-v2-spider-quickbooks002-a8bbf2149e63": {
+   "family": "spider-quickbooks002",
+   "linux-amd64": {
+    "image_id": "sha256:c1c6f82dde24610757167c121156db6c272ecb5182d18b3a05403890c0da11bf",
+    "registry_digest": "sha256:9119d17da3074555b294309e8a661be61a8c9c7b1d0b9cb8d92e34ce8dfce0fc",
+    "tag": "v2-linux-amd64-c1c6f82dde24610757167c121156db6c272ecb5182d18b3a05403890c0da11bf"
+   },
+   "linux-arm64": {
+    "bytes": 224038912,
+    "registry_digest": "sha256:e01f32a4b2ebc27c6a281a1fe2d0da40497f59cbbb606791791324dafd381f2d",
+    "sif_sha256": "1cd1e16420baffe4f0feef60544bab92776dd38cfbd24ccaae36775d56fe03ba",
+    "tag": "v2-linux-arm64-1cd1e16420baffe4f0feef60544bab92776dd38cfbd24ccaae36775d56fe03ba"
+   }
+  },
+  "next-v2-spider-recharge001-ff34d31f1e07": {
+   "family": "spider-recharge001",
+   "linux-amd64": {
+    "image_id": "sha256:58b9057651341f01f561ba347a7da363d8d0668b8713c7efdc8f9c7b11ebb1e1",
+    "registry_digest": "sha256:8efa9ec7890a0f3de586c7cbc1295d7d2503f18ef062cec374a4f7dd7e30559f",
+    "tag": "v2-linux-amd64-58b9057651341f01f561ba347a7da363d8d0668b8713c7efdc8f9c7b11ebb1e1"
+   },
+   "linux-arm64": {
+    "bytes": 223719424,
+    "registry_digest": "sha256:fd2986a6ccad8b8d5ebe84443dd4e0ae7a9fc1a030cd285c4ca9187a0b2e9a7f",
+    "sif_sha256": "9cf0658a2cd54f799e0774289f9c86d35114d80aef09598948bef1a933e06350",
+    "tag": "v2-linux-arm64-9cf0658a2cd54f799e0774289f9c86d35114d80aef09598948bef1a933e06350"
+   }
+  },
+  "next-v2-spider-recharge002-f759e66e140d": {
+   "family": "spider-recharge002",
+   "linux-amd64": {
+    "image_id": "sha256:0218aa64295f5aa0fbb755826d1e85d67cbb1c35d307aaef389992a71048f25f",
+    "registry_digest": "sha256:f350bf1946b64fc1d864de4ce4b8bd70e92c9dcbafa738ca1d23877f096cdcdc",
+    "tag": "v2-linux-amd64-0218aa64295f5aa0fbb755826d1e85d67cbb1c35d307aaef389992a71048f25f"
+   },
+   "linux-arm64": {
+    "bytes": 223739904,
+    "registry_digest": "sha256:c02f4b359dea0ea2a00c0fbf9b8db711e270f85dc01296055d68ee928d629c2c",
+    "sif_sha256": "eaf23d399f7c2099deb612cab7f38d5330545b35af446cbc2c1091d2d7192c73",
+    "tag": "v2-linux-arm64-eaf23d399f7c2099deb612cab7f38d5330545b35af446cbc2c1091d2d7192c73"
+   }
+  },
+  "next-v2-spider-shopify002-d9a16f523bc4": {
+   "family": "spider-shopify002",
+   "linux-amd64": {
+    "image_id": "sha256:52cc25b669ddbd0b0be0bf0307534ddf34219cfab9ae11b3441848180ca525ec",
+    "registry_digest": "sha256:321daa511d0e0010a9775dad3bfc8b29e71b66e8c21a7a21bf13b953fbb623aa",
+    "tag": "v2-linux-amd64-52cc25b669ddbd0b0be0bf0307534ddf34219cfab9ae11b3441848180ca525ec"
+   },
+   "linux-arm64": {
+    "bytes": 224038912,
+    "registry_digest": "sha256:dddaa25c1345446c0f0a8ff5c3649bc783db174121aaa6a37c6a5b8fdd2147e5",
+    "sif_sha256": "8bfe7ab984d0e5dc7827cbbdec5f0f59b7a463f5e64e24ce3611540baa365499",
+    "tag": "v2-linux-arm64-8bfe7ab984d0e5dc7827cbbdec5f0f59b7a463f5e64e24ce3611540baa365499"
+   }
+  },
+  "next-v2-spider-shopify_holistic_reporting001-83633fb61fa7": {
+   "family": "spider-shopify_holistic_reporting001",
+   "linux-amd64": {
+    "image_id": "sha256:30b0bc022493bbb01eabb50afe1fb671f9cca797a30f233890f2c1b1a4a8c4ad",
+    "registry_digest": "sha256:bb024a009a9f25b08232a2a7c2799658c4cccbe84ab0c4234fb88e13fd282250",
+    "tag": "v2-linux-amd64-30b0bc022493bbb01eabb50afe1fb671f9cca797a30f233890f2c1b1a4a8c4ad"
+   },
+   "linux-arm64": {
+    "bytes": 225128448,
+    "registry_digest": "sha256:e24b1d359bdd659298f6d8c59fb0271d1d17ed99e9de260f47bb5b265c34bf36",
+    "sif_sha256": "9d27d5c650c40bff44be7cb996bbe9037ddb205a386321888158b6ac0e3c0eb2",
+    "tag": "v2-linux-arm64-9d27d5c650c40bff44be7cb996bbe9037ddb205a386321888158b6ac0e3c0eb2"
+   }
+  },
+  "next-v2-spider-social_media001-6da692ebb114": {
+   "family": "spider-social_media001",
+   "linux-amd64": {
+    "image_id": "sha256:840cdb948a514f6f7d30e6fe0519f5b5a255d2469884c5e2c50dff70936bb069",
+    "registry_digest": "sha256:d2788583ad79ee126b461e51338307acc070eb8eb254869f1568cdc20a23a55f",
+    "tag": "v2-linux-amd64-840cdb948a514f6f7d30e6fe0519f5b5a255d2469884c5e2c50dff70936bb069"
+   },
+   "linux-arm64": {
+    "bytes": 226521088,
+    "registry_digest": "sha256:7edda7948c1dbfdb0e8b386d19e6614ab24c1388610d2dc235b6531307649c47",
+    "sif_sha256": "8ee110400b707258233a6e6586b7910f7a5bd5e5a641785e1c0a45eeb512b88c",
+    "tag": "v2-linux-arm64-8ee110400b707258233a6e6586b7910f7a5bd5e5a641785e1c0a45eeb512b88c"
+   }
+  },
+  "next-v2-spider-tickit001-0111d0adcfc2": {
+   "family": "spider-tickit001",
+   "linux-amd64": {
+    "image_id": "sha256:2e0d9940b3aad2c78bc40786067572f9a1712e3644a4d93648cae915aff4c2e4",
+    "registry_digest": "sha256:2e9612366c31f047f11298e6b3ad53f8f78828765e1bbc2711a61c7f45a7cf44",
+    "tag": "v2-linux-amd64-2e0d9940b3aad2c78bc40786067572f9a1712e3644a4d93648cae915aff4c2e4"
+   },
+   "linux-arm64": {
+    "bytes": 230313984,
+    "registry_digest": "sha256:0ccd7ba001a3617cf7833c485e376c5fec5a460b93cb079e157d6022e16ca85f",
+    "sif_sha256": "fe04c04f304efe88cced47dfc7a372751de0ea577785c695984406e7f193ced6",
+    "tag": "v2-linux-arm64-fe04c04f304efe88cced47dfc7a372751de0ea577785c695984406e7f193ced6"
+   }
+  },
+  "next-v2-spider-tickit002-d26cf28004e3": {
+   "family": "spider-tickit002",
+   "linux-amd64": {
+    "image_id": "sha256:ceee5d3f427135df0b7b83265c7a45f6a4a60abee1b6fc3f6f8b5c6baf79aa6a",
+    "registry_digest": "sha256:814dc9ecfb12d0aa41ae4bd0cc3e5a5babe1444a1f51945c580c44b217fcb329",
+    "tag": "v2-linux-amd64-ceee5d3f427135df0b7b83265c7a45f6a4a60abee1b6fc3f6f8b5c6baf79aa6a"
+   },
+   "linux-arm64": {
+    "bytes": 230313984,
+    "registry_digest": "sha256:5a495525935263ea848bcefadd09b91c2038a8f4cc5127d95e64d5154fca4493",
+    "sif_sha256": "55c3da875d435f1f7969dac8caf3292ddc40a8fd23abb6d62e0a69589d5ee992",
+    "tag": "v2-linux-arm64-55c3da875d435f1f7969dac8caf3292ddc40a8fd23abb6d62e0a69589d5ee992"
+   }
+  },
+  "next-v2-spider-workday001-2235b85931ed": {
+   "family": "spider-workday001",
+   "linux-amd64": {
+    "image_id": "sha256:e92cbcf71026ce194a30326fcd07e9a0270226d2f02ba2308770abb300978a32",
+    "registry_digest": "sha256:0439ee6a74e9fcb69ab1d263df8d9a31bb504a20ada543eb565c2ed681af966f",
+    "tag": "v2-linux-amd64-e92cbcf71026ce194a30326fcd07e9a0270226d2f02ba2308770abb300978a32"
+   },
+   "linux-arm64": {
+    "bytes": 223248384,
+    "registry_digest": "sha256:3829f5341eefd325d668e8a325c406530a3eed093c1f217940ac2b522b1559f8",
+    "sif_sha256": "02ffcd958bede93d6a47113038670f7261c0f27d925d16648906d081bb109f5f",
+    "tag": "v2-linux-arm64-02ffcd958bede93d6a47113038670f7261c0f27d925d16648906d081bb109f5f"
+   }
+  },
+  "next-v2-spider-workday002-4d890b0f554b": {
+   "family": "spider-workday002",
+   "linux-amd64": {
+    "image_id": "sha256:670ac34a94e8f2c8f9b7f1b923e65804deaa936c9743d3cc408fddaa5f7db6b0",
+    "registry_digest": "sha256:f9302870cb5cbab57208777dc9e2c0c0b3be2302e5cd1b4d50f7072afe591e0b",
+    "tag": "v2-linux-amd64-670ac34a94e8f2c8f9b7f1b923e65804deaa936c9743d3cc408fddaa5f7db6b0"
+   },
+   "linux-arm64": {
+    "bytes": 223244288,
+    "registry_digest": "sha256:ada14fe1d6eb25b821c4a4e6cbed956e66f75cdb36d2fecba971b5dc727296e5",
+    "sif_sha256": "d5989668e96267a8996a89924591230d0b0a681623eafc4a147b004a175a7995",
+    "tag": "v2-linux-arm64-d5989668e96267a8996a89924591230d0b0a681623eafc4a147b004a175a7995"
+   }
+  },
+  "next-v2-spider-xero_new001-a5a851e29953": {
+   "family": "spider-xero_new001",
+   "linux-amd64": {
+    "image_id": "sha256:2e1b05a70cb3d078529ee7a8eebbbe1b65141cea8147122c540756b07ef82975",
+    "registry_digest": "sha256:9ad7bf78b561c8c912c4cf61f027c3646936938e5ce911bb9d140c5876c72c06",
+    "tag": "v2-linux-amd64-2e1b05a70cb3d078529ee7a8eebbbe1b65141cea8147122c540756b07ef82975"
+   },
+   "linux-arm64": {
+    "bytes": 224784384,
+    "registry_digest": "sha256:1b4049efabf1cf59b1a49201702201b19cd7196caa290981ad76a5bc9b0c8c0f",
+    "sif_sha256": "21c4bbe2c70fd2f0a8506268c5b68ac27185a01dc0d280cb0fde68c3c229c551",
+    "tag": "v2-linux-arm64-21c4bbe2c70fd2f0a8506268c5b68ac27185a01dc0d280cb0fde68c3c229c551"
+   }
+  },
+  "next-v2-spider-xero_new002-c0a977c18857": {
+   "family": "spider-xero_new002",
+   "linux-amd64": {
+    "image_id": "sha256:9c098ef14b9c44b84ed4d3d07c41796358d298bada5c8ae54706e1ae3e36e164",
+    "registry_digest": "sha256:5616831ee87bd90994c2408239fadc8914b8e37e4de64845727cf4b7abc4c13d",
+    "tag": "v2-linux-amd64-9c098ef14b9c44b84ed4d3d07c41796358d298bada5c8ae54706e1ae3e36e164"
+   },
+   "linux-arm64": {
+    "bytes": 225071104,
+    "registry_digest": "sha256:3ecb316f7d7dc70c3b6a280b95905f373b6d06cf46aaa75b77a50a34a3d811a7",
+    "sif_sha256": "35f73951b07db93434b32b9651f715d22018e9a3c26005f7640c0376bd38a5f8",
+    "tag": "v2-linux-arm64-35f73951b07db93434b32b9651f715d22018e9a3c26005f7640c0376bd38a5f8"
+   }
+  }
+ },
+ "note": "Task archives are on the assets-v2-20261203 Release and images on GHCR: linux-amd64 Docker images tagged v2-linux-amd64-<image id>, and linux-arm64 SIF files tagged v2-linux-arm64-<SIF sha256>, pulled with ORAS. Verify every SHA256, and the image id of every Docker image.",
+ "release_tag": "assets-v2-20261203",
+ "schema_version": 1
+}

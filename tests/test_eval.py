@@ -55,7 +55,7 @@ class Units(unittest.TestCase):
             p.write_text('# two tasks\nspider2__tickit001  # Spider\n\nade__ade-bench-ana-eng003@original-ac261daddd681974\n')
             self.assertEqual(eval_tools.parse_tasks('@' + str(p)),
                              ['spider2__tickit001', 'ade__ade-bench-ana-eng003@original-ac261daddd681974'])
-        with self.assertRaisesRegex(ValueError, 'known manifests: eval-test-v1, test-v1, train-v1'):
+        with self.assertRaisesRegex(ValueError, 'known manifests: eval-test-v1, test-v1, test-v2, train-v1, train-v2'):
             eval_tools.load_manifest('nope')
 
     def test_served_name_reaches_qwen_code_unchanged(self):

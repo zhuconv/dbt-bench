@@ -1,0 +1,1355 @@
+{
+  "architectures": {
+    "linux-amd64": {
+      "tasks_with_image": 24,
+      "tasks_without_image": []
+    },
+    "linux-arm64": {
+      "tasks_with_image": 24,
+      "tasks_without_image": []
+    }
+  },
+  "description": "The test tasks of DBT Bench v2. Archives are on Release assets-v2-20261203.",
+  "generated_by": "scripts/build_manifests.py",
+  "image_registry": "ghcr.io/zhuconv/dbt-bench-images",
+  "inputs": [
+    {
+      "path": "release/splits-v2.json",
+      "sha256": "c83f9a32557c485be5702f60fd76ecace6443d4c41126f0858146a46147e6199"
+    },
+    {
+      "path": "release/assets-v2.json",
+      "sha256": "0b44d304a0b832e0038e18bb5c55df23db4e5b6c5fc659292c516f72094a4792"
+    },
+    {
+      "path": "release/jobs/job-docker.json",
+      "sha256": "620b7e1785d0a39bb1f738f99f3de8d35022afd38b28e8907172f7e66d71adc2"
+    },
+    {
+      "path": "release/jobs/job-apptainer.json",
+      "sha256": "052b93f99090235d0ceb593e5a004856ab722c5f58ca7d71ce5778465e338bc2"
+    },
+    {
+      "path": "release/runtime-patches-v2.json",
+      "sha256": "1bac07bf8fda4cccf87e762c822734d7a6e6bb5b63e5b6042e1d912b8cfacad1"
+    }
+  ],
+  "name": "test-v2",
+  "protocol": {
+    "checked_with": "Harbor oracle and nop agents on every task, one attempt, timeout multiplier 1.0",
+    "harbor": "0.25.0 (runtime/uv.lock)",
+    "linux-amd64": "Docker; scripts/deploy_task.py --backend docker --network no-network; release/jobs/job-docker.json",
+    "linux-arm64": "Apptainer with the patches in release/runtime-patches-v2.json; scripts/deploy_task.py --backend apptainer --network keep; release/jobs/job-apptainer.json"
+  },
+  "registry_check": "Every tag resolved anonymously at generation time to this registry digest: on linux-arm64 to one SIF layer with this sif_sha256 and size, the image identity; on linux-amd64 to an image manifest whose config digest is this image_id. Verify the identity after every pull.",
+  "schema_version": 1,
+  "split": {
+    "path": "release/splits-v2.json",
+    "sha256": "c83f9a32557c485be5702f60fd76ecace6443d4c41126f0858146a46147e6199",
+    "source": {
+      "sha256": "535584b60d5fd6a8cce5906bf648425952887ba2b73067b6a843f30408b98245",
+      "version": "v3-s2-frozen-2026-11-17"
+    }
+  },
+  "task_count": 24,
+  "tasks": [
+    {
+      "archive": {
+        "bytes": 71828,
+        "extract_subdir": "ade__ade-bench-ana-eng003",
+        "filename": "ade__ade-bench-ana-eng003--next-v2-287f3f98530554e8.tar.gz",
+        "sha256": "a103e159ec0c2700207a7a1e77802d1f57b43bec52f861bbc86303723676f5c0",
+        "tests_tree_sha256": "bfb9c00617f42a586223dea8f4872ee959dce3185063b6349edd0eb387fc382e",
+        "tree_sha256": "287f3f98530554e8448df607e6746535ba420534b521236136993b14c0083936",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/ade__ade-bench-ana-eng003--next-v2-287f3f98530554e8.tar.gz"
+      },
+      "changes": {
+        "path": "release/changes/ade__ade-bench-ana-eng003/CHANGES.md",
+        "sha256": "5a1dd479caa6dfe5d31cdba8c8a780a31392d603f5e70da38f3e5e180d5981db"
+      },
+      "images": {
+        "linux-amd64": {
+          "available": true,
+          "bytes": 360326893,
+          "image_id": "sha256:564e93b0d4a3dfedc29595466745b90b5aeebd0f7d65685bd54105b0c6fd1019",
+          "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-564e93b0d4a3dfedc29595466745b90b5aeebd0f7d65685bd54105b0c6fd1019",
+          "registry_digest": "sha256:0a195a22a6a38f9a0e0aab2261ba9d85a11ba8a2b4ef7a80c6d366e21a30a8eb",
+          "registry_digest_source": "release/assets-v2.json",
+          "tag": "v2-linux-amd64-564e93b0d4a3dfedc29595466745b90b5aeebd0f7d65685bd54105b0c6fd1019"
+        },
+        "linux-arm64": {
+          "available": true,
+          "bytes": 215007232,
+          "registry_digest": "sha256:ea3c9abd2ac5bdb486aad42bf82e1a949c075a52b2d975e3664770f767a429e0",
+          "registry_digest_source": "release/assets-v2.json",
+          "sif_sha256": "078379ba9b30041c5ea6e0998b7cb7c5314f5005c434f29a230ee308b088b6e0",
+          "tag": "v2-linux-arm64-078379ba9b30041c5ea6e0998b7cb7c5314f5005c434f29a230ee308b088b6e0",
+          "uri": "oras://ghcr.io/zhuconv/dbt-bench-images:v2-linux-arm64-078379ba9b30041c5ea6e0998b7cb7c5314f5005c434f29a230ee308b088b6e0"
+        }
+      },
+      "job_configs": {
+        "linux-amd64": {
+          "path": "release/jobs/job-docker.json",
+          "sha256": "620b7e1785d0a39bb1f738f99f3de8d35022afd38b28e8907172f7e66d71adc2"
+        },
+        "linux-arm64": {
+          "path": "release/jobs/job-apptainer.json",
+          "sha256": "052b93f99090235d0ceb593e5a004856ab722c5f58ca7d71ce5778465e338bc2"
+        }
+      },
+      "native_budgets_sec": {
+        "agent": 600.0,
+        "verifier": 300.0
+      },
+      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "source": "ade",
+      "split": "test",
+      "task_key": "ade__ade-bench-ana-eng003",
+      "task_version": "next-v2-287f3f98530554e8"
+    },
+    {
+      "archive": {
+        "bytes": 80956,
+        "extract_subdir": "ade__ade-bench-ana-eng004",
+        "filename": "ade__ade-bench-ana-eng004--next-v2-a12f73fbdc8fd3a9.tar.gz",
+        "sha256": "09044761536ca9055023de820db34a0d70720fd03423b544a7c62890d531d89a",
+        "tests_tree_sha256": "8f582ded38bbbe33a98fe5a8205ed9b56d84d0aa3a9202f90027c1997d309aac",
+        "tree_sha256": "a12f73fbdc8fd3a9ee51b4b11c710037fdeca3caf1a71776c927ca59080a622b",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/ade__ade-bench-ana-eng004--next-v2-a12f73fbdc8fd3a9.tar.gz"
+      },
+      "changes": {
+        "path": "release/changes/ade__ade-bench-ana-eng004/CHANGES.md",
+        "sha256": "696797902c38345d0e29abd3893ac0fdcc971cfe03fae6e587400e25826d8f27"
+      },
+      "images": {
+        "linux-amd64": {
+          "available": true,
+          "bytes": 360392399,
+          "image_id": "sha256:315cf0b2d619d23d031909f1c6c92cca5fb9e5201ff3979b271c6c5d214d1e25",
+          "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-315cf0b2d619d23d031909f1c6c92cca5fb9e5201ff3979b271c6c5d214d1e25",
+          "registry_digest": "sha256:4cb8851f7487063efad6b33a488a36245062221d215e70ac4644a411852a935e",
+          "registry_digest_source": "release/assets-v2.json",
+          "tag": "v2-linux-amd64-315cf0b2d619d23d031909f1c6c92cca5fb9e5201ff3979b271c6c5d214d1e25"
+        },
+        "linux-arm64": {
+          "available": true,
+          "bytes": 215060480,
+          "registry_digest": "sha256:4e14cec83cd0da0bcad9728571d763afad7e1e6a51009945bb7fcf9610c71a23",
+          "registry_digest_source": "release/assets-v2.json",
+          "sif_sha256": "7817af09f71156ef18577551f01fd50f7ee988a1927e5d5e42c8950be9c4782c",
+          "tag": "v2-linux-arm64-7817af09f71156ef18577551f01fd50f7ee988a1927e5d5e42c8950be9c4782c",
+          "uri": "oras://ghcr.io/zhuconv/dbt-bench-images:v2-linux-arm64-7817af09f71156ef18577551f01fd50f7ee988a1927e5d5e42c8950be9c4782c"
+        }
+      },
+      "job_configs": {
+        "linux-amd64": {
+          "path": "release/jobs/job-docker.json",
+          "sha256": "620b7e1785d0a39bb1f738f99f3de8d35022afd38b28e8907172f7e66d71adc2"
+        },
+        "linux-arm64": {
+          "path": "release/jobs/job-apptainer.json",
+          "sha256": "052b93f99090235d0ceb593e5a004856ab722c5f58ca7d71ce5778465e338bc2"
+        }
+      },
+      "native_budgets_sec": {
+        "agent": 600.0,
+        "verifier": 300.0
+      },
+      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "source": "ade",
+      "split": "test",
+      "task_key": "ade__ade-bench-ana-eng004",
+      "task_version": "next-v2-a12f73fbdc8fd3a9"
+    },
+    {
+      "archive": {
+        "bytes": 74097,
+        "extract_subdir": "ade__ade-bench-ana-eng005",
+        "filename": "ade__ade-bench-ana-eng005--next-v2-d41ca8efabdc64cb.tar.gz",
+        "sha256": "23e5a33277d2f8a0d4ae18119f45170611e06217f9007fd0170f2e0691f08495",
+        "tests_tree_sha256": "0ba979964d30d5cd4beb50c39e854c579ae29a481667e524c5886972cb37aa75",
+        "tree_sha256": "d41ca8efabdc64cbb30cc1e993c87c8d6b266b106cfa4923958175b531bc46a2",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/ade__ade-bench-ana-eng005--next-v2-d41ca8efabdc64cb.tar.gz"
+      },
+      "changes": {
+        "path": "release/changes/ade__ade-bench-ana-eng005/CHANGES.md",
+        "sha256": "7ebde3772a9ffbbcf193b70a77d99a2a72d4223367c00b6f367bda91a74b6863"
+      },
+      "images": {
+        "linux-amd64": {
+          "available": true,
+          "bytes": 360398099,
+          "image_id": "sha256:43e3261c4bf33362bd127b1f11e6d2da199f9aa8ef00e93c731f0857e996384d",
+          "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-43e3261c4bf33362bd127b1f11e6d2da199f9aa8ef00e93c731f0857e996384d",
+          "registry_digest": "sha256:7d8e925246f3efc2a1ad9711863d72af82a700ba856684e5c8f4a3e3bda63ac2",
+          "registry_digest_source": "release/assets-v2.json",
+          "tag": "v2-linux-amd64-43e3261c4bf33362bd127b1f11e6d2da199f9aa8ef00e93c731f0857e996384d"
+        },
+        "linux-arm64": {
+          "available": true,
+          "bytes": 215060480,
+          "registry_digest": "sha256:1d9c9b72778c3244d76e787f6fa26c82b5e55c1318fe8a0ed9eb283c68eca05c",
+          "registry_digest_source": "release/assets-v2.json",
+          "sif_sha256": "e2839311ecb4c9f59f419e2925ab822b2d894734bb9eac8dbf59696275913356",
+          "tag": "v2-linux-arm64-e2839311ecb4c9f59f419e2925ab822b2d894734bb9eac8dbf59696275913356",
+          "uri": "oras://ghcr.io/zhuconv/dbt-bench-images:v2-linux-arm64-e2839311ecb4c9f59f419e2925ab822b2d894734bb9eac8dbf59696275913356"
+        }
+      },
+      "job_configs": {
+        "linux-amd64": {
+          "path": "release/jobs/job-docker.json",
+          "sha256": "620b7e1785d0a39bb1f738f99f3de8d35022afd38b28e8907172f7e66d71adc2"
+        },
+        "linux-arm64": {
+          "path": "release/jobs/job-apptainer.json",
+          "sha256": "052b93f99090235d0ceb593e5a004856ab722c5f58ca7d71ce5778465e338bc2"
+        }
+      },
+      "native_budgets_sec": {
+        "agent": 600.0,
+        "verifier": 300.0
+      },
+      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "source": "ade",
+      "split": "test",
+      "task_key": "ade__ade-bench-ana-eng005",
+      "task_version": "next-v2-d41ca8efabdc64cb"
+    },
+    {
+      "archive": {
+        "bytes": 87108,
+        "extract_subdir": "ade__ade-bench-ana-eng006",
+        "filename": "ade__ade-bench-ana-eng006--next-v2-c6a9f9dd74088693.tar.gz",
+        "sha256": "74539daa00b2cb1ce1d47713bea040ce855ccd2df20dfcc473552a3a63ef75e9",
+        "tests_tree_sha256": "81b1f179fecb51a78bf8081103a840e2d3205b83577a71fa01e8d041e18d53e4",
+        "tree_sha256": "c6a9f9dd74088693fb5cb4bbc46d66ef93bc2e0e35abfd6fe9bf4d3f3ba61656",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/ade__ade-bench-ana-eng006--next-v2-c6a9f9dd74088693.tar.gz"
+      },
+      "changes": {
+        "path": "release/changes/ade__ade-bench-ana-eng006/CHANGES.md",
+        "sha256": "3699dc5e899b81961ff090cb8481c08e84c1bcd399803fbc757d2fd6a057a4e5"
+      },
+      "images": {
+        "linux-amd64": {
+          "available": true,
+          "bytes": 360374388,
+          "image_id": "sha256:99a3c02adc89e35a20bbcc951d1fe6c12f64ff8a9a886b60025d5d271c85485a",
+          "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-99a3c02adc89e35a20bbcc951d1fe6c12f64ff8a9a886b60025d5d271c85485a",
+          "registry_digest": "sha256:e698c7f17664b54108a286b2c51a5f815aaac2420c850ce85f819bb171761fac",
+          "registry_digest_source": "release/assets-v2.json",
+          "tag": "v2-linux-amd64-99a3c02adc89e35a20bbcc951d1fe6c12f64ff8a9a886b60025d5d271c85485a"
+        },
+        "linux-arm64": {
+          "available": true,
+          "bytes": 215048192,
+          "registry_digest": "sha256:2a5384a0eb98c259126289e310072049bbfd0dd1c298a6d3be70d88b4c862425",
+          "registry_digest_source": "release/assets-v2.json",
+          "sif_sha256": "f06f1bd15d825a39212405c1098b2a0305ebd3acc66f0ec3705137a988b89962",
+          "tag": "v2-linux-arm64-f06f1bd15d825a39212405c1098b2a0305ebd3acc66f0ec3705137a988b89962",
+          "uri": "oras://ghcr.io/zhuconv/dbt-bench-images:v2-linux-arm64-f06f1bd15d825a39212405c1098b2a0305ebd3acc66f0ec3705137a988b89962"
+        }
+      },
+      "job_configs": {
+        "linux-amd64": {
+          "path": "release/jobs/job-docker.json",
+          "sha256": "620b7e1785d0a39bb1f738f99f3de8d35022afd38b28e8907172f7e66d71adc2"
+        },
+        "linux-arm64": {
+          "path": "release/jobs/job-apptainer.json",
+          "sha256": "052b93f99090235d0ceb593e5a004856ab722c5f58ca7d71ce5778465e338bc2"
+        }
+      },
+      "native_budgets_sec": {
+        "agent": 600.0,
+        "verifier": 300.0
+      },
+      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "source": "ade",
+      "split": "test",
+      "task_key": "ade__ade-bench-ana-eng006",
+      "task_version": "next-v2-c6a9f9dd74088693"
+    },
+    {
+      "archive": {
+        "bytes": 244805,
+        "extract_subdir": "deb__dbt-coupon-effectiveness",
+        "filename": "deb__dbt-coupon-effectiveness--next-v2-e1224e5155d98d09.tar.gz",
+        "sha256": "7f8ee5922cbea9d14087a80d24509ce6d97665395df962d34c6bc5a18f27c58f",
+        "tests_tree_sha256": "ce5e0f2497382826be7cdb8ac429b53b28c09bdd8b4a9912f7e2f0aadc307835",
+        "tree_sha256": "e1224e5155d98d090da4d4474cbc858daf0ecef7ef7fd3f230e1afc08e7598b5",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/deb__dbt-coupon-effectiveness--next-v2-e1224e5155d98d09.tar.gz"
+      },
+      "changes": {
+        "path": "release/changes/deb__dbt-coupon-effectiveness/CHANGES.md",
+        "sha256": "50e8977d5e9a3ebf3d23bd0b52bf22028384bbc367144f07974f11d3a6922f5a"
+      },
+      "images": {
+        "linux-amd64": {
+          "available": true,
+          "bytes": 765123368,
+          "image_id": "sha256:1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0",
+          "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0",
+          "registry_digest": "sha256:77f7463d1c5f965d61808799153fd458dcb43160f10e134fc1a3cd9cda895383",
+          "registry_digest_source": "release/assets-v2.json",
+          "tag": "v2-linux-amd64-1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0"
+        },
+        "linux-arm64": {
+          "available": true,
+          "bytes": 369377280,
+          "registry_digest": "sha256:db06c87abd8d26f6cc7ac4b06864aa6336707063b1a048213abbf9e685603846",
+          "registry_digest_source": "release/assets-v2.json",
+          "sif_sha256": "36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d",
+          "tag": "v2-linux-arm64-36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d",
+          "uri": "oras://ghcr.io/zhuconv/dbt-bench-images:v2-linux-arm64-36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d"
+        }
+      },
+      "job_configs": {
+        "linux-amd64": {
+          "path": "release/jobs/job-docker.json",
+          "sha256": "620b7e1785d0a39bb1f738f99f3de8d35022afd38b28e8907172f7e66d71adc2"
+        },
+        "linux-arm64": {
+          "path": "release/jobs/job-apptainer.json",
+          "sha256": "052b93f99090235d0ceb593e5a004856ab722c5f58ca7d71ce5778465e338bc2"
+        }
+      },
+      "native_budgets_sec": {
+        "agent": 4000.0,
+        "verifier": 3000.0
+      },
+      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "source": "deb",
+      "split": "test",
+      "task_key": "deb__dbt-coupon-effectiveness",
+      "task_version": "next-v2-e1224e5155d98d09"
+    },
+    {
+      "archive": {
+        "bytes": 250198,
+        "extract_subdir": "deb__dbt-customer-risk-scoring",
+        "filename": "deb__dbt-customer-risk-scoring--next-v2-503dc948ceeb76ec.tar.gz",
+        "sha256": "8f24cf79ba4236913a200295226679a4a4945246f60e6346e3044d81f723979f",
+        "tests_tree_sha256": "87736b7bc0334b494fa5ef0fe93d3903eab7fed932c269c57929964e629091bc",
+        "tree_sha256": "503dc948ceeb76ec989005ceea02d8fb5e0757ed1cc5ad0bb8e99ed897215858",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/deb__dbt-customer-risk-scoring--next-v2-503dc948ceeb76ec.tar.gz"
+      },
+      "changes": {
+        "path": "release/changes/deb__dbt-customer-risk-scoring/CHANGES.md",
+        "sha256": "edd2424ff6a09230ae5c998e8e327ed49d44686b1d91d2c6212aafa61c567645"
+      },
+      "images": {
+        "linux-amd64": {
+          "available": true,
+          "bytes": 765123368,
+          "image_id": "sha256:1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0",
+          "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0",
+          "registry_digest": "sha256:77f7463d1c5f965d61808799153fd458dcb43160f10e134fc1a3cd9cda895383",
+          "registry_digest_source": "release/assets-v2.json",
+          "tag": "v2-linux-amd64-1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0"
+        },
+        "linux-arm64": {
+          "available": true,
+          "bytes": 369377280,
+          "registry_digest": "sha256:db06c87abd8d26f6cc7ac4b06864aa6336707063b1a048213abbf9e685603846",
+          "registry_digest_source": "release/assets-v2.json",
+          "sif_sha256": "36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d",
+          "tag": "v2-linux-arm64-36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d",
+          "uri": "oras://ghcr.io/zhuconv/dbt-bench-images:v2-linux-arm64-36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d"
+        }
+      },
+      "job_configs": {
+        "linux-amd64": {
+          "path": "release/jobs/job-docker.json",
+          "sha256": "620b7e1785d0a39bb1f738f99f3de8d35022afd38b28e8907172f7e66d71adc2"
+        },
+        "linux-arm64": {
+          "path": "release/jobs/job-apptainer.json",
+          "sha256": "052b93f99090235d0ceb593e5a004856ab722c5f58ca7d71ce5778465e338bc2"
+        }
+      },
+      "native_budgets_sec": {
+        "agent": 4000.0,
+        "verifier": 3000.0
+      },
+      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "source": "deb",
+      "split": "test",
+      "task_key": "deb__dbt-customer-risk-scoring",
+      "task_version": "next-v2-503dc948ceeb76ec"
+    },
+    {
+      "archive": {
+        "bytes": 303274,
+        "extract_subdir": "deb__dbt-fix-email-attribution",
+        "filename": "deb__dbt-fix-email-attribution--next-v2-4e8248fbbf89efb6.tar.gz",
+        "sha256": "0aa5fd2b9defb029da01aea24e3080dde04b4ae52bee310fafa21a70555033a0",
+        "tests_tree_sha256": "cf501505e06731d6388b9ae64a2abf68a83ea871a08912a0110f5f9bfcf03d9e",
+        "tree_sha256": "4e8248fbbf89efb600c10518ca14c158efdeaf95dd3d5086de70e94f3e153d19",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/deb__dbt-fix-email-attribution--next-v2-4e8248fbbf89efb6.tar.gz"
+      },
+      "changes": {
+        "path": "release/changes/deb__dbt-fix-email-attribution/CHANGES.md",
+        "sha256": "9a43a3c4abfbe5815e0696489ffb38e054e2aacabcd82c7da1676b04e272cfc0"
+      },
+      "images": {
+        "linux-amd64": {
+          "available": true,
+          "bytes": 765123368,
+          "image_id": "sha256:1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0",
+          "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0",
+          "registry_digest": "sha256:77f7463d1c5f965d61808799153fd458dcb43160f10e134fc1a3cd9cda895383",
+          "registry_digest_source": "release/assets-v2.json",
+          "tag": "v2-linux-amd64-1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0"
+        },
+        "linux-arm64": {
+          "available": true,
+          "bytes": 369377280,
+          "registry_digest": "sha256:db06c87abd8d26f6cc7ac4b06864aa6336707063b1a048213abbf9e685603846",
+          "registry_digest_source": "release/assets-v2.json",
+          "sif_sha256": "36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d",
+          "tag": "v2-linux-arm64-36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d",
+          "uri": "oras://ghcr.io/zhuconv/dbt-bench-images:v2-linux-arm64-36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d"
+        }
+      },
+      "job_configs": {
+        "linux-amd64": {
+          "path": "release/jobs/job-docker.json",
+          "sha256": "620b7e1785d0a39bb1f738f99f3de8d35022afd38b28e8907172f7e66d71adc2"
+        },
+        "linux-arm64": {
+          "path": "release/jobs/job-apptainer.json",
+          "sha256": "052b93f99090235d0ceb593e5a004856ab722c5f58ca7d71ce5778465e338bc2"
+        }
+      },
+      "native_budgets_sec": {
+        "agent": 4000.0,
+        "verifier": 3000.0
+      },
+      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "source": "deb",
+      "split": "test",
+      "task_key": "deb__dbt-fix-email-attribution",
+      "task_version": "next-v2-4e8248fbbf89efb6"
+    },
+    {
+      "archive": {
+        "bytes": 287086,
+        "extract_subdir": "deb__dbt-fix-multi-touch-attribution",
+        "filename": "deb__dbt-fix-multi-touch-attribution--next-v2-557508b80d1e4a34.tar.gz",
+        "sha256": "ca83c31e4af512258df146193d2bba2d5b51e9bf321d5fc678091ea2a4f38eee",
+        "tests_tree_sha256": "1e8a017def4f8334595299bdcc12f963b98edfcde11e775df2256e68eabe5a7c",
+        "tree_sha256": "557508b80d1e4a34ea594b326bfcab22e6110923cc1ece7d2803dbf7e7313c5d",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/deb__dbt-fix-multi-touch-attribution--next-v2-557508b80d1e4a34.tar.gz"
+      },
+      "changes": {
+        "path": "release/changes/deb__dbt-fix-multi-touch-attribution/CHANGES.md",
+        "sha256": "12dacb50d8b0eb5c47df9758110f09093d1cd694c3c09056ef39b1de16dd6c52"
+      },
+      "images": {
+        "linux-amd64": {
+          "available": true,
+          "bytes": 765123368,
+          "image_id": "sha256:1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0",
+          "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0",
+          "registry_digest": "sha256:77f7463d1c5f965d61808799153fd458dcb43160f10e134fc1a3cd9cda895383",
+          "registry_digest_source": "release/assets-v2.json",
+          "tag": "v2-linux-amd64-1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0"
+        },
+        "linux-arm64": {
+          "available": true,
+          "bytes": 369377280,
+          "registry_digest": "sha256:db06c87abd8d26f6cc7ac4b06864aa6336707063b1a048213abbf9e685603846",
+          "registry_digest_source": "release/assets-v2.json",
+          "sif_sha256": "36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d",
+          "tag": "v2-linux-arm64-36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d",
+          "uri": "oras://ghcr.io/zhuconv/dbt-bench-images:v2-linux-arm64-36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d"
+        }
+      },
+      "job_configs": {
+        "linux-amd64": {
+          "path": "release/jobs/job-docker.json",
+          "sha256": "620b7e1785d0a39bb1f738f99f3de8d35022afd38b28e8907172f7e66d71adc2"
+        },
+        "linux-arm64": {
+          "path": "release/jobs/job-apptainer.json",
+          "sha256": "052b93f99090235d0ceb593e5a004856ab722c5f58ca7d71ce5778465e338bc2"
+        }
+      },
+      "native_budgets_sec": {
+        "agent": 4000.0,
+        "verifier": 3000.0
+      },
+      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "source": "deb",
+      "split": "test",
+      "task_key": "deb__dbt-fix-multi-touch-attribution",
+      "task_version": "next-v2-557508b80d1e4a34"
+    },
+    {
+      "archive": {
+        "bytes": 231473,
+        "extract_subdir": "deb__dbt-fix-paid-search-attribution",
+        "filename": "deb__dbt-fix-paid-search-attribution--next-v2-9b6cea39cc463241.tar.gz",
+        "sha256": "671b3bc7d82c42acd4c0b3c2e9c32457eb222574b7b40b384f0b996bd33a2fbf",
+        "tests_tree_sha256": "c2625d8ae9eec467577d0dc69bde292446086c98a13f3803d6bf8a0a149c84f8",
+        "tree_sha256": "9b6cea39cc46324156af5c447a546460ba934ef998eda7916241a5a80b24965a",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/deb__dbt-fix-paid-search-attribution--next-v2-9b6cea39cc463241.tar.gz"
+      },
+      "changes": {
+        "path": "release/changes/deb__dbt-fix-paid-search-attribution/CHANGES.md",
+        "sha256": "5efeab4ae178599a2311262feda8a51c10f2cc39dbaa10b30b999929aa751d49"
+      },
+      "images": {
+        "linux-amd64": {
+          "available": true,
+          "bytes": 765123368,
+          "image_id": "sha256:1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0",
+          "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0",
+          "registry_digest": "sha256:77f7463d1c5f965d61808799153fd458dcb43160f10e134fc1a3cd9cda895383",
+          "registry_digest_source": "release/assets-v2.json",
+          "tag": "v2-linux-amd64-1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0"
+        },
+        "linux-arm64": {
+          "available": true,
+          "bytes": 369377280,
+          "registry_digest": "sha256:db06c87abd8d26f6cc7ac4b06864aa6336707063b1a048213abbf9e685603846",
+          "registry_digest_source": "release/assets-v2.json",
+          "sif_sha256": "36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d",
+          "tag": "v2-linux-arm64-36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d",
+          "uri": "oras://ghcr.io/zhuconv/dbt-bench-images:v2-linux-arm64-36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d"
+        }
+      },
+      "job_configs": {
+        "linux-amd64": {
+          "path": "release/jobs/job-docker.json",
+          "sha256": "620b7e1785d0a39bb1f738f99f3de8d35022afd38b28e8907172f7e66d71adc2"
+        },
+        "linux-arm64": {
+          "path": "release/jobs/job-apptainer.json",
+          "sha256": "052b93f99090235d0ceb593e5a004856ab722c5f58ca7d71ce5778465e338bc2"
+        }
+      },
+      "native_budgets_sec": {
+        "agent": 4000.0,
+        "verifier": 3000.0
+      },
+      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "source": "deb",
+      "split": "test",
+      "task_key": "deb__dbt-fix-paid-search-attribution",
+      "task_version": "next-v2-9b6cea39cc463241"
+    },
+    {
+      "archive": {
+        "bytes": 346707,
+        "extract_subdir": "deb__dbt-inventory-analysis",
+        "filename": "deb__dbt-inventory-analysis--next-v2-d4751db03fae78db.tar.gz",
+        "sha256": "bea86005ed84bcbdde14b873c1e218df291fc93ed21acc48e6d32c6d65fbaf01",
+        "tests_tree_sha256": "9e96e3e9ed2a994b2f9ab880779b9fb976a86a860019dbc908f7afcde8093625",
+        "tree_sha256": "d4751db03fae78db13e0e3f24874830d8157edb3f4e1d40363bc01a8bc5724a6",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/deb__dbt-inventory-analysis--next-v2-d4751db03fae78db.tar.gz"
+      },
+      "changes": {
+        "path": "release/changes/deb__dbt-inventory-analysis/CHANGES.md",
+        "sha256": "d6bfc19960ca8d38192f1c0bf16b83aa9ea246da583a7ea4434984c1982b66db"
+      },
+      "images": {
+        "linux-amd64": {
+          "available": true,
+          "bytes": 765123368,
+          "image_id": "sha256:1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0",
+          "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0",
+          "registry_digest": "sha256:77f7463d1c5f965d61808799153fd458dcb43160f10e134fc1a3cd9cda895383",
+          "registry_digest_source": "release/assets-v2.json",
+          "tag": "v2-linux-amd64-1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0"
+        },
+        "linux-arm64": {
+          "available": true,
+          "bytes": 369377280,
+          "registry_digest": "sha256:db06c87abd8d26f6cc7ac4b06864aa6336707063b1a048213abbf9e685603846",
+          "registry_digest_source": "release/assets-v2.json",
+          "sif_sha256": "36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d",
+          "tag": "v2-linux-arm64-36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d",
+          "uri": "oras://ghcr.io/zhuconv/dbt-bench-images:v2-linux-arm64-36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d"
+        }
+      },
+      "job_configs": {
+        "linux-amd64": {
+          "path": "release/jobs/job-docker.json",
+          "sha256": "620b7e1785d0a39bb1f738f99f3de8d35022afd38b28e8907172f7e66d71adc2"
+        },
+        "linux-arm64": {
+          "path": "release/jobs/job-apptainer.json",
+          "sha256": "052b93f99090235d0ceb593e5a004856ab722c5f58ca7d71ce5778465e338bc2"
+        }
+      },
+      "native_budgets_sec": {
+        "agent": 4000.0,
+        "verifier": 3000.0
+      },
+      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "source": "deb",
+      "split": "test",
+      "task_key": "deb__dbt-inventory-analysis",
+      "task_version": "next-v2-d4751db03fae78db"
+    },
+    {
+      "archive": {
+        "bytes": 608477,
+        "extract_subdir": "deb__dbt-order-reconciliation",
+        "filename": "deb__dbt-order-reconciliation--next-v2-41d180900257ef73.tar.gz",
+        "sha256": "a7ba55b4a46d30cf3b4ff7cee8f295d52f2e1aaa680ee796a6b93ebd52ca92da",
+        "tests_tree_sha256": "e2b9508dedea54604288845c1dd3cf4e6564b5c08154c2feba5780d045366d20",
+        "tree_sha256": "41d180900257ef73b3e44744906824400a639734d4e1706b25df5f18eb2a2067",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/deb__dbt-order-reconciliation--next-v2-41d180900257ef73.tar.gz"
+      },
+      "changes": {
+        "path": "release/changes/deb__dbt-order-reconciliation/CHANGES.md",
+        "sha256": "dfdb266d3af4d5174cdb457c159197172f30e950ac3109f3662f0377e0b916bb"
+      },
+      "images": {
+        "linux-amd64": {
+          "available": true,
+          "bytes": 765123368,
+          "image_id": "sha256:1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0",
+          "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0",
+          "registry_digest": "sha256:77f7463d1c5f965d61808799153fd458dcb43160f10e134fc1a3cd9cda895383",
+          "registry_digest_source": "release/assets-v2.json",
+          "tag": "v2-linux-amd64-1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0"
+        },
+        "linux-arm64": {
+          "available": true,
+          "bytes": 369377280,
+          "registry_digest": "sha256:db06c87abd8d26f6cc7ac4b06864aa6336707063b1a048213abbf9e685603846",
+          "registry_digest_source": "release/assets-v2.json",
+          "sif_sha256": "36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d",
+          "tag": "v2-linux-arm64-36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d",
+          "uri": "oras://ghcr.io/zhuconv/dbt-bench-images:v2-linux-arm64-36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d"
+        }
+      },
+      "job_configs": {
+        "linux-amd64": {
+          "path": "release/jobs/job-docker.json",
+          "sha256": "620b7e1785d0a39bb1f738f99f3de8d35022afd38b28e8907172f7e66d71adc2"
+        },
+        "linux-arm64": {
+          "path": "release/jobs/job-apptainer.json",
+          "sha256": "052b93f99090235d0ceb593e5a004856ab722c5f58ca7d71ce5778465e338bc2"
+        }
+      },
+      "native_budgets_sec": {
+        "agent": 4000.0,
+        "verifier": 3000.0
+      },
+      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "source": "deb",
+      "split": "test",
+      "task_key": "deb__dbt-order-reconciliation",
+      "task_version": "next-v2-41d180900257ef73"
+    },
+    {
+      "archive": {
+        "bytes": 507379,
+        "extract_subdir": "deb__dbt-sales-funnel-analysis",
+        "filename": "deb__dbt-sales-funnel-analysis--next-v2-ecc6c85513423a15.tar.gz",
+        "sha256": "3897f486c91b7de4a0a3e24a238eaa9cbe58dcae07f1369f16815b619749d624",
+        "tests_tree_sha256": "e42e922e3e384df8082ed78d057d54342e2c6a580d054903356c84cfff6d7087",
+        "tree_sha256": "ecc6c85513423a155e1c4ad14355ab4a3861cb17b8faebcbf88d0bac0eda9d83",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/deb__dbt-sales-funnel-analysis--next-v2-ecc6c85513423a15.tar.gz"
+      },
+      "changes": {
+        "path": "release/changes/deb__dbt-sales-funnel-analysis/CHANGES.md",
+        "sha256": "0167093c9d16789c416edae5130e8f9b3494cec42536f2f7f28472d2f9633e39"
+      },
+      "images": {
+        "linux-amd64": {
+          "available": true,
+          "bytes": 765123368,
+          "image_id": "sha256:1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0",
+          "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0",
+          "registry_digest": "sha256:77f7463d1c5f965d61808799153fd458dcb43160f10e134fc1a3cd9cda895383",
+          "registry_digest_source": "release/assets-v2.json",
+          "tag": "v2-linux-amd64-1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0"
+        },
+        "linux-arm64": {
+          "available": true,
+          "bytes": 369377280,
+          "registry_digest": "sha256:db06c87abd8d26f6cc7ac4b06864aa6336707063b1a048213abbf9e685603846",
+          "registry_digest_source": "release/assets-v2.json",
+          "sif_sha256": "36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d",
+          "tag": "v2-linux-arm64-36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d",
+          "uri": "oras://ghcr.io/zhuconv/dbt-bench-images:v2-linux-arm64-36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d"
+        }
+      },
+      "job_configs": {
+        "linux-amd64": {
+          "path": "release/jobs/job-docker.json",
+          "sha256": "620b7e1785d0a39bb1f738f99f3de8d35022afd38b28e8907172f7e66d71adc2"
+        },
+        "linux-arm64": {
+          "path": "release/jobs/job-apptainer.json",
+          "sha256": "052b93f99090235d0ceb593e5a004856ab722c5f58ca7d71ce5778465e338bc2"
+        }
+      },
+      "native_budgets_sec": {
+        "agent": 4000.0,
+        "verifier": 3000.0
+      },
+      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "source": "deb",
+      "split": "test",
+      "task_key": "deb__dbt-sales-funnel-analysis",
+      "task_version": "next-v2-ecc6c85513423a15"
+    },
+    {
+      "archive": {
+        "bytes": 342820,
+        "extract_subdir": "deb__dbt-supplier-payment-optimization",
+        "filename": "deb__dbt-supplier-payment-optimization--next-v2-22c181d8514cc3ab.tar.gz",
+        "sha256": "c9b6efcc0b037ea482504bd15852c12685871cfe4ada7f764bfa5bba4968d5a3",
+        "tests_tree_sha256": "b93b5c5d24320fb7bd2a04ef60439fbd76202ad852664c4dff8d49e0ed70b268",
+        "tree_sha256": "22c181d8514cc3abdd91b7a5902187164d64a148b23c67e576b9f5f071f71b03",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/deb__dbt-supplier-payment-optimization--next-v2-22c181d8514cc3ab.tar.gz"
+      },
+      "changes": {
+        "path": "release/changes/deb__dbt-supplier-payment-optimization/CHANGES.md",
+        "sha256": "60e55aaafbef5054ae87a7be1ad9372b80d5a6be6f3deb6885e7b1eca6de32c8"
+      },
+      "images": {
+        "linux-amd64": {
+          "available": true,
+          "bytes": 765123368,
+          "image_id": "sha256:1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0",
+          "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0",
+          "registry_digest": "sha256:77f7463d1c5f965d61808799153fd458dcb43160f10e134fc1a3cd9cda895383",
+          "registry_digest_source": "release/assets-v2.json",
+          "tag": "v2-linux-amd64-1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0"
+        },
+        "linux-arm64": {
+          "available": true,
+          "bytes": 369377280,
+          "registry_digest": "sha256:db06c87abd8d26f6cc7ac4b06864aa6336707063b1a048213abbf9e685603846",
+          "registry_digest_source": "release/assets-v2.json",
+          "sif_sha256": "36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d",
+          "tag": "v2-linux-arm64-36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d",
+          "uri": "oras://ghcr.io/zhuconv/dbt-bench-images:v2-linux-arm64-36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d"
+        }
+      },
+      "job_configs": {
+        "linux-amd64": {
+          "path": "release/jobs/job-docker.json",
+          "sha256": "620b7e1785d0a39bb1f738f99f3de8d35022afd38b28e8907172f7e66d71adc2"
+        },
+        "linux-arm64": {
+          "path": "release/jobs/job-apptainer.json",
+          "sha256": "052b93f99090235d0ceb593e5a004856ab722c5f58ca7d71ce5778465e338bc2"
+        }
+      },
+      "native_budgets_sec": {
+        "agent": 4000.0,
+        "verifier": 3000.0
+      },
+      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "source": "deb",
+      "split": "test",
+      "task_key": "deb__dbt-supplier-payment-optimization",
+      "task_version": "next-v2-22c181d8514cc3ab"
+    },
+    {
+      "archive": {
+        "bytes": 422383,
+        "extract_subdir": "deb__dbt-three-way-matching",
+        "filename": "deb__dbt-three-way-matching--next-v2-d53a0f36a1667e2d.tar.gz",
+        "sha256": "325ebcf695c1c95109b6a0da5e0650174ecac60fc9c1149ac4a9b4571ccbf4be",
+        "tests_tree_sha256": "bae26a89c30775c0e1b3a90d5d9b77b7d1895ad0c121ac1bf802c7d83a98b992",
+        "tree_sha256": "d53a0f36a1667e2df234f10569e4d5f3abea1fc3311c18a44d7b94e89d95a8df",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/deb__dbt-three-way-matching--next-v2-d53a0f36a1667e2d.tar.gz"
+      },
+      "changes": {
+        "path": "release/changes/deb__dbt-three-way-matching/CHANGES.md",
+        "sha256": "613800bd35201da9569e16fd0e9f6fd103ea1313fa78c279fa2885552d44eeb1"
+      },
+      "images": {
+        "linux-amd64": {
+          "available": true,
+          "bytes": 765123368,
+          "image_id": "sha256:1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0",
+          "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0",
+          "registry_digest": "sha256:77f7463d1c5f965d61808799153fd458dcb43160f10e134fc1a3cd9cda895383",
+          "registry_digest_source": "release/assets-v2.json",
+          "tag": "v2-linux-amd64-1b019443634530a0338365407790b70f10ad98bf0026d80f6658d521c52753b0"
+        },
+        "linux-arm64": {
+          "available": true,
+          "bytes": 369377280,
+          "registry_digest": "sha256:db06c87abd8d26f6cc7ac4b06864aa6336707063b1a048213abbf9e685603846",
+          "registry_digest_source": "release/assets-v2.json",
+          "sif_sha256": "36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d",
+          "tag": "v2-linux-arm64-36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d",
+          "uri": "oras://ghcr.io/zhuconv/dbt-bench-images:v2-linux-arm64-36139fda40df8398f258ce2b1e2ecdadcea20ffd5e6c8378b9691ee068a8da0d"
+        }
+      },
+      "job_configs": {
+        "linux-amd64": {
+          "path": "release/jobs/job-docker.json",
+          "sha256": "620b7e1785d0a39bb1f738f99f3de8d35022afd38b28e8907172f7e66d71adc2"
+        },
+        "linux-arm64": {
+          "path": "release/jobs/job-apptainer.json",
+          "sha256": "052b93f99090235d0ceb593e5a004856ab722c5f58ca7d71ce5778465e338bc2"
+        }
+      },
+      "native_budgets_sec": {
+        "agent": 4000.0,
+        "verifier": 3000.0
+      },
+      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "source": "deb",
+      "split": "test",
+      "task_key": "deb__dbt-three-way-matching",
+      "task_version": "next-v2-d53a0f36a1667e2d"
+    },
+    {
+      "archive": {
+        "bytes": 1905781,
+        "extract_subdir": "spider2__hubspot001",
+        "filename": "spider2__hubspot001--next-v2-72a6e41411662621.tar.gz",
+        "sha256": "afc67b0c34673f4a0139bdd72de05201fdac64a0fb9473d75361675e58948a5c",
+        "tests_tree_sha256": "0194050ef620631cea61545187f1ce7aef6848764cb4eb3dcfc646cd53c03fb0",
+        "tree_sha256": "72a6e414116626217bf94f06d8e3e9da755a2423f55da1e91520e6fbe0b3c999",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/spider2__hubspot001--next-v2-72a6e41411662621.tar.gz"
+      },
+      "changes": {
+        "path": "release/changes/spider2__hubspot001/CHANGES.md",
+        "sha256": "489ab577f502af98a8e8a01f930da9236b2be2c478d8364ea4606e7f19a7b7e7"
+      },
+      "images": {
+        "linux-amd64": {
+          "available": true,
+          "bytes": 343580757,
+          "image_id": "sha256:a354e590ff72351449db9ee5b04d153edb65b32426c8e09af094d1dfcd13d972",
+          "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-a354e590ff72351449db9ee5b04d153edb65b32426c8e09af094d1dfcd13d972",
+          "registry_digest": "sha256:70413177d810c3b46e76a6fd89c921af8b10384cdfc435cabfef99c74c147ac9",
+          "registry_digest_source": "release/assets-v2.json",
+          "tag": "v2-linux-amd64-a354e590ff72351449db9ee5b04d153edb65b32426c8e09af094d1dfcd13d972"
+        },
+        "linux-arm64": {
+          "available": true,
+          "bytes": 224022528,
+          "registry_digest": "sha256:fa8be2f4495c1694ea7c3c93aeefd8e07b81f307a4015ae6f3c4bee5bc8b2433",
+          "registry_digest_source": "release/assets-v2.json",
+          "sif_sha256": "2b6c55b742f55c9c6ca68a4952fd3074d400d4d986da5ab9cc6442ac9e25bc6b",
+          "tag": "v2-linux-arm64-2b6c55b742f55c9c6ca68a4952fd3074d400d4d986da5ab9cc6442ac9e25bc6b",
+          "uri": "oras://ghcr.io/zhuconv/dbt-bench-images:v2-linux-arm64-2b6c55b742f55c9c6ca68a4952fd3074d400d4d986da5ab9cc6442ac9e25bc6b"
+        }
+      },
+      "job_configs": {
+        "linux-amd64": {
+          "path": "release/jobs/job-docker.json",
+          "sha256": "620b7e1785d0a39bb1f738f99f3de8d35022afd38b28e8907172f7e66d71adc2"
+        },
+        "linux-arm64": {
+          "path": "release/jobs/job-apptainer.json",
+          "sha256": "052b93f99090235d0ceb593e5a004856ab722c5f58ca7d71ce5778465e338bc2"
+        }
+      },
+      "native_budgets_sec": {
+        "agent": 1800.0,
+        "verifier": 600.0
+      },
+      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "source": "spider2",
+      "split": "test",
+      "task_key": "spider2__hubspot001",
+      "task_version": "next-v2-72a6e41411662621"
+    },
+    {
+      "archive": {
+        "bytes": 13717935,
+        "extract_subdir": "spider2__marketo001",
+        "filename": "spider2__marketo001--next-v2-1ce1f4f2aea25834.tar.gz",
+        "sha256": "34aa34616b8b4f2fc6dceeb93d48b09a65352dd1dcb086efa19d565352b42fdd",
+        "tests_tree_sha256": "01d56ea93737046f2a5745b9b7563f716c426a9a116af5d2f21e230db9b08dd8",
+        "tree_sha256": "1ce1f4f2aea2583473552c37894a616e3f2e442da87eb4d317dd9e3e658afeb0",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/spider2__marketo001--next-v2-1ce1f4f2aea25834.tar.gz"
+      },
+      "changes": {
+        "path": "release/changes/spider2__marketo001/CHANGES.md",
+        "sha256": "d4a637c74e7dd4bb5dc0b1c46f5139f0e901d2d3e601e6eaf5be0f99a1125fa7"
+      },
+      "images": {
+        "linux-amd64": {
+          "available": true,
+          "bytes": 355179129,
+          "image_id": "sha256:ad36f888ba252d23ecaeb45425532818f8127c498557464e8058de3b01c93be6",
+          "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-ad36f888ba252d23ecaeb45425532818f8127c498557464e8058de3b01c93be6",
+          "registry_digest": "sha256:47559a6e4aba9f1dda4e026a8e29cc6f654b2757e80f7b3bd6e081304ac8fca2",
+          "registry_digest_source": "release/assets-v2.json",
+          "tag": "v2-linux-amd64-ad36f888ba252d23ecaeb45425532818f8127c498557464e8058de3b01c93be6"
+        },
+        "linux-arm64": {
+          "available": true,
+          "bytes": 229806080,
+          "registry_digest": "sha256:779fc80290c00db5c213b5b579e936dad33d9670760ccb972c1a8734b75a2025",
+          "registry_digest_source": "release/assets-v2.json",
+          "sif_sha256": "b7e40b98939ff5a570058164bc315f7ee066366b8571e7d3d5f1c4c128630d95",
+          "tag": "v2-linux-arm64-b7e40b98939ff5a570058164bc315f7ee066366b8571e7d3d5f1c4c128630d95",
+          "uri": "oras://ghcr.io/zhuconv/dbt-bench-images:v2-linux-arm64-b7e40b98939ff5a570058164bc315f7ee066366b8571e7d3d5f1c4c128630d95"
+        }
+      },
+      "job_configs": {
+        "linux-amd64": {
+          "path": "release/jobs/job-docker.json",
+          "sha256": "620b7e1785d0a39bb1f738f99f3de8d35022afd38b28e8907172f7e66d71adc2"
+        },
+        "linux-arm64": {
+          "path": "release/jobs/job-apptainer.json",
+          "sha256": "052b93f99090235d0ceb593e5a004856ab722c5f58ca7d71ce5778465e338bc2"
+        }
+      },
+      "native_budgets_sec": {
+        "agent": 1800.0,
+        "verifier": 600.0
+      },
+      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "source": "spider2",
+      "split": "test",
+      "task_key": "spider2__marketo001",
+      "task_version": "next-v2-1ce1f4f2aea25834"
+    },
+    {
+      "archive": {
+        "bytes": 1021810,
+        "extract_subdir": "spider2__qualtrics001",
+        "filename": "spider2__qualtrics001--next-v2-f53427d3ad8a976f.tar.gz",
+        "sha256": "0a5a5e669dd56b0f419e3822e5f7e168fc4866ad90dadef475869ab523eb0cd0",
+        "tests_tree_sha256": "ba4518803ce67fb96f587f82303f038a21d7b1f196e4695a6e1688eb3cddfdf4",
+        "tree_sha256": "f53427d3ad8a976fece8dca44230906b09001fdd411b11a4f71c6af5b0aaa7e2",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/spider2__qualtrics001--next-v2-f53427d3ad8a976f.tar.gz"
+      },
+      "changes": {
+        "path": "release/changes/spider2__qualtrics001/CHANGES.md",
+        "sha256": "c6d2df07eb336bdc71c7f53bd3dd390d0ce5a05f727a8a70f82aa0f21a5eeb47"
+      },
+      "images": {
+        "linux-amd64": {
+          "available": true,
+          "bytes": 343040792,
+          "image_id": "sha256:d6530b625b6ff7feed83945df2efcffa86c7d0b117856bda7498c2f1abba1d42",
+          "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-d6530b625b6ff7feed83945df2efcffa86c7d0b117856bda7498c2f1abba1d42",
+          "registry_digest": "sha256:43d21316f951546c322b11bd3987005c5c5d4a17a455e5577fe6bf9e0e9be716",
+          "registry_digest_source": "release/assets-v2.json",
+          "tag": "v2-linux-amd64-d6530b625b6ff7feed83945df2efcffa86c7d0b117856bda7498c2f1abba1d42"
+        },
+        "linux-arm64": {
+          "available": true,
+          "bytes": 223760384,
+          "registry_digest": "sha256:3bcd2f1c9be00e3cf9cdffd4ce3828ccf966e69df3c6410a67446706ae7bf585",
+          "registry_digest_source": "release/assets-v2.json",
+          "sif_sha256": "18dd93d64a552f7658c0576a1d2385fea78ee3f4b44ff91b6326f387646ccd80",
+          "tag": "v2-linux-arm64-18dd93d64a552f7658c0576a1d2385fea78ee3f4b44ff91b6326f387646ccd80",
+          "uri": "oras://ghcr.io/zhuconv/dbt-bench-images:v2-linux-arm64-18dd93d64a552f7658c0576a1d2385fea78ee3f4b44ff91b6326f387646ccd80"
+        }
+      },
+      "job_configs": {
+        "linux-amd64": {
+          "path": "release/jobs/job-docker.json",
+          "sha256": "620b7e1785d0a39bb1f738f99f3de8d35022afd38b28e8907172f7e66d71adc2"
+        },
+        "linux-arm64": {
+          "path": "release/jobs/job-apptainer.json",
+          "sha256": "052b93f99090235d0ceb593e5a004856ab722c5f58ca7d71ce5778465e338bc2"
+        }
+      },
+      "native_budgets_sec": {
+        "agent": 1800.0,
+        "verifier": 600.0
+      },
+      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "source": "spider2",
+      "split": "test",
+      "task_key": "spider2__qualtrics001",
+      "task_version": "next-v2-f53427d3ad8a976f"
+    },
+    {
+      "archive": {
+        "bytes": 981047,
+        "extract_subdir": "spider2__recharge001",
+        "filename": "spider2__recharge001--next-v2-be74deaf38fb1187.tar.gz",
+        "sha256": "f69228e1a23b6d156ec3d74afba90a3cc966230fa89b261db979f6a08a29d8e1",
+        "tests_tree_sha256": "6be5e9e321e0a930a7d1ac7409b4efc3e908006f925d22212d97dc888bb3a891",
+        "tree_sha256": "be74deaf38fb1187a28e09e6361f37f6693669ca825b76b03dbaa663ad8321ba",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/spider2__recharge001--next-v2-be74deaf38fb1187.tar.gz"
+      },
+      "changes": {
+        "path": "release/changes/spider2__recharge001/CHANGES.md",
+        "sha256": "b0db41f13d33f9bd970ce386167cd3899aa9d42d42f014665bbe1e624b724fd9"
+      },
+      "images": {
+        "linux-amd64": {
+          "available": true,
+          "bytes": 342947608,
+          "image_id": "sha256:58b9057651341f01f561ba347a7da363d8d0668b8713c7efdc8f9c7b11ebb1e1",
+          "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-58b9057651341f01f561ba347a7da363d8d0668b8713c7efdc8f9c7b11ebb1e1",
+          "registry_digest": "sha256:8efa9ec7890a0f3de586c7cbc1295d7d2503f18ef062cec374a4f7dd7e30559f",
+          "registry_digest_source": "release/assets-v2.json",
+          "tag": "v2-linux-amd64-58b9057651341f01f561ba347a7da363d8d0668b8713c7efdc8f9c7b11ebb1e1"
+        },
+        "linux-arm64": {
+          "available": true,
+          "bytes": 223719424,
+          "registry_digest": "sha256:fd2986a6ccad8b8d5ebe84443dd4e0ae7a9fc1a030cd285c4ca9187a0b2e9a7f",
+          "registry_digest_source": "release/assets-v2.json",
+          "sif_sha256": "9cf0658a2cd54f799e0774289f9c86d35114d80aef09598948bef1a933e06350",
+          "tag": "v2-linux-arm64-9cf0658a2cd54f799e0774289f9c86d35114d80aef09598948bef1a933e06350",
+          "uri": "oras://ghcr.io/zhuconv/dbt-bench-images:v2-linux-arm64-9cf0658a2cd54f799e0774289f9c86d35114d80aef09598948bef1a933e06350"
+        }
+      },
+      "job_configs": {
+        "linux-amd64": {
+          "path": "release/jobs/job-docker.json",
+          "sha256": "620b7e1785d0a39bb1f738f99f3de8d35022afd38b28e8907172f7e66d71adc2"
+        },
+        "linux-arm64": {
+          "path": "release/jobs/job-apptainer.json",
+          "sha256": "052b93f99090235d0ceb593e5a004856ab722c5f58ca7d71ce5778465e338bc2"
+        }
+      },
+      "native_budgets_sec": {
+        "agent": 1800.0,
+        "verifier": 600.0
+      },
+      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "source": "spider2",
+      "split": "test",
+      "task_key": "spider2__recharge001",
+      "task_version": "next-v2-be74deaf38fb1187"
+    },
+    {
+      "archive": {
+        "bytes": 1017628,
+        "extract_subdir": "spider2__recharge002",
+        "filename": "spider2__recharge002--next-v2-0137349b0d581741.tar.gz",
+        "sha256": "fe38c137e6f6277032610e2d98123191f91e4baac101bdbceb7df3c485d0661b",
+        "tests_tree_sha256": "378516bd000d844e6adbc87a6ca1b849f91ed7a37722a8f4ffe3628c5629d29b",
+        "tree_sha256": "0137349b0d58174174a55f2171139f3643eaf348a0b3f0553d59fdc15c555038",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/spider2__recharge002--next-v2-0137349b0d581741.tar.gz"
+      },
+      "changes": {
+        "path": "release/changes/spider2__recharge002/CHANGES.md",
+        "sha256": "9f7d8d21345f362d769d155b1280dc67daa1741d00ba95ef505ef1d9a147223f"
+      },
+      "images": {
+        "linux-amd64": {
+          "available": true,
+          "bytes": 342993571,
+          "image_id": "sha256:0218aa64295f5aa0fbb755826d1e85d67cbb1c35d307aaef389992a71048f25f",
+          "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-0218aa64295f5aa0fbb755826d1e85d67cbb1c35d307aaef389992a71048f25f",
+          "registry_digest": "sha256:f350bf1946b64fc1d864de4ce4b8bd70e92c9dcbafa738ca1d23877f096cdcdc",
+          "registry_digest_source": "release/assets-v2.json",
+          "tag": "v2-linux-amd64-0218aa64295f5aa0fbb755826d1e85d67cbb1c35d307aaef389992a71048f25f"
+        },
+        "linux-arm64": {
+          "available": true,
+          "bytes": 223739904,
+          "registry_digest": "sha256:c02f4b359dea0ea2a00c0fbf9b8db711e270f85dc01296055d68ee928d629c2c",
+          "registry_digest_source": "release/assets-v2.json",
+          "sif_sha256": "eaf23d399f7c2099deb612cab7f38d5330545b35af446cbc2c1091d2d7192c73",
+          "tag": "v2-linux-arm64-eaf23d399f7c2099deb612cab7f38d5330545b35af446cbc2c1091d2d7192c73",
+          "uri": "oras://ghcr.io/zhuconv/dbt-bench-images:v2-linux-arm64-eaf23d399f7c2099deb612cab7f38d5330545b35af446cbc2c1091d2d7192c73"
+        }
+      },
+      "job_configs": {
+        "linux-amd64": {
+          "path": "release/jobs/job-docker.json",
+          "sha256": "620b7e1785d0a39bb1f738f99f3de8d35022afd38b28e8907172f7e66d71adc2"
+        },
+        "linux-arm64": {
+          "path": "release/jobs/job-apptainer.json",
+          "sha256": "052b93f99090235d0ceb593e5a004856ab722c5f58ca7d71ce5778465e338bc2"
+        }
+      },
+      "native_budgets_sec": {
+        "agent": 1800.0,
+        "verifier": 600.0
+      },
+      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "source": "spider2",
+      "split": "test",
+      "task_key": "spider2__recharge002",
+      "task_version": "next-v2-0137349b0d581741"
+    },
+    {
+      "archive": {
+        "bytes": 1456544,
+        "extract_subdir": "spider2__shopify002",
+        "filename": "spider2__shopify002--next-v2-2855ed753850dfdd.tar.gz",
+        "sha256": "6315f7e27c2624ed151b70d9fea6732a9dedb82fee38faeb6cf41da46171f997",
+        "tests_tree_sha256": "947179a7d7418cca63cb9530c7f308a7495f1ba6f43413e3972c9c72d14b1df1",
+        "tree_sha256": "2855ed753850dfdd7035d85ea21ff0abb7e31648638aa8966d0bb027bfbfbb0a",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/spider2__shopify002--next-v2-2855ed753850dfdd.tar.gz"
+      },
+      "changes": {
+        "path": "release/changes/spider2__shopify002/CHANGES.md",
+        "sha256": "a7952f282eeaba0b00d638c693e36ed0ae4f96925d605532c4927f36760db698"
+      },
+      "images": {
+        "linux-amd64": {
+          "available": true,
+          "bytes": 343575005,
+          "image_id": "sha256:52cc25b669ddbd0b0be0bf0307534ddf34219cfab9ae11b3441848180ca525ec",
+          "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-52cc25b669ddbd0b0be0bf0307534ddf34219cfab9ae11b3441848180ca525ec",
+          "registry_digest": "sha256:321daa511d0e0010a9775dad3bfc8b29e71b66e8c21a7a21bf13b953fbb623aa",
+          "registry_digest_source": "release/assets-v2.json",
+          "tag": "v2-linux-amd64-52cc25b669ddbd0b0be0bf0307534ddf34219cfab9ae11b3441848180ca525ec"
+        },
+        "linux-arm64": {
+          "available": true,
+          "bytes": 224038912,
+          "registry_digest": "sha256:dddaa25c1345446c0f0a8ff5c3649bc783db174121aaa6a37c6a5b8fdd2147e5",
+          "registry_digest_source": "release/assets-v2.json",
+          "sif_sha256": "8bfe7ab984d0e5dc7827cbbdec5f0f59b7a463f5e64e24ce3611540baa365499",
+          "tag": "v2-linux-arm64-8bfe7ab984d0e5dc7827cbbdec5f0f59b7a463f5e64e24ce3611540baa365499",
+          "uri": "oras://ghcr.io/zhuconv/dbt-bench-images:v2-linux-arm64-8bfe7ab984d0e5dc7827cbbdec5f0f59b7a463f5e64e24ce3611540baa365499"
+        }
+      },
+      "job_configs": {
+        "linux-amd64": {
+          "path": "release/jobs/job-docker.json",
+          "sha256": "620b7e1785d0a39bb1f738f99f3de8d35022afd38b28e8907172f7e66d71adc2"
+        },
+        "linux-arm64": {
+          "path": "release/jobs/job-apptainer.json",
+          "sha256": "052b93f99090235d0ceb593e5a004856ab722c5f58ca7d71ce5778465e338bc2"
+        }
+      },
+      "native_budgets_sec": {
+        "agent": 1800.0,
+        "verifier": 600.0
+      },
+      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "source": "spider2",
+      "split": "test",
+      "task_key": "spider2__shopify002",
+      "task_version": "next-v2-2855ed753850dfdd"
+    },
+    {
+      "archive": {
+        "bytes": 499496,
+        "extract_subdir": "spider2__shopify_holistic_reporting001",
+        "filename": "spider2__shopify_holistic_reporting001--next-v2-5cd7249e41db9cee.tar.gz",
+        "sha256": "e2f02ed14f36f0b242c64085cb06f15ab7ee0886726a838ede5a4e7456740c22",
+        "tests_tree_sha256": "2c358c9a93dc72ffb172231201968e4778ce8535c6cb8e5b104afb0c1bede6e5",
+        "tree_sha256": "5cd7249e41db9ceeff2440081004cd9295ed5c7dd9a0fdb9085dfc2a22dbff99",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/spider2__shopify_holistic_reporting001--next-v2-5cd7249e41db9cee.tar.gz"
+      },
+      "changes": {
+        "path": "release/changes/spider2__shopify_holistic_reporting001/CHANGES.md",
+        "sha256": "39f2f1edad95b7eb3faf0a42a7f4162f64ddd46c7b647377bde314f12d8238b0"
+      },
+      "images": {
+        "linux-amd64": {
+          "available": true,
+          "bytes": 347552037,
+          "image_id": "sha256:30b0bc022493bbb01eabb50afe1fb671f9cca797a30f233890f2c1b1a4a8c4ad",
+          "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-30b0bc022493bbb01eabb50afe1fb671f9cca797a30f233890f2c1b1a4a8c4ad",
+          "registry_digest": "sha256:bb024a009a9f25b08232a2a7c2799658c4cccbe84ab0c4234fb88e13fd282250",
+          "registry_digest_source": "release/assets-v2.json",
+          "tag": "v2-linux-amd64-30b0bc022493bbb01eabb50afe1fb671f9cca797a30f233890f2c1b1a4a8c4ad"
+        },
+        "linux-arm64": {
+          "available": true,
+          "bytes": 225128448,
+          "registry_digest": "sha256:e24b1d359bdd659298f6d8c59fb0271d1d17ed99e9de260f47bb5b265c34bf36",
+          "registry_digest_source": "release/assets-v2.json",
+          "sif_sha256": "9d27d5c650c40bff44be7cb996bbe9037ddb205a386321888158b6ac0e3c0eb2",
+          "tag": "v2-linux-arm64-9d27d5c650c40bff44be7cb996bbe9037ddb205a386321888158b6ac0e3c0eb2",
+          "uri": "oras://ghcr.io/zhuconv/dbt-bench-images:v2-linux-arm64-9d27d5c650c40bff44be7cb996bbe9037ddb205a386321888158b6ac0e3c0eb2"
+        }
+      },
+      "job_configs": {
+        "linux-amd64": {
+          "path": "release/jobs/job-docker.json",
+          "sha256": "620b7e1785d0a39bb1f738f99f3de8d35022afd38b28e8907172f7e66d71adc2"
+        },
+        "linux-arm64": {
+          "path": "release/jobs/job-apptainer.json",
+          "sha256": "052b93f99090235d0ceb593e5a004856ab722c5f58ca7d71ce5778465e338bc2"
+        }
+      },
+      "native_budgets_sec": {
+        "agent": 1800.0,
+        "verifier": 600.0
+      },
+      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "source": "spider2",
+      "split": "test",
+      "task_key": "spider2__shopify_holistic_reporting001",
+      "task_version": "next-v2-5cd7249e41db9cee"
+    },
+    {
+      "archive": {
+        "bytes": 5676548,
+        "extract_subdir": "spider2__social_media001",
+        "filename": "spider2__social_media001--next-v2-ec66976be5ed0459.tar.gz",
+        "sha256": "e1910ef909ba02df74978d89c4046d54b1a914c7ea64b5e93c576d9877dd4b85",
+        "tests_tree_sha256": "3d898bff4fa2928d25ee457275c1660f06abe32e3835d1d013953e09e2adf6d2",
+        "tree_sha256": "ec66976be5ed045971934a516696907f95f9da1dbfd851ec125b508c63c009f8",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/spider2__social_media001--next-v2-ec66976be5ed0459.tar.gz"
+      },
+      "changes": {
+        "path": "release/changes/spider2__social_media001/CHANGES.md",
+        "sha256": "d381c2021734355dd4a317debf86e1d44fb2d90ff37507249d56bf241005f9f0"
+      },
+      "images": {
+        "linux-amd64": {
+          "available": true,
+          "bytes": 351351501,
+          "image_id": "sha256:840cdb948a514f6f7d30e6fe0519f5b5a255d2469884c5e2c50dff70936bb069",
+          "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-840cdb948a514f6f7d30e6fe0519f5b5a255d2469884c5e2c50dff70936bb069",
+          "registry_digest": "sha256:d2788583ad79ee126b461e51338307acc070eb8eb254869f1568cdc20a23a55f",
+          "registry_digest_source": "release/assets-v2.json",
+          "tag": "v2-linux-amd64-840cdb948a514f6f7d30e6fe0519f5b5a255d2469884c5e2c50dff70936bb069"
+        },
+        "linux-arm64": {
+          "available": true,
+          "bytes": 226521088,
+          "registry_digest": "sha256:7edda7948c1dbfdb0e8b386d19e6614ab24c1388610d2dc235b6531307649c47",
+          "registry_digest_source": "release/assets-v2.json",
+          "sif_sha256": "8ee110400b707258233a6e6586b7910f7a5bd5e5a641785e1c0a45eeb512b88c",
+          "tag": "v2-linux-arm64-8ee110400b707258233a6e6586b7910f7a5bd5e5a641785e1c0a45eeb512b88c",
+          "uri": "oras://ghcr.io/zhuconv/dbt-bench-images:v2-linux-arm64-8ee110400b707258233a6e6586b7910f7a5bd5e5a641785e1c0a45eeb512b88c"
+        }
+      },
+      "job_configs": {
+        "linux-amd64": {
+          "path": "release/jobs/job-docker.json",
+          "sha256": "620b7e1785d0a39bb1f738f99f3de8d35022afd38b28e8907172f7e66d71adc2"
+        },
+        "linux-arm64": {
+          "path": "release/jobs/job-apptainer.json",
+          "sha256": "052b93f99090235d0ceb593e5a004856ab722c5f58ca7d71ce5778465e338bc2"
+        }
+      },
+      "native_budgets_sec": {
+        "agent": 1800.0,
+        "verifier": 600.0
+      },
+      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "source": "spider2",
+      "split": "test",
+      "task_key": "spider2__social_media001",
+      "task_version": "next-v2-ec66976be5ed0459"
+    },
+    {
+      "archive": {
+        "bytes": 34538166,
+        "extract_subdir": "spider2__tickit001",
+        "filename": "spider2__tickit001--next-v2-cc96d2e8e95f37ed.tar.gz",
+        "sha256": "27f894d768f8d151192fba1f274c750f1467e971f5f4fb04b9a0ed8e62f84f90",
+        "tests_tree_sha256": "141da8ea473fc9e29a0caca6be85a5d6b7193821e9f002774664c9ff1154bce2",
+        "tree_sha256": "cc96d2e8e95f37edf97a8c67f0f6d2ab60e69de31abe3b74a5bc15dd61923bc6",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/spider2__tickit001--next-v2-cc96d2e8e95f37ed.tar.gz"
+      },
+      "changes": {
+        "path": "release/changes/spider2__tickit001/CHANGES.md",
+        "sha256": "dd3d4c5d96cb04d8141315e5203a41fa221642acb4224f3b8cefe2d304ddaf88"
+      },
+      "images": {
+        "linux-amd64": {
+          "available": true,
+          "bytes": 356267881,
+          "image_id": "sha256:2e0d9940b3aad2c78bc40786067572f9a1712e3644a4d93648cae915aff4c2e4",
+          "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-2e0d9940b3aad2c78bc40786067572f9a1712e3644a4d93648cae915aff4c2e4",
+          "registry_digest": "sha256:2e9612366c31f047f11298e6b3ad53f8f78828765e1bbc2711a61c7f45a7cf44",
+          "registry_digest_source": "release/assets-v2.json",
+          "tag": "v2-linux-amd64-2e0d9940b3aad2c78bc40786067572f9a1712e3644a4d93648cae915aff4c2e4"
+        },
+        "linux-arm64": {
+          "available": true,
+          "bytes": 230313984,
+          "registry_digest": "sha256:0ccd7ba001a3617cf7833c485e376c5fec5a460b93cb079e157d6022e16ca85f",
+          "registry_digest_source": "release/assets-v2.json",
+          "sif_sha256": "fe04c04f304efe88cced47dfc7a372751de0ea577785c695984406e7f193ced6",
+          "tag": "v2-linux-arm64-fe04c04f304efe88cced47dfc7a372751de0ea577785c695984406e7f193ced6",
+          "uri": "oras://ghcr.io/zhuconv/dbt-bench-images:v2-linux-arm64-fe04c04f304efe88cced47dfc7a372751de0ea577785c695984406e7f193ced6"
+        }
+      },
+      "job_configs": {
+        "linux-amd64": {
+          "path": "release/jobs/job-docker.json",
+          "sha256": "620b7e1785d0a39bb1f738f99f3de8d35022afd38b28e8907172f7e66d71adc2"
+        },
+        "linux-arm64": {
+          "path": "release/jobs/job-apptainer.json",
+          "sha256": "052b93f99090235d0ceb593e5a004856ab722c5f58ca7d71ce5778465e338bc2"
+        }
+      },
+      "native_budgets_sec": {
+        "agent": 1800.0,
+        "verifier": 600.0
+      },
+      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "source": "spider2",
+      "split": "test",
+      "task_key": "spider2__tickit001",
+      "task_version": "next-v2-cc96d2e8e95f37ed"
+    },
+    {
+      "archive": {
+        "bytes": 34528710,
+        "extract_subdir": "spider2__tickit002",
+        "filename": "spider2__tickit002--next-v2-da9b4793d5af1a1c.tar.gz",
+        "sha256": "24390085469a8dd0b274b1af4534de76e76eda6de4d630df2b478b0c9d847ddf",
+        "tests_tree_sha256": "ef4b6c1f80e03fabb38d800c2ad3a1ff6d58ea89c3ef7ca7dd63bc30bbd36966",
+        "tree_sha256": "da9b4793d5af1a1c439fb39837efc455e99d4c3a700db9edc72ed61189caad68",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/spider2__tickit002--next-v2-da9b4793d5af1a1c.tar.gz"
+      },
+      "changes": {
+        "path": "release/changes/spider2__tickit002/CHANGES.md",
+        "sha256": "93ce4c7161ea8a8103ad7f48b7031e20cc98da1de0eff56644a26f50afa4b72a"
+      },
+      "images": {
+        "linux-amd64": {
+          "available": true,
+          "bytes": 356267987,
+          "image_id": "sha256:ceee5d3f427135df0b7b83265c7a45f6a4a60abee1b6fc3f6f8b5c6baf79aa6a",
+          "ref": "ghcr.io/zhuconv/dbt-bench-images:v2-linux-amd64-ceee5d3f427135df0b7b83265c7a45f6a4a60abee1b6fc3f6f8b5c6baf79aa6a",
+          "registry_digest": "sha256:814dc9ecfb12d0aa41ae4bd0cc3e5a5babe1444a1f51945c580c44b217fcb329",
+          "registry_digest_source": "release/assets-v2.json",
+          "tag": "v2-linux-amd64-ceee5d3f427135df0b7b83265c7a45f6a4a60abee1b6fc3f6f8b5c6baf79aa6a"
+        },
+        "linux-arm64": {
+          "available": true,
+          "bytes": 230313984,
+          "registry_digest": "sha256:5a495525935263ea848bcefadd09b91c2038a8f4cc5127d95e64d5154fca4493",
+          "registry_digest_source": "release/assets-v2.json",
+          "sif_sha256": "55c3da875d435f1f7969dac8caf3292ddc40a8fd23abb6d62e0a69589d5ee992",
+          "tag": "v2-linux-arm64-55c3da875d435f1f7969dac8caf3292ddc40a8fd23abb6d62e0a69589d5ee992",
+          "uri": "oras://ghcr.io/zhuconv/dbt-bench-images:v2-linux-arm64-55c3da875d435f1f7969dac8caf3292ddc40a8fd23abb6d62e0a69589d5ee992"
+        }
+      },
+      "job_configs": {
+        "linux-amd64": {
+          "path": "release/jobs/job-docker.json",
+          "sha256": "620b7e1785d0a39bb1f738f99f3de8d35022afd38b28e8907172f7e66d71adc2"
+        },
+        "linux-arm64": {
+          "path": "release/jobs/job-apptainer.json",
+          "sha256": "052b93f99090235d0ceb593e5a004856ab722c5f58ca7d71ce5778465e338bc2"
+        }
+      },
+      "native_budgets_sec": {
+        "agent": 1800.0,
+        "verifier": 600.0
+      },
+      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "source": "spider2",
+      "split": "test",
+      "task_key": "spider2__tickit002",
+      "task_version": "next-v2-da9b4793d5af1a1c"
+    }
+  ],
+  "title": "DBT Bench v2, test split",
+  "training_use": "prohibited: test-split tasks and their trajectories must never be used for training"
+}
