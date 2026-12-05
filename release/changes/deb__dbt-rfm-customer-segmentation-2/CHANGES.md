@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-rfm-customer-segmentation-2
 
-Base: original original-91fc63082eb40671 (tree 91fc63082eb4). change.json sha256 7c26adc9e82a.
+Base: original original-91fc63082eb40671 (tree 91fc63082eb4). change.json sha256 7c26adc9e82a. v2.1: task version `next-v2-eb4b4a9492e9ca47`, archive `deb__dbt-rfm-customer-segmentation-2--next-v2-eb4b4a9492e9ca47.tar.gz`; the last section, v2.1, lists what changed since v2.
 
 | change | categories | paths |
 |---|---|---|
@@ -42,7 +42,7 @@ The instruction leaves open whether cohort periods without orders are listed (it
 
 LAYOUT 3.2 step 4 / 4.3 generic change (our review, 2026-12-01: add it to each set as our review does): every next-v2 instruction carries the canonical deps sentence ("The dbt packages this project uses are already installed, and there is no network access.", _tools/deps-sentence.txt). The sentence is added as the last item of the profile setup list (after line 30 of the T1 overlay); evidence/instruction/e1.json gives the line and the before and after sha256. The instruction never mentioned dbt deps, so no line is replaced. Instruction-only: the verifier does not read instruction.md, and the oracle is unaffected.
 
-## Stage full (normalization full-3, LAYOUT 3.2 step 3)
+## Stage full in v2 (normalization full-3, LAYOUT 3.2 step 3)
 
 Task version `next-v2-0cbaf4f4ec834e0e`; archive `deb__dbt-rfm-customer-segmentation-2--next-v2-0cbaf4f4ec834e0e.tar.gz` (sha256 3d53ee68ea61). These paths differ from the env stage:
 
@@ -51,3 +51,38 @@ Task version `next-v2-0cbaf4f4ec834e0e`; archive `deb__dbt-rfm-customer-segmenta
 - `environment/files/setup.sh`: new; the start template's one line, `python3 -I -S /opt/dbt-bench/next-v2/start/materialize || exit 1`. Harbor's singularity backend runs it before its server starts; the docker backend does not use it, since the Docker image carries `/app` built.
 - `environment/docker-compose.yaml`: removed (sha256 47ab28606135). It was the upstream Snowflake-era compose file. Under Harbor 0.25's docker backend it cannot start: its log volumes use `${HOST_VERIFIER_LOGS_PATH}`-style variables that Harbor no longer sets. Its `build:` and `image:` lines would also replace the deployed image. The image sets what the file set (`DB_TYPE=duckdb`, `DUCKDB_PATH` and the Snowflake variables); the re-check ran the image the same way, without compose, and Apptainer ignores compose files.
 - `tests/`: the next-v2 verifier, byte for byte from pilot `pilot` (port record sha256 c6ed196dc3b2, verifier `next-v2-verifier-a32771c7829d`): 26 paths, except that `tests/next-v2/task.json` also names the aarch64 environment files (none). They come from the aarch64 facts (sha256 7915029e34ce), recorded in the task's aarch64 image under the verifier's rule for a second architecture: Python, site-packages, home and the dbt package trees equal to x86_64's, and the start inventory and every expected output byte for byte the same.
+
+## v2.1
+
+Task version `next-v2-eb4b4a9492e9ca47`; archive `deb__dbt-rfm-customer-segmentation-2--next-v2-eb4b4a9492e9ca47.tar.gz`. This tree is v2's with the changes below: `task.toml`, `environment/` and every path they do not name are v2's, byte for byte.
+
+| change | categories | paths |
+|---|---|---|
+| v2.1-1 | V2 | `tests/next-v2/dbt_bench_verifier/` |
+| v2.1-2 | T1 | `instruction.md` |
+| v2.1-3 | T1 | `instruction.md` |
+| v2.1-4 | V2 | `tests/next-v2/checks.py` |
+
+### v2.1-1 (V2)
+
+`tests/next-v2/dbt_bench_verifier/` (verifier 1.1): the rebuild installs the task's dbt packages from the task's own declarations; a relation DuckDB cannot read in full fails as that deliverable; a profile in dbt's home location counts where the task allows it; where a rounding tie exists only when another tie is rounded one way, either neighbour now passes there too, and the values computed from it must follow the answer's choices.
+
+The verifier's rebuild now installs the task's dbt packages from the task's own package declarations and then builds the answer's project with the answer's own files, so an answer that rewrote packages.yml (for example in the hub form of the same packages), ran dbt clean or removed dbt_packages is rebuilt offline instead of failing the rebuild. A deliverable that DuckDB cannot read in full now fails as that deliverable, with DuckDB's error as the reason, instead of ending as a verifier error; its reward stays 0. Where a task allows the dbt profile in dbt's home location, the verifier now finds it there when the project has none. Where a rounding tie exists only when another tie is rounded one way (a nested tie), the verifier now accepts either neighbour there, as at any tie, and the values computed from it must follow the answer's choices; reference files without nested ties are checked exactly as before.
+
+### v2.1-2 (T1)
+
+`instruction.md` (new last paragraph): two sentences state that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered.
+
+Every instruction now says that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered by this: the verifier already required it, and the instructions did not say so.
+
+### v2.1-3 (T1)
+
+`instruction.md` L54: one sentence names the order amount as the orders' GRAND_TOTAL as stored, summed with no currency conversion (not SUBTOTAL or NET_REVENUE), as the reference and its expected rows already do; answers using another amount or a conversion are still rejected, now on a stated rule.
+
+L54 gains one sentence: "Order amounts (total_spent, the quarterly spend and cohort_revenue) are the orders' GRAND_TOTAL as stored, summed with no currency conversion (not SUBTOTAL or NET_REVENUE)." No line said which amount the sums use: ORDERS holds GRAND_TOTAL, SUBTOTAL and NET_REVENUE; SUBTOTAL differs from GRAND_TOTAL on all 1711 valid orders and NET_REVENUE on 1674, and 898 valid orders are in one of six currencies other than USD. The reference and its expected rows already sum GRAND_TOTAL as stored: rebuilt from the start data, the reference matches all four expected files, while SUBTOTAL changes 371 customers in rfm_segments, all 13 cohort-period rows, all 5 segments of the summary and 302 of the 371 recommendations, and NET_REVENUE or a conversion by EXCHANGE_RATE changes all four tables too. Such answers are still rejected, now on a stated rule. No expected file, check or tolerance changes.
+
+### v2.1-4 (V2)
+
+`tests/next-v2/checks.py`: the sources rule cites L52, the sentence it quotes, instead of the blank L51; no verdict changes.
+
+The sources rule cited instruction line 51, a blank line; the sentence it quotes, which asks for the orders source to reference the orders table, is line 52. Only the line number changes: the rule, its checks and every verdict stay the same.

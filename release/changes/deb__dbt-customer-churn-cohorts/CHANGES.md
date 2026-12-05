@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-customer-churn-cohorts
 
-Base: original original-f9a4188c3d3987a5 (tree f9a4188c3d39). change.json sha256 f61902b935e5.
+Base: original original-f9a4188c3d3987a5 (tree f9a4188c3d39). change.json sha256 f61902b935e5. v2.1: task version `next-v2-a80c481680579b36`, archive `deb__dbt-customer-churn-cohorts--next-v2-a80c481680579b36.tar.gz`; the last section, v2.1, lists what changed since v2.
 
 | change | categories | paths |
 |---|---|---|
@@ -53,7 +53,7 @@ LAYOUT 3.2 step 4 / 4.3 generic change (our review, 2026-12-01: add it to each s
 
 Group-4 negatives for the C flags of our review's review-rules pass (notes/deb__dbt-customer-churn-cohorts.md; our review, 2026-12-02 08:23Z: add them under group 4, no ruling needed; research/review-rules-deep/rulings-20261202-c.md, message 3). Each is a form native rejects and the port rejects too, which no case exercised: cohort-month-date (cohort_month as the DATE date_trunc('month', first transaction date) instead of the 'YYYY-MM' text, in customer_cohorts and so in cohort_retention and customer_clv, which read it; expect_failed native, deliverables:customer_cohorts, deliverables:cohort_retention, deliverables:customer_clv: self-test reward 0, native 0.0); first-amount-unmatched-join (first_transaction_amount from a LEFT JOIN that pairs the customer's first date with their smallest sale_key taken separately (the shipped oracle's pairing); expect_failed native, deliverables:customer_cohorts: self-test reward 0, native 0.0). Cases only: the verifier's rules, its other cases and the tree are unchanged; make_cases.py regenerated every existing case byte for byte. One self-test run, not a record (sanity_pilot.sh, one container, on a pilot of this set, image next-v2-deb-base-8d2b889261b3 (x86_64 build)): the oracle 1 (evidence/verifier/c-negatives.json). The cases run as extra groups of the final re-check on the current pilot.
 
-## Stage full (normalization full-3, LAYOUT 3.2 step 3)
+## Stage full in v2 (normalization full-3, LAYOUT 3.2 step 3)
 
 Task version `next-v2-0dca60292b410c83`; archive `deb__dbt-customer-churn-cohorts--next-v2-0dca60292b410c83.tar.gz` (sha256 3f734f05acc9). These paths differ from the env stage:
 
@@ -62,3 +62,66 @@ Task version `next-v2-0dca60292b410c83`; archive `deb__dbt-customer-churn-cohort
 - `environment/files/setup.sh`: new; the start template's one line, `python3 -I -S /opt/dbt-bench/next-v2/start/materialize || exit 1`. Harbor's singularity backend runs it before its server starts; the docker backend does not use it, since the Docker image carries `/app` built.
 - `environment/docker-compose.yaml`: removed (sha256 47ab28606135). It was the upstream Snowflake-era compose file. Under Harbor 0.25's docker backend it cannot start: its log volumes use `${HOST_VERIFIER_LOGS_PATH}`-style variables that Harbor no longer sets. Its `build:` and `image:` lines would also replace the deployed image. The image sets what the file set (`DB_TYPE=duckdb`, `DUCKDB_PATH` and the Snowflake variables); the re-check ran the image the same way, without compose, and Apptainer ignores compose files.
 - `tests/`: the next-v2 verifier, byte for byte from pilot `pilot` (port record sha256 212fb259e9be, verifier `next-v2-verifier-a32771c7829d`): 21 paths, except that `tests/next-v2/task.json` also names the aarch64 environment files (none). They come from the aarch64 facts (sha256 1f842969d75c), recorded in the task's aarch64 image under the verifier's rule for a second architecture: Python, site-packages, home and the dbt package trees equal to x86_64's, and the start inventory and every expected output byte for byte the same.
+
+## v2.1
+
+Task version `next-v2-a80c481680579b36`; archive `deb__dbt-customer-churn-cohorts--next-v2-a80c481680579b36.tar.gz`. This tree is v2's with the changes below: `task.toml`, `environment/` and every path they do not name are v2's, byte for byte. The 3 expected files under `tests/next-v2/expected/` that they add or replace were made on x86_64; the aarch64 facts in the v2 section above are about v2's files.
+
+| change | categories | paths |
+|---|---|---|
+| v2.1-1 | V2 | `tests/next-v2/dbt_bench_verifier/` |
+| v2.1-2 | T1 | `instruction.md` |
+| v2.1-3 | T1 | `instruction.md` |
+| v2.1-4 | V2 | `tests/next-v2/expected/cohort_retention__empty_counts_null.jsonl` |
+| v2.1-5 | V2 | `tests/next-v2/expected/cohort_retention__empty_sums_counts_null.jsonl` |
+| v2.1-6 | V2 | `tests/next-v2/expected/cohort_retention__empty_sums_null.jsonl` |
+| v2.1-7 | V2 | `tests/next-v2/task.json` |
+| v2.1-8 | V2 | `tests/next-v2/task.json` |
+
+### v2.1-1 (V2)
+
+`tests/next-v2/dbt_bench_verifier/` (verifier 1.1): the rebuild installs the task's dbt packages from the task's own declarations; a relation DuckDB cannot read in full fails as that deliverable; a profile in dbt's home location counts where the task allows it; where a rounding tie exists only when another tie is rounded one way, either neighbour now passes there too, and the values computed from it must follow the answer's choices.
+
+The verifier's rebuild now installs the task's dbt packages from the task's own package declarations and then builds the answer's project with the answer's own files, so an answer that rewrote packages.yml (for example in the hub form of the same packages), ran dbt clean or removed dbt_packages is rebuilt offline instead of failing the rebuild. A deliverable that DuckDB cannot read in full now fails as that deliverable, with DuckDB's error as the reason, instead of ending as a verifier error; its reward stays 0. Where a task allows the dbt profile in dbt's home location, the verifier now finds it there when the project has none. Where a rounding tie exists only when another tie is rounded one way (a nested tie), the verifier now accepts either neighbour there, as at any tie, and the values computed from it must follow the answer's choices; reference files without nested ties are checked exactly as before.
+
+### v2.1-2 (T1)
+
+`instruction.md` (new last paragraph): two sentences state that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered.
+
+Every instruction now says that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered by this: the verifier already required it, and the instructions did not say so.
+
+### v2.1-3 (T1)
+
+`instruction.md` L37: one sentence asks to leave the installed dbt packages in place, since the task's tests run dbt without installing them.
+
+These tasks' own tests run dbt without installing packages, so an answer that removes the installed packages, for example with dbt clean, fails them. The instruction now says to leave the installed dbt packages in place.
+
+### v2.1-4 (V2)
+
+`tests/next-v2/expected/cohort_retention__empty_counts_null.jsonl` (new): cohort_retention's reference rows with active_customers, retained_customers and retention_rate NULL on the 480 periods without activity.
+
+L104 and L105 define active_customers and retained_customers as counts of the period's customers, and L138 adds 480 periods without any activity. No line says whether a count over no customers is 0, as in the reference, or NULL, which a per-period count joined to the generated periods gives; the original tests do not check these periods. Empty counts take 0 or NULL, one form for all the counts of a table, and the columns computed from them follow: retention_rate, active_customers / cohort_size (L106), is NULL there. This file is the NULL form of the counts, with period_revenue 0.
+
+### v2.1-5 (V2)
+
+`tests/next-v2/expected/cohort_retention__empty_sums_counts_null.jsonl` (new): cohort_retention's reference rows with the counts, retention_rate and period_revenue NULL on the periods without activity.
+
+The NULL forms of the empty sum (period_revenue) and of the empty counts are independent choices, so the table takes all four combinations. This file is both NULL forms together.
+
+### v2.1-6 (V2)
+
+`tests/next-v2/expected/cohort_retention__empty_sums_null.jsonl` (new): cohort_retention's reference rows with period_revenue NULL on the 480 periods without activity.
+
+L138 generates every period from 0 to the cohort's last observed period, so 480 periods have no transactions, and L107 defines period_revenue as the total revenue in the period. No line says whether the total of an empty period is 0, as in the reference, or NULL, which is what SUM gives when the generated periods are joined to the activity, and the original tests only check that the column exists. This file is the NULL form. cumulative_revenue does not change: on those periods it carries the earlier total in either form.
+
+### v2.1-7 (V2)
+
+`tests/next-v2/task.json`: cohort_retention also accepts period_revenue NULL, instead of 0, on the periods without activity; the reference passes as before.
+
+cohort_retention now accepts period_revenue on the periods without activity as 0 (the reference, tried first, passes as before) or as NULL, one form for all of them. An answer that mixes 0 and NULL across those periods, leaves cumulative_revenue NULL there, or gives NULL for a period with activity is still rejected. An agent answer that wrote NULL there now differs only in retained_customers, a stated column, and is still rejected.
+
+### v2.1-8 (V2)
+
+`tests/next-v2/task.json`: cohort_retention also accepts active_customers, retained_customers and retention_rate NULL, instead of 0, on the periods without activity, alone or with period_revenue NULL; the reference passes as before.
+
+cohort_retention now accepts, on the 480 periods without activity, its empty counts as 0 or NULL and its empty sum as 0 or NULL, in any of the four combinations; within each kind the form is one for the whole table, and retention_rate follows active_customers. The reference passes as before. An answer that makes one count NULL and the other 0, mixes the forms across periods, keeps retention_rate 0 beside a NULL count, or leaves retained_customers NULL on active periods where nobody was retained is still rejected.

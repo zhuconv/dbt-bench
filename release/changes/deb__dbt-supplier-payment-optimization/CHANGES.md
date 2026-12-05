@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-supplier-payment-optimization
 
-Base: original original-57890992b8d2eee5 (tree 57890992b8d2). change.json sha256 b2d82b153af4.
+Base: original original-57890992b8d2eee5 (tree 57890992b8d2). change.json sha256 b2d82b153af4. v2.1: task version `next-v2-31cd88e65e0d1207`, archive `deb__dbt-supplier-payment-optimization--next-v2-31cd88e65e0d1207.tar.gz`; the last section, v2.1, lists what changed since v2.
 
 | change | categories | paths |
 |---|---|---|
@@ -45,7 +45,7 @@ D1 of our review's review-rules pass (R4: where native fails NULL or a type the 
 
 Group-4 negatives for the C flags of our review's review-rules pass (notes/deb__dbt-supplier-payment-optimization.md; our review, 2026-12-02 08:23Z: add them under group 4, no ruling needed; research/review-rules-deep/rulings-20261202-c.md, message 3). Each is a form native rejects and the port rejects too, which no case exercised: float-benefit-unrounded (float_benefit_usd not rounded to 2 decimal places (lines 261, 265); expect_failed native, deliverables:supplier_payment_optimization: self-test reward 0, native 0.0). C4 (the same day) added the T1 sentence and the negative pct-null; this entry changes no rule, no other case and no tree file; make_cases.py regenerated every existing case byte for byte. One self-test run, not a record (sanity_pilot.sh, one container, on a pilot of this set, image next-v2-deb-base-d585f356802d (x86_64 build)): the oracle 1 (evidence/verifier/c-negatives.json). The case runs in the final re-check on the port's new pilot (the port is pulled for C4 until then).
 
-## Stage full (normalization full-3, LAYOUT 3.2 step 3)
+## Stage full in v2 (normalization full-3, LAYOUT 3.2 step 3)
 
 Task version `next-v2-22c181d8514cc3ab`; archive `deb__dbt-supplier-payment-optimization--next-v2-22c181d8514cc3ab.tar.gz` (sha256 c9b6efcc0b03). These paths differ from the env stage:
 
@@ -54,3 +54,59 @@ Task version `next-v2-22c181d8514cc3ab`; archive `deb__dbt-supplier-payment-opti
 - `environment/files/setup.sh`: new; the start template's one line, `python3 -I -S /opt/dbt-bench/next-v2/start/materialize || exit 1`. Harbor's singularity backend runs it before its server starts; the docker backend does not use it, since the Docker image carries `/app` built.
 - `environment/docker-compose.yaml`: removed (sha256 47ab28606135). It was the upstream Snowflake-era compose file. Under Harbor 0.25's docker backend it cannot start: its log volumes use `${HOST_VERIFIER_LOGS_PATH}`-style variables that Harbor no longer sets. Its `build:` and `image:` lines would also replace the deployed image. The image sets what the file set (`DB_TYPE=duckdb`, `DUCKDB_PATH` and the Snowflake variables); the re-check ran the image the same way, without compose, and Apptainer ignores compose files.
 - `tests/`: the next-v2 verifier, byte for byte from pilot `pilot-2` (port record sha256 8acf6fd90c99, verifier `next-v2-verifier-a32771c7829d`): 20 paths, except that `tests/next-v2/task.json` also names the aarch64 environment files (none). They come from the aarch64 facts (sha256 b6bc0bc5593d), recorded in the task's aarch64 image under the verifier's rule for a second architecture: Python, site-packages, home and the dbt package trees equal to x86_64's, and the start inventory and every expected output byte for byte the same.
+
+## v2.1
+
+Task version `next-v2-31cd88e65e0d1207`; archive `deb__dbt-supplier-payment-optimization--next-v2-31cd88e65e0d1207.tar.gz`. This tree is v2's with the changes below: `task.toml`, `environment/` and every path they do not name are v2's, byte for byte.
+
+| change | categories | paths |
+|---|---|---|
+| v2.1-1 | V2 | `tests/next-v2/dbt_bench_verifier/` |
+| v2.1-2 | T1 | `instruction.md` |
+| v2.1-3 | T1 | `instruction.md` |
+| v2.1-4 | T1 | `instruction.md` |
+| v2.1-5 | V2 | `tests/next-v2/task.json` |
+| v2.1-6 | V2 | `tests/next-v2/checks.py` |
+| v2.1-7 | V2 | `tests/next-v2/checks.py` |
+
+### v2.1-1 (V2)
+
+`tests/next-v2/dbt_bench_verifier/` (verifier 1.1): the rebuild installs the task's dbt packages from the task's own declarations; a relation DuckDB cannot read in full fails as that deliverable; a profile in dbt's home location counts where the task allows it; where a rounding tie exists only when another tie is rounded one way, either neighbour now passes there too, and the values computed from it must follow the answer's choices.
+
+The verifier's rebuild now installs the task's dbt packages from the task's own package declarations and then builds the answer's project with the answer's own files, so an answer that rewrote packages.yml (for example in the hub form of the same packages), ran dbt clean or removed dbt_packages is rebuilt offline instead of failing the rebuild. A deliverable that DuckDB cannot read in full now fails as that deliverable, with DuckDB's error as the reason, instead of ending as a verifier error; its reward stays 0. Where a task allows the dbt profile in dbt's home location, the verifier now finds it there when the project has none. Where a rounding tie exists only when another tie is rounded one way (a nested tie), the verifier now accepts either neighbour there, as at any tie, and the values computed from it must follow the answer's choices; reference files without nested ties are checked exactly as before.
+
+### v2.1-2 (T1)
+
+`instruction.md` (new last paragraph): two sentences state that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered.
+
+Every instruction now says that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered by this: the verifier already required it, and the instructions did not say so.
+
+### v2.1-3 (T1)
+
+`instruction.md` L296: one sentence asks to leave the installed dbt packages in place, since the task's tests run dbt without installing them.
+
+These tasks' own tests run dbt without installing packages, so an answer that removes the installed packages, for example with dbt clean, fails them. The instruction now says to leave the installed dbt packages in place.
+
+### v2.1-4 (T1)
+
+`instruction.md` L180: one sentence floors the days since invoice_date at 0, as the expected rows already do (every invoice analyzed is dated after the 2024-12-31 analysis date); answers that let the age factor go negative, or clamp the summed score instead, are still rejected, now on a stated rule.
+
+L180 gains one sentence: "Floor the days since invoice_date at 0, so an invoice dated after the analysis date has an age factor of 0." L180 capped the factor at 1.0 but set no lower bound, and the 12 invoices analyzed are dated 2025-10-06 to 2025-12-22, after the 2024-12-31 analysis date, so the formula as written gives negative risk scores (-34.02 to -19.13). The expected rows floor the factor at 0, so supplier_risk_score is the other three components alone (3.31 to 12.64). Clamping the summed score at 0 instead gives 0.00 in all 12 rows and swaps two pairs of priority ranks; such an answer is still rejected, now on a stated rule. Flooring after the supplier average gives the same rows and still passes. No expected file, check or tolerance changes.
+
+### v2.1-5 (V2)
+
+`tests/next-v2/task.json`: supplier_rating in a single-precision FLOAT or REAL column is accepted within half a single-precision step of the expected rating; other types are judged as before.
+
+No line gives supplier_rating a SQL type (L60), and FLOAT is an allowed type. A rating kept in a single-precision FLOAT column reads back as a widened double (3.04 as 3.0399999618530273) and failed the exact comparison. In a FLOAT or REAL column the rating now also passes within half a single-precision step of the expected rating; the expected ratings have at most 2 places, so a rating stored exactly passes in any numeric type as before, and a wrong rating, or one rounded to 1 place, is still rejected.
+
+### v2.1-6 (V2)
+
+`tests/next-v2/checks.py`: the staging-reads, CTE and WEEKOFYEAR checks read a VALUES list (a lookup of literal rows) as reading no relation, instead of failing on it.
+
+The checks of the staging models read, of the CTEs and of the WEEKOFYEAR() call walk the model's compiled SQL, and the walk stopped with an error at a VALUES list: a model that used a lookup of literal rows failed all three although it read only the staging models, used CTEs and called WEEKOFYEAR(), and native accepted it. A VALUES list now counts as reading no relation; a subquery inside one is still followed, so a read placed there still counts.
+
+### v2.1-7 (V2)
+
+`tests/next-v2/checks.py`: the profile rule now cites the lines it quotes (L294-299); no verdict changes.
+
+The profile rule cited lines one and two above the ones it quotes, since the instruction gained lines above them; it now names the lines with the profile name and the DuckDB profile.

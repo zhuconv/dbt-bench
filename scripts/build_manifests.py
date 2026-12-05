@@ -300,12 +300,13 @@ V2_PROTOCOL = {
     'linux-arm64': 'Apptainer with the patches in release/runtime-patches-v2.json; scripts/deploy_task.py --backend '
                    'apptainer --network keep; release/jobs/job-apptainer.json',
 }
+V2_LABEL = 'DBT Bench v2.1'   # the manifests' title, description and each task's origin
 V2_DESCRIPTIONS = {
-    'test-v2': {'title': 'DBT Bench v2, test split',
-                'description': 'The test tasks of DBT Bench v2. Archives are on Release {tag}.',
+    'test-v2': {'title': V2_LABEL + ', test split',
+                'description': 'The test tasks of ' + V2_LABEL + '. Archives are on Release {tag}.',
                 'training_use': 'prohibited: test-split tasks and their trajectories must never be used for training'},
-    'train-v2': {'title': 'DBT Bench v2, train split',
-                 'description': 'The train tasks of DBT Bench v2. Archives are on Release {tag}.',
+    'train-v2': {'title': V2_LABEL + ', train split',
+                 'description': 'The train tasks of ' + V2_LABEL + '. Archives are on Release {tag}.',
                  'training_use': 'allowed: rollouts generated on these train tasks may be used as training data'},
 }
 
@@ -349,7 +350,7 @@ def v2_task(root, key, label, a, tag, jobs):
     changes = f'{V2_CHANGES}/{key}/CHANGES.md'
     entry = {
         'task_key': key, 'task_version': a['task_version'], 'source': a['source'], 'split': label,
-        'origin': f'DBT Bench v2 (Release {tag})',
+        'origin': f'{V2_LABEL} (Release {tag})',
         'archive': {'url': V2_RELEASE + f'{tag}/{a["filename"]}', 'filename': a['filename'], 'bytes': a['bytes'],
                     'sha256': a['sha256'], 'extract_subdir': key, 'tree_sha256': a['tree_sha256'],
                     'tests_tree_sha256': a['tests_tree_sha256']},

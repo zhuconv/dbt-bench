@@ -2,9 +2,9 @@
 
 `spider2__activity001` (Spider2-DBT activity001) uses data under GPL-3.0, so it ships as a separate component with the license text. It is a train task, listed in `release/manifests/train-v2.json`.
 
-- Its archive on Release assets-v2-20261203 is `spider2__activity001--next-v2-5c59e51eb04bf1a5.tar.gz`. It holds the task directory `spider2__activity001/`, the license text `spider2__activity001--GPL-3.0.txt` and the notice `spider2__activity001--NOTICE.txt` at the archive root.
+- Its archive on Release assets-v2.1-20261205 is `spider2__activity001--next-v2-75377d220592c8dc.tar.gz`. It holds the task directory `spider2__activity001/`, the license text `spider2__activity001--GPL-3.0.txt` and the notice `spider2__activity001--NOTICE.txt` at the archive root.
 - The license text is also a Release asset, `spider2__activity001--GPL-3.0.txt`, and it is `GPL-3.0.txt` in this folder.
-- The rest of DBT Bench v2 is not under GPL-3.0: see `LICENSE`, `LICENSES/` and `DATA-NOTICE.md`.
+- The rest of DBT Bench is not under GPL-3.0: see `LICENSE`, `LICENSES/` and `DATA-NOTICE.md`.
 
 ## Notice
 

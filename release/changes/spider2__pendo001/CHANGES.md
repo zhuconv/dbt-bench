@@ -1,6 +1,6 @@
 # Changes in next-v2: spider2__pendo001
 
-Base: original original-5213f86945f67201 (tree 5213f86945f6). change.json sha256 a02a75ce0a36.
+Base: original original-5213f86945f67201 (tree 5213f86945f6). change.json sha256 a02a75ce0a36. v2.1: task version `next-v2-0184aebb73c30522`, archive `spider2__pendo001--next-v2-0184aebb73c30522.tar.gz`; the last section, v2.1, lists what changed since v2.
 
 | change | categories | paths |
 |---|---|---|
@@ -59,10 +59,45 @@ next-v2 verifier port (our review verifier/PORTING.md be9ac327b083; pendo001 pat
 
 Release wording for the clock pin: the aarch64 build of the clock shim is recorded, and the clock-pin notes no longer name build hosts or internal roles. env/clock-pin/README.md (a2db4a78e801 -> 81ea867ea533) is the copy all six clock-pinned tasks now share: line 3 says what the folder is ('An env input of the task's image family') instead of naming its owners, and the build lines record both shims by sha256, x86_64 1c30f416c44c and aarch64 0da2ff4a3b30, each from two byte-equal builds of pinclock.c (d929105419c7) in the pinned gcc image (its arm64 variant for aarch64); no other line changes. env/clock-pin/apptainer-clock-pin.def.in (c7fe65008c39 -> df9929665054) changes only on line 1, which now ends '(ARM64; also works on x86_64).' and no longer names a build host. env/env.json (18132bd6040b -> b5133ffa55ee): "schema" becomes "next-v2-env/1", and its files list gives the two new sha256; the pinned epoch (1725796800), pinclock.c, dbt-wrapper.sh and Dockerfile.clock-pin are unchanged. evidence/shim-aarch64.json is the aarch64 build record: the shim's sha256, the compiler image digest and command, the two builds byte-equal, an AArch64 ELF, and a pin test in which `date` under the shim gave the pinned hour of its test epoch (2026-11-08T12) instead of the real one. Earlier citations now carry the new sha256: env/env.json in C1. No check reads these notes and the shim's code is unchanged, so the verdicts stand. The clock-pin folder is part of the task's image recipe, so the task gets a new env_id; it is re-assembled and piloted.
 
-## Stage full (normalization full-3, LAYOUT 3.2 step 3)
+## Stage full in v2 (normalization full-3, LAYOUT 3.2 step 3)
 
 Task version `next-v2-f4e3d02b99f8ee99`; archive `spider2__pendo001--next-v2-f4e3d02b99f8ee99.tar.gz` (sha256 02a75c6aaead). These paths differ from the env stage:
 
 - `task.toml`: `docker_image = "next-v2-spider-pendo001-2f77054e09eb"`, the environment's id (not set before).
 - `environment/next-v2-image.json`: new; names the environment `next-v2-spider-pendo001-2f77054e09eb` (family `spider-pendo001`), which tools/deploy_task.py maps to the image for each backend.
 - `tests/`: the next-v2 verifier, byte for byte from pilot `pilot-4` (port record sha256 ff2a7f86faf4, verifier `next-v2-verifier-a32771c7829d`): 15 paths, except that `tests/next-v2/task.json` also names the aarch64 environment files (2 files). They come from the aarch64 facts (sha256 3443cfc02567), recorded in the task's aarch64 image under the verifier's rule for a second architecture: Python, site-packages, home and the dbt package trees equal to x86_64's, and the start inventory and every expected output byte for byte the same.
+
+## v2.1
+
+Task version `next-v2-0184aebb73c30522`; archive `spider2__pendo001--next-v2-0184aebb73c30522.tar.gz`. This tree is v2's with the changes below: `task.toml`, `environment/` and every path they do not name are v2's, byte for byte.
+
+| change | categories | paths |
+|---|---|---|
+| v2.1-1 | V2 | `tests/next-v2/task.json` |
+| v2.1-2 | V2 | `tests/next-v2/dbt_bench_verifier/` |
+| v2.1-3 | T1 | `instruction.md` |
+| v2.1-4 | V2 | `tests/next-v2/task.json` |
+
+### v2.1-1 (V2)
+
+`tests/next-v2/task.json`: a column NULL in every row of the reference, whose type no line gives, may have any type.
+
+These columns are NULL in every row of the reference, and the instruction gives them no SQL type, so their declared types only repeated the reference's own choice: an answer whose NULL column had another type, such as the INTEGER that an untyped NULL gets, matched every value and failed only the type check. Any SQL type is accepted now; the values check still requires NULL in every row.
+
+### v2.1-2 (V2)
+
+`tests/next-v2/dbt_bench_verifier/` (verifier 1.1): the rebuild installs the task's dbt packages from the task's own declarations; a relation DuckDB cannot read in full fails as that deliverable; a profile in dbt's home location counts where the task allows it; where a rounding tie exists only when another tie is rounded one way, either neighbour now passes there too, and the values computed from it must follow the answer's choices.
+
+The verifier's rebuild now installs the task's dbt packages from the task's own package declarations and then builds the answer's project with the answer's own files, so an answer that rewrote packages.yml (for example in the hub form of the same packages), ran dbt clean or removed dbt_packages is rebuilt offline instead of failing the rebuild. A deliverable that DuckDB cannot read in full now fails as that deliverable, with DuckDB's error as the reason, instead of ending as a verifier error; its reward stays 0. Where a task allows the dbt profile in dbt's home location, the verifier now finds it there when the project has none. Where a rounding tie exists only when another tie is rounded one way (a nested tie), the verifier now accepts either neighbour there, as at any tie, and the values computed from it must follow the answer's choices; reference files without nested ties are checked exactly as before.
+
+### v2.1-3 (T1)
+
+`instruction.md` (new last paragraph): two sentences state that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered.
+
+Every instruction now says that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered by this: the verifier already required it, and the instructions did not say so.
+
+### v2.1-4 (V2)
+
+`tests/next-v2/task.json`: pendo__guide's last_updated_at, published_at and latest_guide_index are not compared.
+
+No line settles how pendo__guide writes last_updated_at and published_at (text or a timestamp) or where latest_guide_index counts from, so these three columns are no longer compared.

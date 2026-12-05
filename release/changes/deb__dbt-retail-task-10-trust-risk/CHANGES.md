@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-retail-task-10-trust-risk
 
-Base: variant phase3-instruction-5dfb8f31addb301f (tree 958e5aa18dc9). change.json sha256 7e45d037c9c6.
+Base: variant phase3-instruction-5dfb8f31addb301f (tree 958e5aa18dc9). change.json sha256 7e45d037c9c6. v2.1: task version `next-v2-6ca956d59e3d1448`, archive `deb__dbt-retail-task-10-trust-risk--next-v2-6ca956d59e3d1448.tar.gz`; the last section, v2.1, lists what changed since v2.
 
 | change | categories | paths |
 |---|---|---|
@@ -112,7 +112,7 @@ L193's "(use 'NONE' when null)" follows rejection_reason, and a reader can apply
 Verifier port (PORTING.md, template pendo001) from the phase-2 audit check_v4.py and phase 3's project_workflow_v2.py. Expected rows come from the audit's own derivation over the start database; its ten input relations equal the audited capture row for row (audited_raw.json digests). The deliverables cover the three views' interface and values, with policy_v2.json's tolerances and the tie rule on verified_purchase_share. checks.py adds the physical column order and the project and SQL-form rules the instruction states, each citing its line, plus the verifier package's profile rule (L43) and profile_path (L48). Changed from the audit: canonical_empty_groups is not applied, because L382 states NULL. datediff_spelling (L378, portability guideline) and schema.yml version: 2 (unstated) are dropped. int's refs are a subset of the ten staging models (L68 "only"). The oracle fix is C8. 27 cases plus the oracle, all as expected. Every negative names its expected failure (case.json expect_failed). The recorded run was at normal load (run_cases.py rules).
 2026-12-02 (deep review-rules pass, reports/2026-12-02-review-rules-deep.md; decisions.md third and fifth batches; our review): (1) the 37 numeric columns with policy_v2.json's abs 1e-8 (16 in int, 17 in fct, the 4 rpt averages) take native's floor, abs 1e-6 (native compares round(float(x), 6), test_outputs.py L380-381); R1's exception checked on gold (evidence/r1-exception-check.json): no derived cell moves, so none keeps 1e-8; equivalent kpi-averages-6-places. (2) Looseness, kept (our review, option (a)): native's dbt test gate (L217-224) is not ported; negative own-test-fails (expect_failed native). (3) New negatives: latency-elapsed-hours, event-7d-count-zero, kpi-averages-rounded, flag-no-else and rejection-reason-null (review C-1 to C-5), group-keys-none (D-1, T1 C10). 35 cases plus the oracle. The evidence above (port-record and cases-summary) is the 2026-11-25 record of the port before these changes; the record of the changed port is the re-check's new pilot and its run (decisions.md, 2026-12-02 process). A our review check pilot and check runs are in out/review-fixes/deb__dbt-retail-task-10-trust-risk/. Re-recorded on 2026-12-02 from the final re-check (plan 766b2ffb79f2), after every g and x group of the port was done: the pilot is out/recheck/deb__dbt-retail-task-10-trust-risk/pilot-2 (port-record.json 871909826c9e), and the cases summaries are the summary.json of the groups g1, g2, g3, g4, g5, x1, from the lanes that ran them (the oracle in g1; the shared nop group left out): 36 cases, every one as expected at normal load (highest 1-minute load 56.13 on 64 cores). They replace the earlier record named above, which stays at out/verifier-pilot/deb__dbt-retail-task-10-trust-risk/build-2 and out/verifier-pilot/deb__dbt-retail-task-10-trust-risk/cases-3/summary.json.
 
-## Stage full (normalization full-3, LAYOUT 3.2 step 3)
+## Stage full in v2 (normalization full-3, LAYOUT 3.2 step 3)
 
 Task version `next-v2-15871278190ada56`; archive `deb__dbt-retail-task-10-trust-risk--next-v2-15871278190ada56.tar.gz` (sha256 7ae203599b80). These paths differ from the env stage:
 
@@ -121,3 +121,52 @@ Task version `next-v2-15871278190ada56`; archive `deb__dbt-retail-task-10-trust-
 - `environment/files/setup.sh`: new; the start template's one line, `python3 -I -S /opt/dbt-bench/next-v2/start/materialize || exit 1`. Harbor's singularity backend runs it before its server starts; the docker backend does not use it, since the Docker image carries `/app` built.
 - `environment/docker-compose.yaml`: removed (sha256 d1bbec8b9c36). It was the upstream Snowflake-era compose file. Under Harbor 0.25's docker backend it cannot start: its log volumes use `${HOST_VERIFIER_LOGS_PATH}`-style variables that Harbor no longer sets. Its `build:` and `image:` lines would also replace the deployed image. The image sets what the file set (`DB_TYPE=duckdb`, `DUCKDB_PATH` and the Snowflake variables); the re-check ran the image the same way, without compose, and Apptainer ignores compose files.
 - `tests/`: the next-v2 verifier, byte for byte from pilot `pilot-2` (port record sha256 871909826c9e, verifier `next-v2-verifier-a32771c7829d`): 19 paths, except that `tests/next-v2/task.json` also names the aarch64 environment files (none). They come from the aarch64 facts (sha256 9563741e6e33), recorded in the task's aarch64 image under the verifier's rule for a second architecture: Python, site-packages, home and the dbt package trees equal to x86_64's, and the start inventory and every expected output byte for byte the same.
+
+## v2.1
+
+Task version `next-v2-6ca956d59e3d1448`; archive `deb__dbt-retail-task-10-trust-risk--next-v2-6ca956d59e3d1448.tar.gz`. This tree is v2's with the changes below: `task.toml`, `environment/` and every path they do not name are v2's, byte for byte. The 2 expected files under `tests/next-v2/expected/` that they add or replace were made on x86_64; the aarch64 facts in the v2 section above are about v2's files.
+
+| change | categories | paths |
+|---|---|---|
+| v2.1-1 | V2 | `tests/next-v2/dbt_bench_verifier/` |
+| v2.1-2 | T1 | `instruction.md` |
+| v2.1-3 | V2 | `tests/next-v2/checks.py` |
+| v2.1-4 | V2 | `tests/next-v2/expected/fct_review_moderation_risk__review_order_id.jsonl` |
+| v2.1-5 | V2 | `tests/next-v2/expected/int_reviews__enriched__review_order_id.jsonl` |
+| v2.1-6 | V2 | `tests/next-v2/task.json` |
+
+### v2.1-1 (V2)
+
+`tests/next-v2/dbt_bench_verifier/` (verifier 1.1): the rebuild installs the task's dbt packages from the task's own declarations; a relation DuckDB cannot read in full fails as that deliverable; a profile in dbt's home location counts where the task allows it; where a rounding tie exists only when another tie is rounded one way, either neighbour now passes there too, and the values computed from it must follow the answer's choices.
+
+The verifier's rebuild now installs the task's dbt packages from the task's own package declarations and then builds the answer's project with the answer's own files, so an answer that rewrote packages.yml (for example in the hub form of the same packages), ran dbt clean or removed dbt_packages is rebuilt offline instead of failing the rebuild. A deliverable that DuckDB cannot read in full now fails as that deliverable, with DuckDB's error as the reason, instead of ending as a verifier error; its reward stays 0. Where a task allows the dbt profile in dbt's home location, the verifier now finds it there when the project has none. Where a rounding tie exists only when another tie is rounded one way (a nested tie), the verifier now accepts either neighbour there, as at any tie, and the values computed from it must follow the answer's choices; reference files without nested ties are checked exactly as before.
+
+### v2.1-2 (T1)
+
+`instruction.md` (new last paragraph): two sentences state that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered.
+
+Every instruction now says that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered by this: the verifier already required it, and the instructions did not say so.
+
+### v2.1-3 (V2)
+
+`tests/next-v2/checks.py`: the fraud aliases may be made in any select of int_reviews__enriched, and the ranking's first term may be any expression of order_id.
+
+Line 120 names the model the fraud fields map from, not a CTE, so renaming them in the final select is another reading of it; the five columns' values stay compared. Line 108 puts the exact order_id match (order_id present and equal) first in the ranking but names no form for it, so any expression of order_id is accepted as the first term, not only a CASE; the compared values still catch a wrong ranking. A fraud column left unrenamed and a ranking with only two terms still fail.
+
+### v2.1-4 (V2)
+
+`tests/next-v2/expected/fct_review_moderation_risk__review_order_id.jsonl` (new): fct_review_moderation_risk's reference rows with order_id as the review's own order_id.
+
+L117 builds matched_order_id from the line match and the review's order_id, and the reference outputs it as order_id. But the output table (L250) has no matched_order_id column and lists order_id among the review's own columns, beside customer_id, which stays the review's own; L116 also speaks of the review's order_id. Reading order_id as the review's own column is reasonable, and the original tests cannot tell the two apart. No review in the start data carries an order_id, so that reading is NULL where the reference has the matched order: in the two reviews matched through an order line. fct_review_moderation_risk carries int_reviews__enriched's columns unchanged (L328), so this file is the same reading of its order_id.
+
+### v2.1-5 (V2)
+
+`tests/next-v2/expected/int_reviews__enriched__review_order_id.jsonl` (new): int_reviews__enriched's reference rows with order_id as the review's own order_id (NULL in the two line-matched reviews).
+
+L117 builds matched_order_id from the line match and the review's order_id, and the reference outputs it as order_id. But the output table (L250) has no matched_order_id column and lists order_id among the review's own columns, beside customer_id, which stays the review's own; L116 also speaks of the review's order_id. Reading order_id as the review's own column is reasonable, and the original tests cannot tell the two apart. No review in the start data carries an order_id, so that reading is NULL where the reference has the matched order: in the two reviews matched through an order line. This file is that reading.
+
+### v2.1-6 (V2)
+
+`tests/next-v2/task.json`: int_reviews__enriched and fct_review_moderation_risk also accept order_id as the review's own order_id; the matched order passes as before.
+
+int_reviews__enriched and fct_review_moderation_risk now each accept order_id as the matched order (the reference, tried first, passes as before) or as the review's own order_id. An answer that uses the review's own order_id for one of the two reviews and the matched order for the other, or puts the order line id there, is still rejected.

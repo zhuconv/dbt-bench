@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-rfm-customer-segmentation
 
-Base: original original-f7d8749e88132e2f (tree f7d8749e8813). change.json sha256 ea4aa2c7e929.
+Base: original original-f7d8749e88132e2f (tree f7d8749e8813). change.json sha256 ea4aa2c7e929. v2.1: task version `next-v2-c3c5a8f9e2eba9e7`, archive `deb__dbt-rfm-customer-segmentation--next-v2-c3c5a8f9e2eba9e7.tar.gz`; the last section, v2.1, lists what changed since v2.
 
 | change | categories | paths |
 |---|---|---|
@@ -37,7 +37,7 @@ The shipped solution/solve.sh fails the ported verifier against the instruction:
 
 LAYOUT 3.2 step 4 / 4.3 generic change (our review, 2026-12-01: add it to each set as our review does): every next-v2 instruction carries the canonical deps sentence ("The dbt packages this project uses are already installed, and there is no network access.", _tools/deps-sentence.txt). The sentence is added as the last item of the profile setup list (after line 30 of the base instruction); evidence/instruction/e1.json gives the line and the before and after sha256. The instruction never mentioned dbt deps, so no line is replaced. Instruction-only: the verifier does not read instruction.md, and the oracle is unaffected.
 
-## Stage full (normalization full-3, LAYOUT 3.2 step 3)
+## Stage full in v2 (normalization full-3, LAYOUT 3.2 step 3)
 
 Task version `next-v2-aac3229a30a24f91`; archive `deb__dbt-rfm-customer-segmentation--next-v2-aac3229a30a24f91.tar.gz` (sha256 91c73ff9f5a7). These paths differ from the env stage:
 
@@ -46,3 +46,52 @@ Task version `next-v2-aac3229a30a24f91`; archive `deb__dbt-rfm-customer-segmenta
 - `environment/files/setup.sh`: new; the start template's one line, `python3 -I -S /opt/dbt-bench/next-v2/start/materialize || exit 1`. Harbor's singularity backend runs it before its server starts; the docker backend does not use it, since the Docker image carries `/app` built.
 - `environment/docker-compose.yaml`: removed (sha256 47ab28606135). It was the upstream Snowflake-era compose file. Under Harbor 0.25's docker backend it cannot start: its log volumes use `${HOST_VERIFIER_LOGS_PATH}`-style variables that Harbor no longer sets. Its `build:` and `image:` lines would also replace the deployed image. The image sets what the file set (`DB_TYPE=duckdb`, `DUCKDB_PATH` and the Snowflake variables); the re-check ran the image the same way, without compose, and Apptainer ignores compose files.
 - `tests/`: the next-v2 verifier, byte for byte from pilot `pilot` (port record sha256 cd64971c2d62, verifier `next-v2-verifier-a32771c7829d`): 23 paths, except that `tests/next-v2/task.json` also names the aarch64 environment files (none). They come from the aarch64 facts (sha256 5ba57e9acd35), recorded in the task's aarch64 image under the verifier's rule for a second architecture: Python, site-packages, home and the dbt package trees equal to x86_64's, and the start inventory and every expected output byte for byte the same.
+
+## v2.1
+
+Task version `next-v2-c3c5a8f9e2eba9e7`; archive `deb__dbt-rfm-customer-segmentation--next-v2-c3c5a8f9e2eba9e7.tar.gz`. This tree is v2's with the changes below: `task.toml`, `environment/` and every path they do not name are v2's, byte for byte.
+
+| change | categories | paths |
+|---|---|---|
+| v2.1-1 | V2 | `tests/next-v2/dbt_bench_verifier/` |
+| v2.1-2 | T1 | `instruction.md` |
+| v2.1-3 | T1 | `instruction.md` |
+| v2.1-4 | T1 | `instruction.md` |
+| v2.1-5 | V2 | `tests/next-v2/checks.py` |
+| v2.1-6 | V2 | `tests/next-v2/checks.py` |
+
+### v2.1-1 (V2)
+
+`tests/next-v2/dbt_bench_verifier/` (verifier 1.1): the rebuild installs the task's dbt packages from the task's own declarations; a relation DuckDB cannot read in full fails as that deliverable; a profile in dbt's home location counts where the task allows it; where a rounding tie exists only when another tie is rounded one way, either neighbour now passes there too, and the values computed from it must follow the answer's choices.
+
+The verifier's rebuild now installs the task's dbt packages from the task's own package declarations and then builds the answer's project with the answer's own files, so an answer that rewrote packages.yml (for example in the hub form of the same packages), ran dbt clean or removed dbt_packages is rebuilt offline instead of failing the rebuild. A deliverable that DuckDB cannot read in full now fails as that deliverable, with DuckDB's error as the reason, instead of ending as a verifier error; its reward stays 0. Where a task allows the dbt profile in dbt's home location, the verifier now finds it there when the project has none. Where a rounding tie exists only when another tie is rounded one way (a nested tie), the verifier now accepts either neighbour there, as at any tie, and the values computed from it must follow the answer's choices; reference files without nested ties are checked exactly as before.
+
+### v2.1-2 (T1)
+
+`instruction.md` (new last paragraph): two sentences state that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered.
+
+Every instruction now says that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered by this: the verifier already required it, and the instructions did not say so.
+
+### v2.1-3 (T1)
+
+`instruction.md` L70: stg_orders__orders keeps orders of every status and the status filter applies later, in int_rfm_metrics, as the reference and both expected files already do; answers filtering in staging are still rejected, now on a stated rule.
+
+L70 gains one sentence: "`stg_orders__orders` keeps orders of every status: the status filter applies later, in `int_rfm_metrics`." No line said whether the staging model filters by status. The reference keeps every status there and filters in int_rfm_metrics (L74-L75), and both accepted expected files, all 2037 orders or the 740 of the analysis period, keep every status. Filtering in staging keeps 1711 orders, which neither file holds; such answers are still rejected, now on a stated rule. Both period readings stay accepted. No expected file, check or tolerance changes.
+
+### v2.1-4 (T1)
+
+`instruction.md` L84: rfm_scores keeps customer_id, recency_days, frequency and monetary from int_rfm_metrics beside the three scores, as the reference and its expected rows already do; answers without the three metrics are still rejected, now on a stated rule.
+
+L84 gains one sentence: "rfm_scores keeps customer_id, recency_days, frequency and monetary from int_rfm_metrics beside the three scores." No line listed rfm_scores' columns: L84-L89 say only how the scores are assigned. The reference and its expected rows keep the three metrics of int_rfm_metrics beside the scores, for all 213 customers. The columns stay required and typed, and the score check still reads each score's metric there. Answers without them are still rejected, now on a stated rule. No expected file, check or tolerance changes.
+
+### v2.1-5 (V2)
+
+`tests/next-v2/checks.py`: ten line citations now point at the lines they quote (L48, L50, L62, L68, L70, L72, L82, L85, L89, L93, L119); no verdict changes.
+
+Ten instruction-line citations pointed one line above the lines they quote, because the instruction gained a line above them (line 31, that the dbt packages are installed and there is no network access): the model folders are lines 68, 72 and 82, the profile lines 29, 48 and 50, the schema rule line 50, the staging sources lines 62 and 70, the NTILE lines 85 and 89, the customer name line 93 and the no-NULL rule line 119. Only line numbers change: the rules, their checks and every verdict stay the same.
+
+### v2.1-6 (V2)
+
+`tests/next-v2/checks.py`: rfm_scores may name its scores otherwise; the rfm_scores and score propagation checks read the score names it has, and rfm_segments' r_score, f_score and m_score are checked as before.
+
+No line lists rfm_scores' columns: lines 84-89 say only how the scores are assigned, with NTILE(5) and a deterministic tie-break, and lines 97-99 name r_score, f_score and m_score as columns of rfm_segments. An answer whose rfm_scores names its scores otherwise (for example recency_score, frequency_score and monetary_score) and selects them as r_score, f_score and m_score in rfm_segments follows every line, yet failed the two checks that read those names in rfm_scores. The checks now read the score names rfm_scores has, so such an answer passes when its scores are right. rfm_segments' three scores are checked as before (each 1-5, with the NTILE(5) bucket populations of its metric), and so are rfm_scores' NTILE windows; an rfm_segments whose scores differ from those rfm_scores assigns under the same names still fails.

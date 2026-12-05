@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-fraud-detection-model
 
-Base: original original-a1fa65835263f9e3 (tree a1fa65835263). change.json sha256 0498d26c34bd.
+Base: original original-a1fa65835263f9e3 (tree a1fa65835263). change.json sha256 0498d26c34bd. v2.1: task version `next-v2-6d42b2e682e7fada`, archive `deb__dbt-fraud-detection-model--next-v2-6d42b2e682e7fada.tar.gz`; the last section, v2.1, lists what changed since v2.
 
 | change | categories | paths |
 |---|---|---|
@@ -20,7 +20,7 @@ LAYOUT 3.2 step 4 / 4.3 generic change (our review, 2026-12-01: add it to each s
 
 Group-4 negatives for the C flags of our review's review-rules pass (notes/deb__dbt-fraud-detection-model.md; our review, 2026-12-02 08:23Z: add them under group 4, no ruling needed; research/review-rules-deep/rulings-20261202-c.md, message 3). Each is a form native rejects and the port rejects too, which no case exercised: lineless-orders-null-items (total_items without the COALESCE; expect_failed native, deliverables:fraud_flagged_orders: self-test reward 0, native 0.0). The C1 form exists in this data, so the flag's condition holds: 44 orders in main.orders without an order line (a read-only probe of the image's database, research/review-rules-deep/probe/c_probe.py). With TRIM on order_id, as the staging models do (probe/c_probe2.py): 44 orders have no line, 0 only NULL quantities, and 15 more sum to 0, so without the COALESCE total_items is NULL on exactly 44 rows, and with it 0 on 59 (the expected rows). Cases only: the verifier's rules, its other cases and the tree are unchanged; make_cases.py regenerated every existing case byte for byte. One self-test run, not a record (sanity_pilot.sh, one container, on a pilot of this set, image next-v2-deb-base-8d2b889261b3 (x86_64 build)): the oracle 1 (evidence/verifier/c-negatives.json). The cases run as extra groups of the final re-check on the current pilot.
 
-## Stage full (normalization full-3, LAYOUT 3.2 step 3)
+## Stage full in v2 (normalization full-3, LAYOUT 3.2 step 3)
 
 Task version `next-v2-11292ef6b86032d1`; archive `deb__dbt-fraud-detection-model--next-v2-11292ef6b86032d1.tar.gz` (sha256 9607ef53db1b). These paths differ from the env stage:
 
@@ -29,3 +29,73 @@ Task version `next-v2-11292ef6b86032d1`; archive `deb__dbt-fraud-detection-model
 - `environment/files/setup.sh`: new; the start template's one line, `python3 -I -S /opt/dbt-bench/next-v2/start/materialize || exit 1`. Harbor's singularity backend runs it before its server starts; the docker backend does not use it, since the Docker image carries `/app` built.
 - `environment/docker-compose.yaml`: removed (sha256 47ab28606135). It was the upstream Snowflake-era compose file. Under Harbor 0.25's docker backend it cannot start: its log volumes use `${HOST_VERIFIER_LOGS_PATH}`-style variables that Harbor no longer sets. Its `build:` and `image:` lines would also replace the deployed image. The image sets what the file set (`DB_TYPE=duckdb`, `DUCKDB_PATH` and the Snowflake variables); the re-check ran the image the same way, without compose, and Apptainer ignores compose files.
 - `tests/`: the next-v2 verifier, byte for byte from pilot `pilot` (port record sha256 f11f494e4e3c, verifier `next-v2-verifier-a32771c7829d`): 17 paths, except that `tests/next-v2/task.json` also names the aarch64 environment files (none). They come from the aarch64 facts (sha256 9d232f42a76a), recorded in the task's aarch64 image under the verifier's rule for a second architecture: Python, site-packages, home and the dbt package trees equal to x86_64's, and the start inventory and every expected output byte for byte the same.
+
+## v2.1
+
+Task version `next-v2-6d42b2e682e7fada`; archive `deb__dbt-fraud-detection-model--next-v2-6d42b2e682e7fada.tar.gz`. This tree is v2's with the changes below: `task.toml`, `environment/` and every path they do not name are v2's, byte for byte. The expected file under `tests/next-v2/expected/` that they add or replace was made on x86_64; the aarch64 facts in the v2 section above are about v2's files.
+
+| change | categories | paths |
+|---|---|---|
+| v2.1-1 | V2 | `tests/next-v2/dbt_bench_verifier/` |
+| v2.1-2 | T1 | `instruction.md` |
+| v2.1-3 | T1 | `instruction.md` |
+| v2.1-4 | T1 | `instruction.md` |
+| v2.1-5 | T1 | `instruction.md` |
+| v2.1-6 | V2 | `tests/next-v2/checks.py` |
+| v2.1-7 | V2 | `tests/next-v2/expected/fraud_flagged_orders__stored_states.jsonl` |
+| v2.1-8 | V2 | `tests/next-v2/task.json` |
+| v2.1-9 | V2 | `tests/next-v2/task.json` |
+
+### v2.1-1 (V2)
+
+`tests/next-v2/dbt_bench_verifier/` (verifier 1.1): the rebuild installs the task's dbt packages from the task's own declarations; a relation DuckDB cannot read in full fails as that deliverable; a profile in dbt's home location counts where the task allows it; where a rounding tie exists only when another tie is rounded one way, either neighbour now passes there too, and the values computed from it must follow the answer's choices.
+
+The verifier's rebuild now installs the task's dbt packages from the task's own package declarations and then builds the answer's project with the answer's own files, so an answer that rewrote packages.yml (for example in the hub form of the same packages), ran dbt clean or removed dbt_packages is rebuilt offline instead of failing the rebuild. A deliverable that DuckDB cannot read in full now fails as that deliverable, with DuckDB's error as the reason, instead of ending as a verifier error; its reward stays 0. Where a task allows the dbt profile in dbt's home location, the verifier now finds it there when the project has none. Where a rounding tie exists only when another tie is rounded one way (a nested tie), the verifier now accepts either neighbour there, as at any tie, and the values computed from it must follow the answer's choices; reference files without nested ties are checked exactly as before.
+
+### v2.1-2 (T1)
+
+`instruction.md` (new last paragraph): two sentences state that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered.
+
+Every instruction now says that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered by this: the verifier already required it, and the instructions did not say so.
+
+### v2.1-3 (T1)
+
+`instruction.md` L44: one sentence asks to leave the installed dbt packages in place, since the task's tests run dbt without installing them.
+
+These tasks' own tests run dbt without installing packages, so an answer that removes the installed packages, for example with dbt clean, fails them. The instruction now says to leave the installed dbt packages in place.
+
+### v2.1-4 (T1)
+
+`instruction.md` L93: has_chargeback_history is FALSE when the customer has no order with a chargeback, as the reference and its expected rows already hold; answers leaving it NULL are still rejected, now on a stated rule.
+
+L93 gains ", FALSE otherwise": has_chargeback_history is TRUE if the customer has any order with chargeback_flag = TRUE, FALSE otherwise. The line gave only the TRUE case. The reference and its expected rows hold FALSE, never NULL, on the 1141 orders of customers without a chargeback, including the 37 orders whose chargeback flags are all unknown. Answers that leave the flag NULL are still rejected, now on a stated rule; the native tests read NULL as FALSE, so the text now states what the added check holds. No expected file, check or tolerance changes.
+
+### v2.1-5 (T1)
+
+`instruction.md` L92: is_first_order_high_value is FALSE unless the order is the customer's first and grand_total is above 500, as the reference and its expected rows already hold; answers leaving it NULL are still rejected, now on a stated rule.
+
+L92 gains ", FALSE otherwise": is_first_order_high_value is TRUE if this is the customer's first order and grand_total > 500, FALSE otherwise. The line gave only the TRUE case. The reference and its expected rows hold FALSE, never NULL, on the 1928 other orders, including the 6 orders above 500 whose first-order flag is unknown in the source data. Answers that leave the flag NULL there are still rejected, now on a stated rule; the native tests read NULL as FALSE, so the text now states what the added check holds. No expected file, check or tolerance changes.
+
+### v2.1-6 (V2)
+
+`tests/next-v2/checks.py`: three line citations now point at the lines they quote (profile L42-47, window functions L71/L107, ordering L108); no verdict changes.
+
+Three instruction-line citations pointed one line above the lines they quote, because the instruction gained a line in its profile section (line 44, the sentence that the dbt packages are installed and there is no network access): the profile rule now cites lines 42-47, the comment on the velocity-window check lines 71 and 107, and the comment on the ordering check line 108. Only line numbers change: the rules, their checks and every verdict stay the same.
+
+### v2.1-7 (V2)
+
+`tests/next-v2/expected/fraud_flagged_orders__stored_states.jsonl` (new): fraud_flagged_orders' reference rows with billing_state and shipping_state as the address table stores them.
+
+L86 and L87 take each state from the order's billing and shipping address, and no line asks to clean stored values. 126 stored states carry surrounding whitespace ('MA '), so the state as the address table stores it is a reasonable reading too, and the original tests accept it: they strip both states before comparing them. Matching the address ids trimmed stays required: 131 stored address ids carry whitespace that no order's reference has, so a join on the raw ids loses existing addresses. This file is the stored-states reading. No order's two states differ only by whitespace, so is_address_mismatch and the other flags are the same in both readings.
+
+### v2.1-8 (V2)
+
+`tests/next-v2/task.json`: fraud_flagged_orders also accepts the billing and shipping states as the address table stores them, surrounding whitespace kept.
+
+fraud_flagged_orders now accepts billing_state and shipping_state as the address table stores them, surrounding whitespace kept, as well as trimmed (the reference, tried first, passes as before). Both states come from one reading. A join on the raw address ids, which loses the address of 94 orders, is still rejected, and every other column is judged as before.
+
+### v2.1-9 (V2)
+
+`tests/next-v2/task.json`: the rebuild also selects stg_fd_orders, stg_fd_order_lines and stg_fd_addresses by name, so the staging models are built and checked whether or not the mart reads them.
+
+L99-L100 name the staging models stg_fd_orders, stg_fd_order_lines and stg_fd_addresses; no line says the mart must read them. The rebuild built only what fraud_flagged_orders reads, so staging models with the exact names failed the required-model check when the mart read the sources directly. The rebuild now also selects the three models by name: a staging model with its stated name that builds passes whether or not the mart reads it. A project without a model of that name still fails: dbt warns that the name matches no model and builds the rest, and the check finds no model. Where the mart reads the three models, as in the reference, the rebuild builds the same models as before.

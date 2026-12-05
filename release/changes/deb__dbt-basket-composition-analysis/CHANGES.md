@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-basket-composition-analysis
 
-Base: original original-525fd954173a3ae4 (tree 525fd954173a). change.json sha256 4ae5f397a3e3.
+Base: original original-525fd954173a3ae4 (tree 525fd954173a). change.json sha256 4ae5f397a3e3. v2.1: task version `next-v2-b34e7a9b710ffb21`, archive `deb__dbt-basket-composition-analysis--next-v2-b34e7a9b710ffb21.tar.gz`; the last section, v2.1, lists what changed since v2.
 
 | change | categories | paths |
 |---|---|---|
@@ -111,7 +111,7 @@ first_order_pct with no first-time orders (L352): a category with no first-time 
 Verifier port (PORTING.md) from the phase-2 audit validation/deb/dbt-basket-composition-analysis/audit_phase2_v1 (policy.json, check.py, workflow.py, project_workflow.py, derive_expected.py, schemas.json), each file's sha256 checked against contract.yaml code_refs (port.json ported_from). Expected rows: derive.py runs the audit's own derivation over the start database and checks that it reproduces the audit's recorded run row for row, then derives the rows again from the instruction in exact fractions. Gold follows the validated audit (our decision of 2026-12-01), with two gold changes against the original reference, each with its cells and original_reference in this change.json: C4's transition activity (the mean of the from-or-to count over the four categories, a self-transition once; Medium Basket's category_velocity_score 85 -> 65; our decision) and C5's first orders (by order_date, then order_id; three first_order_pct cells and Single Item's velocity 75 -> 85; our review's ruling under decisions.md L13 (1)). The rulings of 2026-12-01 in the text: h1_revenue and h2_revenue 0 for a half without orders (C7), customer_share_pct over the 143 customers with a kept order (C8), composite_score the half-up integer (C9). avg_item_price is the 2-place basket_value over distinct_items (our review's ruling: the literal reading under the tie rule; where it differs from the unrounded quotient the value is exactly halfway, so both pass). price_range has two expected files (our review's ruling): the unrounded largest minus smallest line total, and max_line_value minus min_line_value; they differ in 2 orders by a cent, and the customer and category averages are lawful under both. Deliverables: the six models at their stated paths and schemas with their stated columns (extra columns allowed); keys not NULL; the enumerated labels exact. Types per our review's type ruling: the declared family and scale, not the width. Rounding: round_places 2 on every DECIMAL(p,2) column (the tie rule, C3); no other cell depends on a tie's choice, so no ties.json. checks.py runs each compiled SELECT read-only for the stated row orders (L412, L433, L450). The rebuild runs the models twice (L451), with the project's own profile, and reads the values after the second run. Dropped: echo $DB_TYPE first and the backend check (DB_TYPE is pinned to duckdb), DBT_PROFILES_DIR in the agent's shell (the rebuild uses the project's own profiles.yml), dbt deps before dbt run (C2), unknown outcomes. 53 cases plus the oracle, all as expected: the witness, 11 equivalents and 41 negatives, 12 of them the audit's case proofs (old-*); every negative names its expected failure (case.json expect_failed). The recorded run, cases-1 on build-2 with 6 jobs, was at normal load (run_cases.py rules; max 1-minute load 54.02 on 64 cores).
 2026-12-02 (our review's deep review-rules pass, reports/2026-12-02-review-rules-deep.md 3e55df17eed7; our review's fifth batch of review flags): T1 C11 (L352) states that a category with no first-time orders has first_order_pct 0.00. port.json changes only in its instruction sha256 and its changes text: the tests/ that port_verifier.py writes are byte-identical (check pilot out/review-fixes/deb__dbt-basket-composition-analysis/pilot-1 differs from the re-check pilot only in instruction.md). Four negatives are added: first-order-pct-null (D1), size-category-null (C1), growth-trend-null-at-zero (C2) and customer-orders-1-place (C3), 57 cases in all. Under the 12-02 process their record, and the port's, is the re-check's new pilot and run; the summary above records the 53 earlier cases. Orders unchanged: the two column orders rest on the original text (L152 and L415, 'in exact order') and on native (test_outputs.py L337-344, L1180-1191), the mart's row order on the original L449 (today's L450). Re-recorded on 2026-12-02 from the final re-check (plan 766b2ffb79f2), after every g and x group of the port was done: the pilot is out/recheck/deb__dbt-basket-composition-analysis/pilot-2 (port-record.json 1125d87d96b4), and the cases summaries are the summary.json of the groups g1, g2, g3, g4, g5, from the lanes that ran them (the oracle in g1; the shared nop group left out): 58 cases, every one as expected at normal load (highest 1-minute load 58.76 on 64 cores). They replace the earlier record named above, which stays at out/verifier-pilot/deb__dbt-basket-composition-analysis/build-2 and out/verifier-pilot/deb__dbt-basket-composition-analysis/cases-1/summary.json.
 
-## Stage full (normalization full-3, LAYOUT 3.2 step 3)
+## Stage full in v2 (normalization full-3, LAYOUT 3.2 step 3)
 
 Task version `next-v2-e492e3b5e2f11875`; archive `deb__dbt-basket-composition-analysis--next-v2-e492e3b5e2f11875.tar.gz` (sha256 8ee8632efa51). These paths differ from the env stage:
 
@@ -120,3 +120,59 @@ Task version `next-v2-e492e3b5e2f11875`; archive `deb__dbt-basket-composition-an
 - `environment/files/setup.sh`: new; the start template's one line, `python3 -I -S /opt/dbt-bench/next-v2/start/materialize || exit 1`. Harbor's singularity backend runs it before its server starts; the docker backend does not use it, since the Docker image carries `/app` built.
 - `environment/docker-compose.yaml`: removed (sha256 47ab28606135). It was the upstream Snowflake-era compose file. Under Harbor 0.25's docker backend it cannot start: its log volumes use `${HOST_VERIFIER_LOGS_PATH}`-style variables that Harbor no longer sets. Its `build:` and `image:` lines would also replace the deployed image. The image sets what the file set (`DB_TYPE=duckdb`, `DUCKDB_PATH` and the Snowflake variables); the re-check ran the image the same way, without compose, and Apptainer ignores compose files.
 - `tests/`: the next-v2 verifier, byte for byte from pilot `pilot-2` (port record sha256 1125d87d96b4, verifier `next-v2-verifier-a32771c7829d`): 23 paths, except that `tests/next-v2/task.json` also names the aarch64 environment files (none). They come from the aarch64 facts (sha256 5b8b5392c685), recorded in the task's aarch64 image under the verifier's rule for a second architecture: Python, site-packages, home and the dbt package trees equal to x86_64's, and the start inventory and every expected output byte for byte the same.
+
+## v2.1
+
+Task version `next-v2-b34e7a9b710ffb21`; archive `deb__dbt-basket-composition-analysis--next-v2-b34e7a9b710ffb21.tar.gz`. This tree is v2's with the changes below: `task.toml`, `environment/` and every path they do not name are v2's, byte for byte. The 3 expected files under `tests/next-v2/expected/` that they add or replace were made on x86_64; the aarch64 facts in the v2 section above are about v2's files.
+
+| change | categories | paths |
+|---|---|---|
+| v2.1-1 | V2 | `tests/next-v2/dbt_bench_verifier/` |
+| v2.1-2 | T1 | `instruction.md` |
+| v2.1-3 | V2 | `tests/next-v2/expected/basket_size_analysis__pooled_item_price.jsonl` |
+| v2.1-4 | V2 | `tests/next-v2/expected/int_customer_basket_patterns__empty_counts_null.jsonl` |
+| v2.1-5 | V2 | `tests/next-v2/expected/transition_summary__empty_counts_null.jsonl` |
+| v2.1-6 | V2 | `tests/next-v2/task.json` |
+| v2.1-7 | V2 | `tests/next-v2/task.json` |
+
+### v2.1-1 (V2)
+
+`tests/next-v2/dbt_bench_verifier/` (verifier 1.1): the rebuild installs the task's dbt packages from the task's own declarations; a relation DuckDB cannot read in full fails as that deliverable; a profile in dbt's home location counts where the task allows it; where a rounding tie exists only when another tie is rounded one way, either neighbour now passes there too, and the values computed from it must follow the answer's choices.
+
+The verifier's rebuild now installs the task's dbt packages from the task's own package declarations and then builds the answer's project with the answer's own files, so an answer that rewrote packages.yml (for example in the hub form of the same packages), ran dbt clean or removed dbt_packages is rebuilt offline instead of failing the rebuild. A deliverable that DuckDB cannot read in full now fails as that deliverable, with DuckDB's error as the reason, instead of ending as a verifier error; its reward stays 0. Where a task allows the dbt profile in dbt's home location, the verifier now finds it there when the project has none. Where a rounding tie exists only when another tie is rounded one way (a nested tie), the verifier now accepts either neighbour there, as at any tie, and the values computed from it must follow the answer's choices; reference files without nested ties are checked exactly as before.
+
+### v2.1-2 (T1)
+
+`instruction.md` (new last paragraph): two sentences state that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered.
+
+Every instruction now says that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered by this: the verifier already required it, and the instructions did not say so.
+
+### v2.1-3 (V2)
+
+`tests/next-v2/expected/basket_size_analysis__pooled_item_price.jsonl` (new): basket_size_analysis' reference rows with avg_item_price as the category's revenue over its items.
+
+L166 describes avg_item_price as the "Average price per item across orders in category". The reference averages the orders' own avg_item_price (L98: basket_value / distinct_items). The category's revenue over its items, sum(basket_value) / sum(distinct_items), is another reasonable reading of that line, and the original tests only check that the column exists. This file is that reading; it differs from the reference at 2 places in Medium Basket and Large Basket.
+
+### v2.1-4 (V2)
+
+`tests/next-v2/expected/int_customer_basket_patterns__empty_counts_null.jsonl` (new): int_customer_basket_patterns' reference rows with the empty counts NULL and multi_item_ratio following.
+
+L142-L147 name the counts, but no line says whether a count over none of the customer's orders is 0, as in the reference, or NULL, which a sum of CASE without "else 0" gives; the original tests only check that the columns exist. Empty counts take 0 or NULL, one form for all the counts of a table, and the columns computed from them follow. This file is the NULL form. h1_revenue and h2_revenue stay 0, as L148-L149 state.
+
+### v2.1-5 (V2)
+
+`tests/next-v2/expected/transition_summary__empty_counts_null.jsonl` (new): transition_summary's reference rows with retention_transitions NULL for the category without a same-category transition.
+
+L423 and L431 name retention_transitions, but no line says whether a category with no same-category transition counts 0, as in the reference, or NULL, which a separately aggregated count joined to the categories gives; the original tests do not check it. Empty counts take 0 or NULL, one form per table. This file is the NULL form.
+
+### v2.1-6 (V2)
+
+`tests/next-v2/task.json`: basket_size_analysis also accepts avg_item_price as the category's revenue over its items, sum(basket_value) / sum(distinct_items); the reference passes as before.
+
+basket_size_analysis now accepts avg_item_price as the mean of the orders' avg_item_price (the reference, tried first, passes as before) or as the category's revenue over its items. stg_order_baskets' existing alternative (price_range from the 2-place line columns) changes no basket_size_analysis value, so the two choices need no combined file: basket_size_analysis ends with two files. An answer that mixes the readings across categories, or is a cent off, is still rejected.
+
+### v2.1-7 (V2)
+
+`tests/next-v2/task.json`: int_customer_basket_patterns and transition_summary also accept NULL, instead of 0, for counts over nothing (single_item_orders, multi_item_orders, h1_orders and h2_orders with multi_item_ratio; retention_transitions); the reference passes as before.
+
+int_customer_basket_patterns and transition_summary now accept their empty counts as 0 (the reference, tried first, passes as before) or as NULL, one form for all the counts of the table, with multi_item_ratio following multi_item_orders. An answer that mixes NULL and 0 among the counts, keeps the ratio 0 beside a NULL count, or makes h1_revenue or h2_revenue NULL is still rejected. Each table ends with 2 files, and no other deliverable reads these columns.

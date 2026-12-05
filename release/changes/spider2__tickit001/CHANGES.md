@@ -1,6 +1,6 @@
 # Changes in next-v2: spider2__tickit001
 
-Base: next-v1-archive next-v1-0688c568c564c858 (tree deee9c8ae6b2). change.json sha256 024594ce5db7.
+Base: next-v1-archive next-v1-0688c568c564c858 (tree deee9c8ae6b2). change.json sha256 024594ce5db7. v2.1: task version `next-v2-1dbc14ef90d914c1`, archive `spider2__tickit001--next-v2-1dbc14ef90d914c1.tar.gz`; the last section, v2.1, lists what changed since v2.
 
 | change | categories | paths |
 |---|---|---|
@@ -35,10 +35,31 @@ LAYOUT v1 4.3: dbt packages are installed at build time and the container has no
 
 Verifier budget from the final re-check's floor table (our review research/budget/table-20261202T1359Z.md 24b706878f3c, .json 5760650b74d0), as our review ruled on 2026-12-02 (decisions.md L202, received through our review at 13:03Z). The floors are 3x each side's largest time in any normal-load, one-core run of current code, rounded up to 10 s (L167, L168). The added side's largest is the equivalent case first-days-as-timestamps: 84.8 s in the added verifier in the re-check's g1 (our review's lane, run 20261202T090257Z-228595, pilot-2, one CPU, 1-minute load 39.2, IO pressure full avg10 up to 58.6%), 2.26x its 37.6 s in our review's budget run (IO 2.7%). Its floor, 260 s, is over the 240 s budget. The native side's largest is event-names-rotated, 80.3 s (floor 250 s). Raising the added side to its floor would make the sum 610 s, over the timeout less 10 s (590 s), so the split rule (L165, amended at L167) divides 590 s in proportion to the two maxima: native 290 s and added 300 s (3.61x and 3.54x), each above its floor. Our review, verbatim: "Rule kept as written (our review, on our review's point): those runs are current code, one core and normal load (1-min load up to 60, as the budget runs); IO pressure is not a load criterion and doesn't separate them; parallel evaluations see such contention; a bigger budget costs only a longer wait on a hung verifier, a short one fails a right answer." port.json's budget becomes native_sec 290, added_sec 300; nothing else in it changes. evidence/verifier/budget.json has the ruling, the rules, the table row, both cases' times and both port.json hashes; the re-check's g1 and g2 summaries are in evidence/budget-recheck/. No re-record: no case timed out, and every re-check time is inside both new limits. our review re-assembles with a diff check (budget lines only) and runs one pilot under the new budget (the oracle and the slowest case at one CPU). Old files in out/superseded-evidence/tickit001-budget2-1202/.
 
-## Stage full (normalization full-3, LAYOUT 3.2 step 3)
+## Stage full in v2 (normalization full-3, LAYOUT 3.2 step 3)
 
 Task version `next-v2-cc96d2e8e95f37ed`; archive `spider2__tickit001--next-v2-cc96d2e8e95f37ed.tar.gz` (sha256 27f894d768f8). These paths differ from the env stage:
 
 - `task.toml`: `docker_image = "next-v2-spider-tickit001-0111d0adcfc2"`, the environment's id (was `next-v1-spider-tickit001-ac73c4171724.sif`); 1 measurement-only `[[verifier.collect]]` hook(s) removed (Q3; a measurement run adds its collector at deploy time).
 - `environment/next-v2-image.json`: new; names the environment `next-v2-spider-tickit001-0111d0adcfc2` (family `spider-tickit001`), which tools/deploy_task.py maps to the image for each backend.
 - `tests/`: the next-v2 verifier, byte for byte from pilot `pilot-3` (port record sha256 8a04ca322836, verifier `next-v2-verifier-a32771c7829d`): 17 paths, except that `tests/next-v2/task.json` also names the aarch64 environment files (none). They come from the aarch64 facts (sha256 a8e7124ac014), recorded in the task's aarch64 image under the verifier's rule for a second architecture: Python, site-packages, home and the dbt package trees equal to x86_64's, and the start inventory and every expected output byte for byte the same.
+
+## v2.1
+
+Task version `next-v2-1dbc14ef90d914c1`; archive `spider2__tickit001--next-v2-1dbc14ef90d914c1.tar.gz`. This tree is v2's with the changes below: `task.toml`, `environment/` and every path they do not name are v2's, byte for byte.
+
+| change | categories | paths |
+|---|---|---|
+| v2.1-1 | V2 | `tests/next-v2/dbt_bench_verifier/` |
+| v2.1-2 | T1 | `instruction.md` |
+
+### v2.1-1 (V2)
+
+`tests/next-v2/dbt_bench_verifier/` (verifier 1.1): the rebuild installs the task's dbt packages from the task's own declarations; a relation DuckDB cannot read in full fails as that deliverable; a profile in dbt's home location counts where the task allows it; where a rounding tie exists only when another tie is rounded one way, either neighbour now passes there too, and the values computed from it must follow the answer's choices.
+
+The verifier's rebuild now installs the task's dbt packages from the task's own package declarations and then builds the answer's project with the answer's own files, so an answer that rewrote packages.yml (for example in the hub form of the same packages), ran dbt clean or removed dbt_packages is rebuilt offline instead of failing the rebuild. A deliverable that DuckDB cannot read in full now fails as that deliverable, with DuckDB's error as the reason, instead of ending as a verifier error; its reward stays 0. Where a task allows the dbt profile in dbt's home location, the verifier now finds it there when the project has none. Where a rounding tie exists only when another tie is rounded one way (a nested tie), the verifier now accepts either neighbour there, as at any tie, and the values computed from it must follow the answer's choices; reference files without nested ties are checked exactly as before.
+
+### v2.1-2 (T1)
+
+`instruction.md` (new last paragraph): two sentences state that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered.
+
+Every instruction now says that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered by this: the verifier already required it, and the instructions did not say so.

@@ -9,7 +9,7 @@
       "tasks_without_image": []
     }
   },
-  "description": "The test tasks of DBT Bench v2. Archives are on Release assets-v2-20261203.",
+  "description": "The test tasks of DBT Bench v2.1. Archives are on Release assets-v2.1-20261205.",
   "generated_by": "scripts/build_manifests.py",
   "image_registry": "ghcr.io/zhuconv/dbt-bench-images",
   "inputs": [
@@ -19,7 +19,7 @@
     },
     {
       "path": "release/assets-v2.json",
-      "sha256": "0b44d304a0b832e0038e18bb5c55df23db4e5b6c5fc659292c516f72094a4792"
+      "sha256": "774bdbfb3984532aefe99d95061575fac100068cc9f52a34641dc02a7531d825"
     },
     {
       "path": "release/jobs/job-docker.json",
@@ -55,17 +55,17 @@
   "tasks": [
     {
       "archive": {
-        "bytes": 71828,
+        "bytes": 75447,
         "extract_subdir": "ade__ade-bench-ana-eng003",
-        "filename": "ade__ade-bench-ana-eng003--next-v2-287f3f98530554e8.tar.gz",
-        "sha256": "a103e159ec0c2700207a7a1e77802d1f57b43bec52f861bbc86303723676f5c0",
-        "tests_tree_sha256": "bfb9c00617f42a586223dea8f4872ee959dce3185063b6349edd0eb387fc382e",
-        "tree_sha256": "287f3f98530554e8448df607e6746535ba420534b521236136993b14c0083936",
-        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/ade__ade-bench-ana-eng003--next-v2-287f3f98530554e8.tar.gz"
+        "filename": "ade__ade-bench-ana-eng003--next-v2-cdbf62fe7852bbfa.tar.gz",
+        "sha256": "6d8472314b379249b1e6e813264cb99ddcae56915aa4d6c59680f590609188cb",
+        "tests_tree_sha256": "ca35cbfc8437ade7a832ebe4c63260245693478ff0b1c5050ab5fb47ee390c46",
+        "tree_sha256": "cdbf62fe7852bbfaa3e2f918fcc1fed6c48e6037459b69206470524d11dc89a9",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2.1-20261205/ade__ade-bench-ana-eng003--next-v2-cdbf62fe7852bbfa.tar.gz"
       },
       "changes": {
         "path": "release/changes/ade__ade-bench-ana-eng003/CHANGES.md",
-        "sha256": "5a1dd479caa6dfe5d31cdba8c8a780a31392d603f5e70da38f3e5e180d5981db"
+        "sha256": "38caf09c0cfd43fcbe684f82ceb112bca24b34afb3531c0023556a3a5e6965ba"
       },
       "images": {
         "linux-amd64": {
@@ -101,25 +101,25 @@
         "agent": 600.0,
         "verifier": 300.0
       },
-      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "origin": "DBT Bench v2.1 (Release assets-v2.1-20261205)",
       "source": "ade",
       "split": "test",
       "task_key": "ade__ade-bench-ana-eng003",
-      "task_version": "next-v2-287f3f98530554e8"
+      "task_version": "next-v2-cdbf62fe7852bbfa"
     },
     {
       "archive": {
-        "bytes": 80956,
+        "bytes": 84606,
         "extract_subdir": "ade__ade-bench-ana-eng004",
-        "filename": "ade__ade-bench-ana-eng004--next-v2-a12f73fbdc8fd3a9.tar.gz",
-        "sha256": "09044761536ca9055023de820db34a0d70720fd03423b544a7c62890d531d89a",
-        "tests_tree_sha256": "8f582ded38bbbe33a98fe5a8205ed9b56d84d0aa3a9202f90027c1997d309aac",
-        "tree_sha256": "a12f73fbdc8fd3a9ee51b4b11c710037fdeca3caf1a71776c927ca59080a622b",
-        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/ade__ade-bench-ana-eng004--next-v2-a12f73fbdc8fd3a9.tar.gz"
+        "filename": "ade__ade-bench-ana-eng004--next-v2-fe04f7551e7d47fa.tar.gz",
+        "sha256": "beb22ee2c43b24b02eb9c42e03613416000bb08eb45bfa840218652287f69b98",
+        "tests_tree_sha256": "46f14b15425ca1008ad685977179963842fe21f08fb0371ee2d3c7a16915ed9d",
+        "tree_sha256": "fe04f7551e7d47fa0cfa46f3e7f1c19d82a091e21f135ce0682021bb16dcc361",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2.1-20261205/ade__ade-bench-ana-eng004--next-v2-fe04f7551e7d47fa.tar.gz"
       },
       "changes": {
         "path": "release/changes/ade__ade-bench-ana-eng004/CHANGES.md",
-        "sha256": "696797902c38345d0e29abd3893ac0fdcc971cfe03fae6e587400e25826d8f27"
+        "sha256": "edfe9da3575ca394f87ace20ac3c53c0d1adcc9a81dd9ab702229235ca8e524f"
       },
       "images": {
         "linux-amd64": {
@@ -155,25 +155,25 @@
         "agent": 600.0,
         "verifier": 300.0
       },
-      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "origin": "DBT Bench v2.1 (Release assets-v2.1-20261205)",
       "source": "ade",
       "split": "test",
       "task_key": "ade__ade-bench-ana-eng004",
-      "task_version": "next-v2-a12f73fbdc8fd3a9"
+      "task_version": "next-v2-fe04f7551e7d47fa"
     },
     {
       "archive": {
-        "bytes": 74097,
+        "bytes": 77712,
         "extract_subdir": "ade__ade-bench-ana-eng005",
-        "filename": "ade__ade-bench-ana-eng005--next-v2-d41ca8efabdc64cb.tar.gz",
-        "sha256": "23e5a33277d2f8a0d4ae18119f45170611e06217f9007fd0170f2e0691f08495",
-        "tests_tree_sha256": "0ba979964d30d5cd4beb50c39e854c579ae29a481667e524c5886972cb37aa75",
-        "tree_sha256": "d41ca8efabdc64cbb30cc1e993c87c8d6b266b106cfa4923958175b531bc46a2",
-        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/ade__ade-bench-ana-eng005--next-v2-d41ca8efabdc64cb.tar.gz"
+        "filename": "ade__ade-bench-ana-eng005--next-v2-04cd159775606926.tar.gz",
+        "sha256": "76837f173800c347cada507b72d370e5e06f60a3e9ea6dbb4aa248b95a146eba",
+        "tests_tree_sha256": "28ffc93dae3330b4d3406f4d471f3fceb405315d238949a7f4eb693f9691c698",
+        "tree_sha256": "04cd1597756069266d633eeb8fda85da3e77736ec8ea7849e4a801259b561503",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2.1-20261205/ade__ade-bench-ana-eng005--next-v2-04cd159775606926.tar.gz"
       },
       "changes": {
         "path": "release/changes/ade__ade-bench-ana-eng005/CHANGES.md",
-        "sha256": "7ebde3772a9ffbbcf193b70a77d99a2a72d4223367c00b6f367bda91a74b6863"
+        "sha256": "fcc429250ef37434222b405c47390aa0f6c561ecf6d944d592b1c2845d1676b1"
       },
       "images": {
         "linux-amd64": {
@@ -209,25 +209,25 @@
         "agent": 600.0,
         "verifier": 300.0
       },
-      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "origin": "DBT Bench v2.1 (Release assets-v2.1-20261205)",
       "source": "ade",
       "split": "test",
       "task_key": "ade__ade-bench-ana-eng005",
-      "task_version": "next-v2-d41ca8efabdc64cb"
+      "task_version": "next-v2-04cd159775606926"
     },
     {
       "archive": {
-        "bytes": 87108,
+        "bytes": 90708,
         "extract_subdir": "ade__ade-bench-ana-eng006",
-        "filename": "ade__ade-bench-ana-eng006--next-v2-c6a9f9dd74088693.tar.gz",
-        "sha256": "74539daa00b2cb1ce1d47713bea040ce855ccd2df20dfcc473552a3a63ef75e9",
-        "tests_tree_sha256": "81b1f179fecb51a78bf8081103a840e2d3205b83577a71fa01e8d041e18d53e4",
-        "tree_sha256": "c6a9f9dd74088693fb5cb4bbc46d66ef93bc2e0e35abfd6fe9bf4d3f3ba61656",
-        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/ade__ade-bench-ana-eng006--next-v2-c6a9f9dd74088693.tar.gz"
+        "filename": "ade__ade-bench-ana-eng006--next-v2-7345032ab16ca36a.tar.gz",
+        "sha256": "136199140a86978e9cd083c1da67ed63cfcc4b982194a9cbb6b95978910a277b",
+        "tests_tree_sha256": "41e5e03f8224a7c0cb7ee2ee03f89063bc240fb5eb6f69ad91d9ebff15703317",
+        "tree_sha256": "7345032ab16ca36a3d6363d13fff33ecfd9777a9b335795f8941e896fd28be25",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2.1-20261205/ade__ade-bench-ana-eng006--next-v2-7345032ab16ca36a.tar.gz"
       },
       "changes": {
         "path": "release/changes/ade__ade-bench-ana-eng006/CHANGES.md",
-        "sha256": "3699dc5e899b81961ff090cb8481c08e84c1bcd399803fbc757d2fd6a057a4e5"
+        "sha256": "91ebe6c0e451fd0d98fd66d65310abcbcc70a1cded56076e8481916b34c13f3e"
       },
       "images": {
         "linux-amd64": {
@@ -263,25 +263,25 @@
         "agent": 600.0,
         "verifier": 300.0
       },
-      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "origin": "DBT Bench v2.1 (Release assets-v2.1-20261205)",
       "source": "ade",
       "split": "test",
       "task_key": "ade__ade-bench-ana-eng006",
-      "task_version": "next-v2-c6a9f9dd74088693"
+      "task_version": "next-v2-7345032ab16ca36a"
     },
     {
       "archive": {
-        "bytes": 244805,
+        "bytes": 250375,
         "extract_subdir": "deb__dbt-coupon-effectiveness",
-        "filename": "deb__dbt-coupon-effectiveness--next-v2-e1224e5155d98d09.tar.gz",
-        "sha256": "7f8ee5922cbea9d14087a80d24509ce6d97665395df962d34c6bc5a18f27c58f",
-        "tests_tree_sha256": "ce5e0f2497382826be7cdb8ac429b53b28c09bdd8b4a9912f7e2f0aadc307835",
-        "tree_sha256": "e1224e5155d98d090da4d4474cbc858daf0ecef7ef7fd3f230e1afc08e7598b5",
-        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/deb__dbt-coupon-effectiveness--next-v2-e1224e5155d98d09.tar.gz"
+        "filename": "deb__dbt-coupon-effectiveness--next-v2-0d9a7894c41f7d9f.tar.gz",
+        "sha256": "e599f4a1bcbf4b968be267e6c734716bbfad1237462e7e5b192b139387850fda",
+        "tests_tree_sha256": "c4e3676bb951379460f7a651dc8b9cb540d48b58d9315405f44b7b8ca49f2e92",
+        "tree_sha256": "0d9a7894c41f7d9f56b29ffbe1af8ada6201eac669d5c5fcfcc8c5ded5f9ae1e",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2.1-20261205/deb__dbt-coupon-effectiveness--next-v2-0d9a7894c41f7d9f.tar.gz"
       },
       "changes": {
         "path": "release/changes/deb__dbt-coupon-effectiveness/CHANGES.md",
-        "sha256": "50e8977d5e9a3ebf3d23bd0b52bf22028384bbc367144f07974f11d3a6922f5a"
+        "sha256": "daa96db465730c9991fd5854d8bfdc69e96f92dc03933d991aea53cf2a467a2d"
       },
       "images": {
         "linux-amd64": {
@@ -317,25 +317,25 @@
         "agent": 4000.0,
         "verifier": 3000.0
       },
-      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "origin": "DBT Bench v2.1 (Release assets-v2.1-20261205)",
       "source": "deb",
       "split": "test",
       "task_key": "deb__dbt-coupon-effectiveness",
-      "task_version": "next-v2-e1224e5155d98d09"
+      "task_version": "next-v2-0d9a7894c41f7d9f"
     },
     {
       "archive": {
-        "bytes": 250198,
+        "bytes": 286181,
         "extract_subdir": "deb__dbt-customer-risk-scoring",
-        "filename": "deb__dbt-customer-risk-scoring--next-v2-503dc948ceeb76ec.tar.gz",
-        "sha256": "8f24cf79ba4236913a200295226679a4a4945246f60e6346e3044d81f723979f",
-        "tests_tree_sha256": "87736b7bc0334b494fa5ef0fe93d3903eab7fed932c269c57929964e629091bc",
-        "tree_sha256": "503dc948ceeb76ec989005ceea02d8fb5e0757ed1cc5ad0bb8e99ed897215858",
-        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/deb__dbt-customer-risk-scoring--next-v2-503dc948ceeb76ec.tar.gz"
+        "filename": "deb__dbt-customer-risk-scoring--next-v2-f8b5f7ee480f959a.tar.gz",
+        "sha256": "b5c83714083b1fe0e00825fbef28cf13e084c05a3777740fc23acfacf703f3b5",
+        "tests_tree_sha256": "25ed71986b46db9161856bfac4403d897d174fc0d7031a80414291b3ddb79b1b",
+        "tree_sha256": "f8b5f7ee480f959a4ae255fbf7dc5dde98ac2ef89e8cb0cbf9dab2197f1afb11",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2.1-20261205/deb__dbt-customer-risk-scoring--next-v2-f8b5f7ee480f959a.tar.gz"
       },
       "changes": {
         "path": "release/changes/deb__dbt-customer-risk-scoring/CHANGES.md",
-        "sha256": "edd2424ff6a09230ae5c998e8e327ed49d44686b1d91d2c6212aafa61c567645"
+        "sha256": "e94e8cbbb5734bc06fac7f9072778226cc6c4cc177c2739d169c8cf2dfd43868"
       },
       "images": {
         "linux-amd64": {
@@ -371,25 +371,25 @@
         "agent": 4000.0,
         "verifier": 3000.0
       },
-      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "origin": "DBT Bench v2.1 (Release assets-v2.1-20261205)",
       "source": "deb",
       "split": "test",
       "task_key": "deb__dbt-customer-risk-scoring",
-      "task_version": "next-v2-503dc948ceeb76ec"
+      "task_version": "next-v2-f8b5f7ee480f959a"
     },
     {
       "archive": {
-        "bytes": 303274,
+        "bytes": 306998,
         "extract_subdir": "deb__dbt-fix-email-attribution",
-        "filename": "deb__dbt-fix-email-attribution--next-v2-4e8248fbbf89efb6.tar.gz",
-        "sha256": "0aa5fd2b9defb029da01aea24e3080dde04b4ae52bee310fafa21a70555033a0",
-        "tests_tree_sha256": "cf501505e06731d6388b9ae64a2abf68a83ea871a08912a0110f5f9bfcf03d9e",
-        "tree_sha256": "4e8248fbbf89efb600c10518ca14c158efdeaf95dd3d5086de70e94f3e153d19",
-        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/deb__dbt-fix-email-attribution--next-v2-4e8248fbbf89efb6.tar.gz"
+        "filename": "deb__dbt-fix-email-attribution--next-v2-9e1879d5130dd3e0.tar.gz",
+        "sha256": "0bc3838d7a21d24d71e496aca2eb3be1f314e3f8034a3b9f4d88f87ce89cdff2",
+        "tests_tree_sha256": "e08c8cb493a617b9c5ab6e5342950beb6b8064aac5ecf7e678ce5cb6df22b564",
+        "tree_sha256": "9e1879d5130dd3e051a2015024233b3f4f6ef03f983693ec1c0d5a841bd6ce40",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2.1-20261205/deb__dbt-fix-email-attribution--next-v2-9e1879d5130dd3e0.tar.gz"
       },
       "changes": {
         "path": "release/changes/deb__dbt-fix-email-attribution/CHANGES.md",
-        "sha256": "9a43a3c4abfbe5815e0696489ffb38e054e2aacabcd82c7da1676b04e272cfc0"
+        "sha256": "c44a0783a7fb825491d08b1b9288596943134710566fa9ae3b8951d35590dfca"
       },
       "images": {
         "linux-amd64": {
@@ -425,25 +425,25 @@
         "agent": 4000.0,
         "verifier": 3000.0
       },
-      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "origin": "DBT Bench v2.1 (Release assets-v2.1-20261205)",
       "source": "deb",
       "split": "test",
       "task_key": "deb__dbt-fix-email-attribution",
-      "task_version": "next-v2-4e8248fbbf89efb6"
+      "task_version": "next-v2-9e1879d5130dd3e0"
     },
     {
       "archive": {
-        "bytes": 287086,
+        "bytes": 290438,
         "extract_subdir": "deb__dbt-fix-multi-touch-attribution",
-        "filename": "deb__dbt-fix-multi-touch-attribution--next-v2-557508b80d1e4a34.tar.gz",
-        "sha256": "ca83c31e4af512258df146193d2bba2d5b51e9bf321d5fc678091ea2a4f38eee",
-        "tests_tree_sha256": "1e8a017def4f8334595299bdcc12f963b98edfcde11e775df2256e68eabe5a7c",
-        "tree_sha256": "557508b80d1e4a34ea594b326bfcab22e6110923cc1ece7d2803dbf7e7313c5d",
-        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/deb__dbt-fix-multi-touch-attribution--next-v2-557508b80d1e4a34.tar.gz"
+        "filename": "deb__dbt-fix-multi-touch-attribution--next-v2-37beda7fedd46e58.tar.gz",
+        "sha256": "16e810421a2ddf31a7991caca4c6e1ca917726e128a544d185adcf824beea81e",
+        "tests_tree_sha256": "6bb6534d5bb89f7d72a18413b6541ddee8bbce046b50022abb601c942ffc4e76",
+        "tree_sha256": "37beda7fedd46e58764bb044b4fc47802429a2f1719bfc3d8d3a924e577242a3",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2.1-20261205/deb__dbt-fix-multi-touch-attribution--next-v2-37beda7fedd46e58.tar.gz"
       },
       "changes": {
         "path": "release/changes/deb__dbt-fix-multi-touch-attribution/CHANGES.md",
-        "sha256": "12dacb50d8b0eb5c47df9758110f09093d1cd694c3c09056ef39b1de16dd6c52"
+        "sha256": "02a3a3aabfdaa85629a0790a4e8797621cd057e888af77561c1d024dc85e49c6"
       },
       "images": {
         "linux-amd64": {
@@ -479,25 +479,25 @@
         "agent": 4000.0,
         "verifier": 3000.0
       },
-      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "origin": "DBT Bench v2.1 (Release assets-v2.1-20261205)",
       "source": "deb",
       "split": "test",
       "task_key": "deb__dbt-fix-multi-touch-attribution",
-      "task_version": "next-v2-557508b80d1e4a34"
+      "task_version": "next-v2-37beda7fedd46e58"
     },
     {
       "archive": {
-        "bytes": 231473,
+        "bytes": 236904,
         "extract_subdir": "deb__dbt-fix-paid-search-attribution",
-        "filename": "deb__dbt-fix-paid-search-attribution--next-v2-9b6cea39cc463241.tar.gz",
-        "sha256": "671b3bc7d82c42acd4c0b3c2e9c32457eb222574b7b40b384f0b996bd33a2fbf",
-        "tests_tree_sha256": "c2625d8ae9eec467577d0dc69bde292446086c98a13f3803d6bf8a0a149c84f8",
-        "tree_sha256": "9b6cea39cc46324156af5c447a546460ba934ef998eda7916241a5a80b24965a",
-        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/deb__dbt-fix-paid-search-attribution--next-v2-9b6cea39cc463241.tar.gz"
+        "filename": "deb__dbt-fix-paid-search-attribution--next-v2-07b6be01eae636c1.tar.gz",
+        "sha256": "dee69fd87ab07500284f690ce531bdb200bb902ce4634ee0b6ccdb51807a0311",
+        "tests_tree_sha256": "27352c17dd67bafd704406b564c0ebe9c5c7a2669e2e44014dad109718875fcd",
+        "tree_sha256": "07b6be01eae636c1f425f9af13b92290a75e9f323df7234b32c48606cd1c64d9",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2.1-20261205/deb__dbt-fix-paid-search-attribution--next-v2-07b6be01eae636c1.tar.gz"
       },
       "changes": {
         "path": "release/changes/deb__dbt-fix-paid-search-attribution/CHANGES.md",
-        "sha256": "5efeab4ae178599a2311262feda8a51c10f2cc39dbaa10b30b999929aa751d49"
+        "sha256": "94e99d47f04705178a814c56e623d18c105e41b044e82d4d3293bcf945533d39"
       },
       "images": {
         "linux-amd64": {
@@ -533,25 +533,25 @@
         "agent": 4000.0,
         "verifier": 3000.0
       },
-      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "origin": "DBT Bench v2.1 (Release assets-v2.1-20261205)",
       "source": "deb",
       "split": "test",
       "task_key": "deb__dbt-fix-paid-search-attribution",
-      "task_version": "next-v2-9b6cea39cc463241"
+      "task_version": "next-v2-07b6be01eae636c1"
     },
     {
       "archive": {
-        "bytes": 346707,
+        "bytes": 351061,
         "extract_subdir": "deb__dbt-inventory-analysis",
-        "filename": "deb__dbt-inventory-analysis--next-v2-d4751db03fae78db.tar.gz",
-        "sha256": "bea86005ed84bcbdde14b873c1e218df291fc93ed21acc48e6d32c6d65fbaf01",
-        "tests_tree_sha256": "9e96e3e9ed2a994b2f9ab880779b9fb976a86a860019dbc908f7afcde8093625",
-        "tree_sha256": "d4751db03fae78db13e0e3f24874830d8157edb3f4e1d40363bc01a8bc5724a6",
-        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/deb__dbt-inventory-analysis--next-v2-d4751db03fae78db.tar.gz"
+        "filename": "deb__dbt-inventory-analysis--next-v2-d791a60f332e91d0.tar.gz",
+        "sha256": "4ac4405fa3b3bb4286b6a2fe5da77bb51add5ef947b83903913f06aad143d888",
+        "tests_tree_sha256": "23db7d6e2f8f18b33783b15b6bf17aaa480b0291379cff9c7bc9414a573f259e",
+        "tree_sha256": "d791a60f332e91d003fc820e67fa620bc4ac1d79e108f21e1a48174fe824abec",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2.1-20261205/deb__dbt-inventory-analysis--next-v2-d791a60f332e91d0.tar.gz"
       },
       "changes": {
         "path": "release/changes/deb__dbt-inventory-analysis/CHANGES.md",
-        "sha256": "d6bfc19960ca8d38192f1c0bf16b83aa9ea246da583a7ea4434984c1982b66db"
+        "sha256": "aad7400cc4a8a6183e06e135881bf39042a7f11cb8a16d421ac656c19695b232"
       },
       "images": {
         "linux-amd64": {
@@ -587,25 +587,25 @@
         "agent": 4000.0,
         "verifier": 3000.0
       },
-      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "origin": "DBT Bench v2.1 (Release assets-v2.1-20261205)",
       "source": "deb",
       "split": "test",
       "task_key": "deb__dbt-inventory-analysis",
-      "task_version": "next-v2-d4751db03fae78db"
+      "task_version": "next-v2-d791a60f332e91d0"
     },
     {
       "archive": {
-        "bytes": 608477,
+        "bytes": 611634,
         "extract_subdir": "deb__dbt-order-reconciliation",
-        "filename": "deb__dbt-order-reconciliation--next-v2-41d180900257ef73.tar.gz",
-        "sha256": "a7ba55b4a46d30cf3b4ff7cee8f295d52f2e1aaa680ee796a6b93ebd52ca92da",
-        "tests_tree_sha256": "e2b9508dedea54604288845c1dd3cf4e6564b5c08154c2feba5780d045366d20",
-        "tree_sha256": "41d180900257ef73b3e44744906824400a639734d4e1706b25df5f18eb2a2067",
-        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/deb__dbt-order-reconciliation--next-v2-41d180900257ef73.tar.gz"
+        "filename": "deb__dbt-order-reconciliation--next-v2-1da550442af18fc3.tar.gz",
+        "sha256": "a77c4c5636919ffa5500a7c0216d27a65a29001b5202f084f250462c590139bf",
+        "tests_tree_sha256": "00a9514aed68e850f333132cca18fe46ce313c63f6b7ce49d541d4b233b97d4b",
+        "tree_sha256": "1da550442af18fc348c081a279c04396adae22d1aa72ceef0180bbf121c73540",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2.1-20261205/deb__dbt-order-reconciliation--next-v2-1da550442af18fc3.tar.gz"
       },
       "changes": {
         "path": "release/changes/deb__dbt-order-reconciliation/CHANGES.md",
-        "sha256": "dfdb266d3af4d5174cdb457c159197172f30e950ac3109f3662f0377e0b916bb"
+        "sha256": "1629534d6ca5805a4927d35ce38cd68f45a919253bcd12b0bc3659990118d874"
       },
       "images": {
         "linux-amd64": {
@@ -641,25 +641,25 @@
         "agent": 4000.0,
         "verifier": 3000.0
       },
-      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "origin": "DBT Bench v2.1 (Release assets-v2.1-20261205)",
       "source": "deb",
       "split": "test",
       "task_key": "deb__dbt-order-reconciliation",
-      "task_version": "next-v2-41d180900257ef73"
+      "task_version": "next-v2-1da550442af18fc3"
     },
     {
       "archive": {
-        "bytes": 507379,
+        "bytes": 800404,
         "extract_subdir": "deb__dbt-sales-funnel-analysis",
-        "filename": "deb__dbt-sales-funnel-analysis--next-v2-ecc6c85513423a15.tar.gz",
-        "sha256": "3897f486c91b7de4a0a3e24a238eaa9cbe58dcae07f1369f16815b619749d624",
-        "tests_tree_sha256": "e42e922e3e384df8082ed78d057d54342e2c6a580d054903356c84cfff6d7087",
-        "tree_sha256": "ecc6c85513423a155e1c4ad14355ab4a3861cb17b8faebcbf88d0bac0eda9d83",
-        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/deb__dbt-sales-funnel-analysis--next-v2-ecc6c85513423a15.tar.gz"
+        "filename": "deb__dbt-sales-funnel-analysis--next-v2-1d4ea59b7fcd9c57.tar.gz",
+        "sha256": "6da6969b6a12f7acbe0e94694cb4d9c599afa5d0fa2ed3ca6a9a7e022c90d205",
+        "tests_tree_sha256": "9c5cf9132c62202616896e8bc1b5c786625a2970dc134ffa14a2291fe235abd1",
+        "tree_sha256": "1d4ea59b7fcd9c57f041d9914ef358e7594432bc14d3af1241e90d4ac5fcf3e1",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2.1-20261205/deb__dbt-sales-funnel-analysis--next-v2-1d4ea59b7fcd9c57.tar.gz"
       },
       "changes": {
         "path": "release/changes/deb__dbt-sales-funnel-analysis/CHANGES.md",
-        "sha256": "0167093c9d16789c416edae5130e8f9b3494cec42536f2f7f28472d2f9633e39"
+        "sha256": "b2e0ee5c0452e2cf76581ddb6c4d14d5d0bd043e644b49095c418bad66ed7f8a"
       },
       "images": {
         "linux-amd64": {
@@ -695,25 +695,25 @@
         "agent": 4000.0,
         "verifier": 3000.0
       },
-      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "origin": "DBT Bench v2.1 (Release assets-v2.1-20261205)",
       "source": "deb",
       "split": "test",
       "task_key": "deb__dbt-sales-funnel-analysis",
-      "task_version": "next-v2-ecc6c85513423a15"
+      "task_version": "next-v2-1d4ea59b7fcd9c57"
     },
     {
       "archive": {
-        "bytes": 342820,
+        "bytes": 346518,
         "extract_subdir": "deb__dbt-supplier-payment-optimization",
-        "filename": "deb__dbt-supplier-payment-optimization--next-v2-22c181d8514cc3ab.tar.gz",
-        "sha256": "c9b6efcc0b037ea482504bd15852c12685871cfe4ada7f764bfa5bba4968d5a3",
-        "tests_tree_sha256": "b93b5c5d24320fb7bd2a04ef60439fbd76202ad852664c4dff8d49e0ed70b268",
-        "tree_sha256": "22c181d8514cc3abdd91b7a5902187164d64a148b23c67e576b9f5f071f71b03",
-        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/deb__dbt-supplier-payment-optimization--next-v2-22c181d8514cc3ab.tar.gz"
+        "filename": "deb__dbt-supplier-payment-optimization--next-v2-31cd88e65e0d1207.tar.gz",
+        "sha256": "b4be3487f1a38db457521b4a9ac84d7cdf3188cb07b413a3bcb4e0af23aa2633",
+        "tests_tree_sha256": "c0df82ac82a860f310f29f92863491ebaa318b6fb3242925c88a36bfb2cb1939",
+        "tree_sha256": "31cd88e65e0d12076914336ea47f089165456b7da4658954296bfd931624d188",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2.1-20261205/deb__dbt-supplier-payment-optimization--next-v2-31cd88e65e0d1207.tar.gz"
       },
       "changes": {
         "path": "release/changes/deb__dbt-supplier-payment-optimization/CHANGES.md",
-        "sha256": "60e55aaafbef5054ae87a7be1ad9372b80d5a6be6f3deb6885e7b1eca6de32c8"
+        "sha256": "d630f47335320cfee6da8e4c2c0c592cf00e5ccaa6ed22de075135f0a5a5d2bf"
       },
       "images": {
         "linux-amd64": {
@@ -749,25 +749,25 @@
         "agent": 4000.0,
         "verifier": 3000.0
       },
-      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "origin": "DBT Bench v2.1 (Release assets-v2.1-20261205)",
       "source": "deb",
       "split": "test",
       "task_key": "deb__dbt-supplier-payment-optimization",
-      "task_version": "next-v2-22c181d8514cc3ab"
+      "task_version": "next-v2-31cd88e65e0d1207"
     },
     {
       "archive": {
-        "bytes": 422383,
+        "bytes": 578122,
         "extract_subdir": "deb__dbt-three-way-matching",
-        "filename": "deb__dbt-three-way-matching--next-v2-d53a0f36a1667e2d.tar.gz",
-        "sha256": "325ebcf695c1c95109b6a0da5e0650174ecac60fc9c1149ac4a9b4571ccbf4be",
-        "tests_tree_sha256": "bae26a89c30775c0e1b3a90d5d9b77b7d1895ad0c121ac1bf802c7d83a98b992",
-        "tree_sha256": "d53a0f36a1667e2df234f10569e4d5f3abea1fc3311c18a44d7b94e89d95a8df",
-        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/deb__dbt-three-way-matching--next-v2-d53a0f36a1667e2d.tar.gz"
+        "filename": "deb__dbt-three-way-matching--next-v2-644e827134dac0a6.tar.gz",
+        "sha256": "ae05498b423a23846460927a7e0c755ccbeb43d28ac33cf6487dff6febed811e",
+        "tests_tree_sha256": "1a8e99e5fec2007dcc972e2d530a046bdfb1c33339f70fff4aeafe48a2fe048c",
+        "tree_sha256": "644e827134dac0a6eb5b4cf71d78552685c170229d67cb3a135b97c517591565",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2.1-20261205/deb__dbt-three-way-matching--next-v2-644e827134dac0a6.tar.gz"
       },
       "changes": {
         "path": "release/changes/deb__dbt-three-way-matching/CHANGES.md",
-        "sha256": "613800bd35201da9569e16fd0e9f6fd103ea1313fa78c279fa2885552d44eeb1"
+        "sha256": "75ed3cb8abb0802c9504b9330c1961ba0e77ba29e2186009c41c4c75f2a1da60"
       },
       "images": {
         "linux-amd64": {
@@ -803,25 +803,25 @@
         "agent": 4000.0,
         "verifier": 3000.0
       },
-      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "origin": "DBT Bench v2.1 (Release assets-v2.1-20261205)",
       "source": "deb",
       "split": "test",
       "task_key": "deb__dbt-three-way-matching",
-      "task_version": "next-v2-d53a0f36a1667e2d"
+      "task_version": "next-v2-644e827134dac0a6"
     },
     {
       "archive": {
-        "bytes": 1905781,
+        "bytes": 1925126,
         "extract_subdir": "spider2__hubspot001",
-        "filename": "spider2__hubspot001--next-v2-72a6e41411662621.tar.gz",
-        "sha256": "afc67b0c34673f4a0139bdd72de05201fdac64a0fb9473d75361675e58948a5c",
-        "tests_tree_sha256": "0194050ef620631cea61545187f1ce7aef6848764cb4eb3dcfc646cd53c03fb0",
-        "tree_sha256": "72a6e414116626217bf94f06d8e3e9da755a2423f55da1e91520e6fbe0b3c999",
-        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/spider2__hubspot001--next-v2-72a6e41411662621.tar.gz"
+        "filename": "spider2__hubspot001--next-v2-769fe09680d950ef.tar.gz",
+        "sha256": "924596447467facb4e33ea5597d3f4d69695342ea4bb59e89b57594dd91ec10d",
+        "tests_tree_sha256": "a8454343bf8a6b88c29cc82f73b91deb83e7e31b8cd514e8772f25f080d1a26b",
+        "tree_sha256": "769fe09680d950ef703a40fd011bfa54d9d4e6e156b9f1224974e638f30aaeee",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2.1-20261205/spider2__hubspot001--next-v2-769fe09680d950ef.tar.gz"
       },
       "changes": {
         "path": "release/changes/spider2__hubspot001/CHANGES.md",
-        "sha256": "489ab577f502af98a8e8a01f930da9236b2be2c478d8364ea4606e7f19a7b7e7"
+        "sha256": "7aec320996ebab85df007fa43627876b094aab34fcf81a4838d6e9228c1a1a83"
       },
       "images": {
         "linux-amd64": {
@@ -857,25 +857,25 @@
         "agent": 1800.0,
         "verifier": 600.0
       },
-      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "origin": "DBT Bench v2.1 (Release assets-v2.1-20261205)",
       "source": "spider2",
       "split": "test",
       "task_key": "spider2__hubspot001",
-      "task_version": "next-v2-72a6e41411662621"
+      "task_version": "next-v2-769fe09680d950ef"
     },
     {
       "archive": {
-        "bytes": 13717935,
+        "bytes": 13721592,
         "extract_subdir": "spider2__marketo001",
-        "filename": "spider2__marketo001--next-v2-1ce1f4f2aea25834.tar.gz",
-        "sha256": "34aa34616b8b4f2fc6dceeb93d48b09a65352dd1dcb086efa19d565352b42fdd",
-        "tests_tree_sha256": "01d56ea93737046f2a5745b9b7563f716c426a9a116af5d2f21e230db9b08dd8",
-        "tree_sha256": "1ce1f4f2aea2583473552c37894a616e3f2e442da87eb4d317dd9e3e658afeb0",
-        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/spider2__marketo001--next-v2-1ce1f4f2aea25834.tar.gz"
+        "filename": "spider2__marketo001--next-v2-0081cc867ec33b9b.tar.gz",
+        "sha256": "db43eb0ae78ac8439de151173a265d99f3c98958f6569c3d0b59dc3864dbdcb9",
+        "tests_tree_sha256": "0f576ad4dbb0f87c8b04c4ce2cbb8bca462cf3067e33034515e33c027241a356",
+        "tree_sha256": "0081cc867ec33b9b8aca108cf4c4c89d04230c9db0683976ac9d6b2ce1e38745",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2.1-20261205/spider2__marketo001--next-v2-0081cc867ec33b9b.tar.gz"
       },
       "changes": {
         "path": "release/changes/spider2__marketo001/CHANGES.md",
-        "sha256": "d4a637c74e7dd4bb5dc0b1c46f5139f0e901d2d3e601e6eaf5be0f99a1125fa7"
+        "sha256": "cf2594127782d12ddd18e4f2a09331abc62fad4387db012160c20622fe4e20ff"
       },
       "images": {
         "linux-amd64": {
@@ -911,25 +911,25 @@
         "agent": 1800.0,
         "verifier": 600.0
       },
-      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "origin": "DBT Bench v2.1 (Release assets-v2.1-20261205)",
       "source": "spider2",
       "split": "test",
       "task_key": "spider2__marketo001",
-      "task_version": "next-v2-1ce1f4f2aea25834"
+      "task_version": "next-v2-0081cc867ec33b9b"
     },
     {
       "archive": {
-        "bytes": 1021810,
+        "bytes": 1025640,
         "extract_subdir": "spider2__qualtrics001",
-        "filename": "spider2__qualtrics001--next-v2-f53427d3ad8a976f.tar.gz",
-        "sha256": "0a5a5e669dd56b0f419e3822e5f7e168fc4866ad90dadef475869ab523eb0cd0",
-        "tests_tree_sha256": "ba4518803ce67fb96f587f82303f038a21d7b1f196e4695a6e1688eb3cddfdf4",
-        "tree_sha256": "f53427d3ad8a976fece8dca44230906b09001fdd411b11a4f71c6af5b0aaa7e2",
-        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/spider2__qualtrics001--next-v2-f53427d3ad8a976f.tar.gz"
+        "filename": "spider2__qualtrics001--next-v2-a608ef00a8fdcce8.tar.gz",
+        "sha256": "64f9c9c53828c04a80e6edcb1640df4b11d873162da64836dfca0630ef2d02f7",
+        "tests_tree_sha256": "9f9f26b50c76101a9f811afcb5be3a56dbc7fb661dec2a78a4c5d57232c15a00",
+        "tree_sha256": "a608ef00a8fdcce87ff1b958ae8e0fb8ba1927be277310c125661146b56e34e8",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2.1-20261205/spider2__qualtrics001--next-v2-a608ef00a8fdcce8.tar.gz"
       },
       "changes": {
         "path": "release/changes/spider2__qualtrics001/CHANGES.md",
-        "sha256": "c6d2df07eb336bdc71c7f53bd3dd390d0ce5a05f727a8a70f82aa0f21a5eeb47"
+        "sha256": "724cbe74454c617bdbc28921e6192b1e5eb159fd420c606850020d30cde999d9"
       },
       "images": {
         "linux-amd64": {
@@ -965,25 +965,25 @@
         "agent": 1800.0,
         "verifier": 600.0
       },
-      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "origin": "DBT Bench v2.1 (Release assets-v2.1-20261205)",
       "source": "spider2",
       "split": "test",
       "task_key": "spider2__qualtrics001",
-      "task_version": "next-v2-f53427d3ad8a976f"
+      "task_version": "next-v2-a608ef00a8fdcce8"
     },
     {
       "archive": {
-        "bytes": 981047,
+        "bytes": 985222,
         "extract_subdir": "spider2__recharge001",
-        "filename": "spider2__recharge001--next-v2-be74deaf38fb1187.tar.gz",
-        "sha256": "f69228e1a23b6d156ec3d74afba90a3cc966230fa89b261db979f6a08a29d8e1",
-        "tests_tree_sha256": "6be5e9e321e0a930a7d1ac7409b4efc3e908006f925d22212d97dc888bb3a891",
-        "tree_sha256": "be74deaf38fb1187a28e09e6361f37f6693669ca825b76b03dbaa663ad8321ba",
-        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/spider2__recharge001--next-v2-be74deaf38fb1187.tar.gz"
+        "filename": "spider2__recharge001--next-v2-a47fdf3968c17c74.tar.gz",
+        "sha256": "b179b5fb1d3ae624a2d783dc179e772cf4b25a0ae7414926c0893dbfa2590f9d",
+        "tests_tree_sha256": "976422e9520e4d25f2db15079663d6d2f620b119098233f44ff3a83e052836d7",
+        "tree_sha256": "a47fdf3968c17c74a1582a39d7898fddaebebf0811b44aa87bbf8b58eb5da2fd",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2.1-20261205/spider2__recharge001--next-v2-a47fdf3968c17c74.tar.gz"
       },
       "changes": {
         "path": "release/changes/spider2__recharge001/CHANGES.md",
-        "sha256": "b0db41f13d33f9bd970ce386167cd3899aa9d42d42f014665bbe1e624b724fd9"
+        "sha256": "ecb9fd2ff1169a96f03394a1798903f57ec3ddc189e5c2f6ddb5a375473b32ab"
       },
       "images": {
         "linux-amd64": {
@@ -1019,25 +1019,25 @@
         "agent": 1800.0,
         "verifier": 600.0
       },
-      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "origin": "DBT Bench v2.1 (Release assets-v2.1-20261205)",
       "source": "spider2",
       "split": "test",
       "task_key": "spider2__recharge001",
-      "task_version": "next-v2-be74deaf38fb1187"
+      "task_version": "next-v2-a47fdf3968c17c74"
     },
     {
       "archive": {
-        "bytes": 1017628,
+        "bytes": 1021938,
         "extract_subdir": "spider2__recharge002",
-        "filename": "spider2__recharge002--next-v2-0137349b0d581741.tar.gz",
-        "sha256": "fe38c137e6f6277032610e2d98123191f91e4baac101bdbceb7df3c485d0661b",
-        "tests_tree_sha256": "378516bd000d844e6adbc87a6ca1b849f91ed7a37722a8f4ffe3628c5629d29b",
-        "tree_sha256": "0137349b0d58174174a55f2171139f3643eaf348a0b3f0553d59fdc15c555038",
-        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/spider2__recharge002--next-v2-0137349b0d581741.tar.gz"
+        "filename": "spider2__recharge002--next-v2-a6dee2e9293f8b5f.tar.gz",
+        "sha256": "4fc84011b008702f3a71186a00a7feacfa0db9791294086d18e076fca9c12a35",
+        "tests_tree_sha256": "2f1ce59f335ca95480a9b24dfad1f07247d7d5e8b819e3aa57bcc2b6cab24bf1",
+        "tree_sha256": "a6dee2e9293f8b5fad17390c7101f32c68ce8cbbcbe5c52b94af1f02525c6898",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2.1-20261205/spider2__recharge002--next-v2-a6dee2e9293f8b5f.tar.gz"
       },
       "changes": {
         "path": "release/changes/spider2__recharge002/CHANGES.md",
-        "sha256": "9f7d8d21345f362d769d155b1280dc67daa1741d00ba95ef505ef1d9a147223f"
+        "sha256": "b64801982812f339ad952e5873fc3cddb386418cd229ed6d070f2329ed13ccad"
       },
       "images": {
         "linux-amd64": {
@@ -1073,25 +1073,25 @@
         "agent": 1800.0,
         "verifier": 600.0
       },
-      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "origin": "DBT Bench v2.1 (Release assets-v2.1-20261205)",
       "source": "spider2",
       "split": "test",
       "task_key": "spider2__recharge002",
-      "task_version": "next-v2-0137349b0d581741"
+      "task_version": "next-v2-a6dee2e9293f8b5f"
     },
     {
       "archive": {
-        "bytes": 1456544,
+        "bytes": 1460706,
         "extract_subdir": "spider2__shopify002",
-        "filename": "spider2__shopify002--next-v2-2855ed753850dfdd.tar.gz",
-        "sha256": "6315f7e27c2624ed151b70d9fea6732a9dedb82fee38faeb6cf41da46171f997",
-        "tests_tree_sha256": "947179a7d7418cca63cb9530c7f308a7495f1ba6f43413e3972c9c72d14b1df1",
-        "tree_sha256": "2855ed753850dfdd7035d85ea21ff0abb7e31648638aa8966d0bb027bfbfbb0a",
-        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/spider2__shopify002--next-v2-2855ed753850dfdd.tar.gz"
+        "filename": "spider2__shopify002--next-v2-ca0c11b73b7ce4ac.tar.gz",
+        "sha256": "1fd2f57a36d66703d9b233b6724dde6b2e22677f5db000964e703814885d69d7",
+        "tests_tree_sha256": "8f4fe8419462acc5285ebd9cd0adc71e31e0b73e0b8ec165057e65bc9d90148a",
+        "tree_sha256": "ca0c11b73b7ce4ac2889eb7f4f9a83bb19aaef7dcc0171ac8be67c7d09274a03",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2.1-20261205/spider2__shopify002--next-v2-ca0c11b73b7ce4ac.tar.gz"
       },
       "changes": {
         "path": "release/changes/spider2__shopify002/CHANGES.md",
-        "sha256": "a7952f282eeaba0b00d638c693e36ed0ae4f96925d605532c4927f36760db698"
+        "sha256": "a7f9105331dd397e32bc54f3ac85c2ce0b2479db796c0ff27beb79ea19dea139"
       },
       "images": {
         "linux-amd64": {
@@ -1127,25 +1127,25 @@
         "agent": 1800.0,
         "verifier": 600.0
       },
-      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "origin": "DBT Bench v2.1 (Release assets-v2.1-20261205)",
       "source": "spider2",
       "split": "test",
       "task_key": "spider2__shopify002",
-      "task_version": "next-v2-2855ed753850dfdd"
+      "task_version": "next-v2-ca0c11b73b7ce4ac"
     },
     {
       "archive": {
-        "bytes": 499496,
+        "bytes": 503139,
         "extract_subdir": "spider2__shopify_holistic_reporting001",
-        "filename": "spider2__shopify_holistic_reporting001--next-v2-5cd7249e41db9cee.tar.gz",
-        "sha256": "e2f02ed14f36f0b242c64085cb06f15ab7ee0886726a838ede5a4e7456740c22",
-        "tests_tree_sha256": "2c358c9a93dc72ffb172231201968e4778ce8535c6cb8e5b104afb0c1bede6e5",
-        "tree_sha256": "5cd7249e41db9ceeff2440081004cd9295ed5c7dd9a0fdb9085dfc2a22dbff99",
-        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/spider2__shopify_holistic_reporting001--next-v2-5cd7249e41db9cee.tar.gz"
+        "filename": "spider2__shopify_holistic_reporting001--next-v2-ce0e2278544d0e4b.tar.gz",
+        "sha256": "2ef896279177d9973ed858c9cfaa64388f30eedf4ca51583ff3db119febcf42d",
+        "tests_tree_sha256": "3c79aa0da64f11de46a464acc00da2078d4a85ed5b6c74774ce9b78768c02fd1",
+        "tree_sha256": "ce0e2278544d0e4b777edc79b8d844623f028ecfa51bd80b4ecef95e3da4b657",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2.1-20261205/spider2__shopify_holistic_reporting001--next-v2-ce0e2278544d0e4b.tar.gz"
       },
       "changes": {
         "path": "release/changes/spider2__shopify_holistic_reporting001/CHANGES.md",
-        "sha256": "39f2f1edad95b7eb3faf0a42a7f4162f64ddd46c7b647377bde314f12d8238b0"
+        "sha256": "c1ee4574dcf63bd706fb9432a25bd04e75021aded6a36416beb31e3e59d2003b"
       },
       "images": {
         "linux-amd64": {
@@ -1181,25 +1181,25 @@
         "agent": 1800.0,
         "verifier": 600.0
       },
-      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "origin": "DBT Bench v2.1 (Release assets-v2.1-20261205)",
       "source": "spider2",
       "split": "test",
       "task_key": "spider2__shopify_holistic_reporting001",
-      "task_version": "next-v2-5cd7249e41db9cee"
+      "task_version": "next-v2-ce0e2278544d0e4b"
     },
     {
       "archive": {
-        "bytes": 5676548,
+        "bytes": 5685176,
         "extract_subdir": "spider2__social_media001",
-        "filename": "spider2__social_media001--next-v2-ec66976be5ed0459.tar.gz",
-        "sha256": "e1910ef909ba02df74978d89c4046d54b1a914c7ea64b5e93c576d9877dd4b85",
-        "tests_tree_sha256": "3d898bff4fa2928d25ee457275c1660f06abe32e3835d1d013953e09e2adf6d2",
-        "tree_sha256": "ec66976be5ed045971934a516696907f95f9da1dbfd851ec125b508c63c009f8",
-        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/spider2__social_media001--next-v2-ec66976be5ed0459.tar.gz"
+        "filename": "spider2__social_media001--next-v2-e195b40800f9cd61.tar.gz",
+        "sha256": "c6ec0fbfeb9621e7f878c5d841bb56a67532a0ef7a19edbe6d198eb2b84e2c2f",
+        "tests_tree_sha256": "300729500f6e3e9b78d283e16bfebe1f450eec1d5d4f9fd0c100f498b16bab91",
+        "tree_sha256": "e195b40800f9cd61c2543e7af6b0577fb8427b9de1654962da1dc7994e684ed7",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2.1-20261205/spider2__social_media001--next-v2-e195b40800f9cd61.tar.gz"
       },
       "changes": {
         "path": "release/changes/spider2__social_media001/CHANGES.md",
-        "sha256": "d381c2021734355dd4a317debf86e1d44fb2d90ff37507249d56bf241005f9f0"
+        "sha256": "f5821cd990381e2bc2a478a940858f433567d9a844b459f082be3bb7c7553734"
       },
       "images": {
         "linux-amd64": {
@@ -1235,25 +1235,25 @@
         "agent": 1800.0,
         "verifier": 600.0
       },
-      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "origin": "DBT Bench v2.1 (Release assets-v2.1-20261205)",
       "source": "spider2",
       "split": "test",
       "task_key": "spider2__social_media001",
-      "task_version": "next-v2-ec66976be5ed0459"
+      "task_version": "next-v2-e195b40800f9cd61"
     },
     {
       "archive": {
-        "bytes": 34538166,
+        "bytes": 34541765,
         "extract_subdir": "spider2__tickit001",
-        "filename": "spider2__tickit001--next-v2-cc96d2e8e95f37ed.tar.gz",
-        "sha256": "27f894d768f8d151192fba1f274c750f1467e971f5f4fb04b9a0ed8e62f84f90",
-        "tests_tree_sha256": "141da8ea473fc9e29a0caca6be85a5d6b7193821e9f002774664c9ff1154bce2",
-        "tree_sha256": "cc96d2e8e95f37edf97a8c67f0f6d2ab60e69de31abe3b74a5bc15dd61923bc6",
-        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/spider2__tickit001--next-v2-cc96d2e8e95f37ed.tar.gz"
+        "filename": "spider2__tickit001--next-v2-1dbc14ef90d914c1.tar.gz",
+        "sha256": "782f9f5dbf025dec37765d3d57384b7423353ae3bdeda0c1c89248d30184e958",
+        "tests_tree_sha256": "862a139275fd089bee2acc72028b1f0a09d1234e84e7f40705c266abb57821b6",
+        "tree_sha256": "1dbc14ef90d914c108989d635614b473f17f00d13a6703effb37bc84a47d6d70",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2.1-20261205/spider2__tickit001--next-v2-1dbc14ef90d914c1.tar.gz"
       },
       "changes": {
         "path": "release/changes/spider2__tickit001/CHANGES.md",
-        "sha256": "dd3d4c5d96cb04d8141315e5203a41fa221642acb4224f3b8cefe2d304ddaf88"
+        "sha256": "c7d0096d5f463a862ee394ca2e9df33430a0d5ab251b25e7f6d51e1f5e445943"
       },
       "images": {
         "linux-amd64": {
@@ -1289,25 +1289,25 @@
         "agent": 1800.0,
         "verifier": 600.0
       },
-      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "origin": "DBT Bench v2.1 (Release assets-v2.1-20261205)",
       "source": "spider2",
       "split": "test",
       "task_key": "spider2__tickit001",
-      "task_version": "next-v2-cc96d2e8e95f37ed"
+      "task_version": "next-v2-1dbc14ef90d914c1"
     },
     {
       "archive": {
-        "bytes": 34528710,
+        "bytes": 34532207,
         "extract_subdir": "spider2__tickit002",
-        "filename": "spider2__tickit002--next-v2-da9b4793d5af1a1c.tar.gz",
-        "sha256": "24390085469a8dd0b274b1af4534de76e76eda6de4d630df2b478b0c9d847ddf",
-        "tests_tree_sha256": "ef4b6c1f80e03fabb38d800c2ad3a1ff6d58ea89c3ef7ca7dd63bc30bbd36966",
-        "tree_sha256": "da9b4793d5af1a1c439fb39837efc455e99d4c3a700db9edc72ed61189caad68",
-        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2-20261203/spider2__tickit002--next-v2-da9b4793d5af1a1c.tar.gz"
+        "filename": "spider2__tickit002--next-v2-8e49e97b5a6c91a0.tar.gz",
+        "sha256": "61cd41166842a1527ab9c20a990ab856ee1a500b94b20641cacfb3b064b628d5",
+        "tests_tree_sha256": "123480cb8ca150eb500b1407aca0e42e07f2ebc0a6f9f734b6eef22b8805ff8d",
+        "tree_sha256": "8e49e97b5a6c91a09fb8d54362cd33614c051b9d6174903b99f2d4fd940c3bfd",
+        "url": "https://github.com/zhuconv/dbt-bench/releases/download/assets-v2.1-20261205/spider2__tickit002--next-v2-8e49e97b5a6c91a0.tar.gz"
       },
       "changes": {
         "path": "release/changes/spider2__tickit002/CHANGES.md",
-        "sha256": "93ce4c7161ea8a8103ad7f48b7031e20cc98da1de0eff56644a26f50afa4b72a"
+        "sha256": "0441a674273512c045e5a4519d9aff7c22704235393ad3e0fe8098367642fcec"
       },
       "images": {
         "linux-amd64": {
@@ -1343,13 +1343,13 @@
         "agent": 1800.0,
         "verifier": 600.0
       },
-      "origin": "DBT Bench v2 (Release assets-v2-20261203)",
+      "origin": "DBT Bench v2.1 (Release assets-v2.1-20261205)",
       "source": "spider2",
       "split": "test",
       "task_key": "spider2__tickit002",
-      "task_version": "next-v2-da9b4793d5af1a1c"
+      "task_version": "next-v2-8e49e97b5a6c91a0"
     }
   ],
-  "title": "DBT Bench v2, test split",
+  "title": "DBT Bench v2.1, test split",
   "training_use": "prohibited: test-split tasks and their trajectories must never be used for training"
 }
