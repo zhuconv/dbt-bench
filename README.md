@@ -10,58 +10,47 @@ database. The tasks are revised from three public benchmarks:
 | DEB (data-eng-bench) | 51 | 41 | 10 |
 | **Total** | **97** | **73** | **24** |
 
-We reviewed each task and fixed its instruction, expected outputs or reference solution where needed. Each task's
-`release/changes/<key>/CHANGES.md` lists our changes and why; a task's key is its source and name, such as
-`deb__dbt-consolidate`. The `evidence/` paths and sha256 hashes cited in `CHANGES.md` name our internal records,
-which are not part of the release. [`release/changes/REPLACED-REFERENCES.md`](release/changes/REPLACED-REFERENCES.md)
-lists every task whose reference solution or expected outputs we replaced, with what was wrong with the original.
-[`release/task-lists-v2.md`](release/task-lists-v2.md) and [`task-lists-v2.json`](release/task-lists-v2.json) list
-the 97 tasks with their benchmark, split, dataset, data license, archive sha256 and tree sha256.
+Most tasks ask for new dbt models; seven DEB tasks ask the agent to fix a broken or wrong model. None of the upstream
+tasks on refactoring, incremental models and snapshots, or project upkeep are included. Each task runs in
+[Harbor](https://github.com/harbor-framework/harbor) and scores 0 or 1: it passes only when the task's own tests and our
+added verifier layer both pass. Because we revised the tasks and added that verifier layer, scores here are not
+comparable with DBT Bench v1, v2 or the upstream benchmarks.
 
-The release is mostly about writing new dbt models, plus seven DEB tasks that fix a broken or wrong model. It has
-none of the upstream tasks on refactoring, incremental models and snapshots, or project upkeep. Scores here are not
-comparable with v1's, v2's or the upstream benchmarks' scores: the tasks changed, and the reward adds a layer of checks.
-
-This is **v2.1**, the current version, on the Release
-[`assets-v2.1-20261205`](https://github.com/zhuconv/dbt-bench/releases/tag/assets-v2.1-20261205). It
-revises v2, on the Release [`assets-v2-20261203`](https://github.com/zhuconv/dbt-bench/releases/tag/assets-v2-20261203):
-the same 97 tasks and images, with the added layer's rules audited against each task's instruction (see
-[Known strictness](#known-strictness-beyond-the-tasks-own-tests)). [docs/RELEASE-NOTES-v2.md](docs/RELEASE-NOTES-v2.md)
-says what v2.1 changed and how we made and checked both. The first version, DBT Bench v1, is described in
-[docs/README-v1.md](docs/README-v1.md), and its task archives are on the Release
-[`assets-v1-20261112`](https://github.com/zhuconv/dbt-bench/releases/tag/assets-v1-20261112).
+This is **v2.1**, published on Release
+[`assets-v2.1-20261205`](https://github.com/zhuconv/dbt-bench/releases/tag/assets-v2.1-20261205). For task lists,
+per-task change logs, replaced references and earlier releases, see [Versions and provenance](#versions-and-provenance).
 
 ## Quick start
 
-Each task is a [Harbor](https://github.com/harbor-framework/harbor) task directory: `task.toml`, `instruction.md`,
-`environment/`, `tests/` and `solution/`. You run them with Harbor 0.25.0: on x86_64 with Docker, or on aarch64 with
-Apptainer. Work in a folder of your own and run the commands below there; `$repo` is your checkout of this
-repository. The job configs read the deployed tasks from `tasks/` and write their results to `jobs/`, both in the
-folder Harbor runs in. The commands take all 97 tasks; for some tasks only, take each one's archive `url`, image
-`ref` and SIF `uri` from the manifests.
+You run the tasks with Harbor 0.25.0: on x86_64 with Docker, or on aarch64 with Apptainer. Create a working folder of
+your own and run the commands below inside it; `$repo` denotes your checkout of this repository. The shipped job configs
+read deployed tasks from `tasks/` and write results to `jobs/`, both inside the folder Harbor runs in. The commands
+below fetch and deploy all 97 tasks; to run a subset, take each task's archive `url`, image `ref` and SIF `uri` from the
+manifests.
 
 ### What you need
 
-- **Harbor 0.25.0.** The release pins it, with its dependencies, in [`runtime/pyproject.toml`](runtime/pyproject.toml)
-  and [`runtime/uv.lock`](runtime/uv.lock). They need Python 3.12 or 3.13. Install it with uv: `uv sync --frozen` in
-  `runtime/`. Harbor is then in `runtime/.venv`.
-- **Python 3.11 or later** for [`scripts/deploy_task.py`](scripts/deploy_task.py), which uses only the standard
-  library.
-- **The images.** Each task runs in one of 51 prebuilt images: 46 of the 51 DEB tasks share the DEB base image, and
-  the other 51 tasks use their own task or family image. The images are public in
-  `ghcr.io/zhuconv/dbt-bench-images`, and pulling them needs no login.
-  - x86_64: Docker images tagged `v2-linux-amd64-<image id>`, 341-835 MB each to pull, about 2 GB for all 51, since
-    they share layers.
-  - aarch64: SIF files, pulled with ORAS and tagged `v2-linux-arm64-<sha256>`, where the 64 hex digits are the
-    file's sha256. The files are 215-370 MB each, about 12 GB in all.
-- **On aarch64**, Apptainer and the rest listed under [aarch64: Apptainer](#aarch64-apptainer).
+- **Harbor 0.25.0.** Pinned with its dependencies in [`runtime/pyproject.toml`](runtime/pyproject.toml) and
+  [`runtime/uv.lock`](runtime/uv.lock), which require Python 3.12 or 3.13. Install it with uv by running
+  `uv sync --frozen` in `runtime/`; Harbor is then in `runtime/.venv`.
+- **Python 3.11 or later** for [`scripts/deploy_task.py`](scripts/deploy_task.py), which uses only the standard library.
+- **The 51 prebuilt images**, public in `ghcr.io/zhuconv/dbt-bench-images` (pulling needs no login). Across the 97
+  tasks, 46 of the 51 DEB tasks share the DEB base image, and the remaining 51 tasks (the rest of DEB, plus Spider2-DBT
+  and ADE-bench) use their own task or family image.
+  - **x86_64:** Docker images tagged `v2-linux-amd64-<image id>`, 341-835 MB each to pull, about 2 GB in all for the 51
+    images because they share layers.
+  - **aarch64:** SIF files tagged `v2-linux-arm64-<sha256>`, where the 64 hex digits are the file's sha256, pulled over
+    ORAS with `apptainer pull`. The files are 215-370 MB each, about 12 GB in all.
+- **Container runtime:** Docker on x86_64, or Apptainer and the rest listed under
+  [aarch64: Apptainer](#aarch64-apptainer) on aarch64.
 
 ### Get the tasks
 
-The tasks ship as per-task archives on the Release, named `<key>--<version>.tar.gz`, 323 MB for all 97. Each holds
-the task directory `<key>/`. The manifests, [`release/manifests/test-v2.json`](release/manifests/test-v2.json) and
-[`train-v2.json`](release/manifests/train-v2.json), list every task with its archive (URL, size, sha256 and tree
-hash), its images per architecture, its time limits, its job configs and its `CHANGES.md`.
+The tasks ship on the Release as per-task archives named `<key>--<version>.tar.gz` (323 MB for all 97), where a task's
+`<key>` is its source and name, such as `deb__dbt-consolidate`. The manifests,
+[`release/manifests/test-v2.json`](release/manifests/test-v2.json) and
+[`train-v2.json`](release/manifests/train-v2.json), list every task with its archive (URL, size, sha256 and tree hash),
+its images per architecture, its time limits, its job configs and its `CHANGES.md`.
 
 Download the Release's files into `archives/`, check them against its `SHA256SUMS`, and extract the archives into
 `tree/`:
@@ -74,6 +63,29 @@ awk -v u="$url" '{print u "/" $2}' SHA256SUMS | xargs -n1 curl -fsSLO
 sha256sum -c SHA256SUMS
 cd .. && for f in archives/*.tar.gz; do tar -xzf "$f" -C tree; done
 ```
+
+**What each archive contains.** Each archive holds the Harbor task directory `<key>/` (there is no `README.md` inside an
+archive; `activity001`'s archive also holds its GPL-3.0 text and notice at the archive root beside `<key>/`, see
+[Licenses](#licenses)). Every `<key>/` across all 97 archives contains:
+- `task.toml` and `instruction.md`: the Harbor task configuration and the task instruction;
+- `environment/`: the start state the agent gets;
+- `solution/`: the reference solution;
+- `tests/`: the task's own tests, and `tests/next-v2/`, our added verifier layer;
+- `tests/next-v2/dbt_bench_verifier/`: the verifier package, byte-identical across all 97 archives
+  (`VERSION = 'next-v2-verifier/1.1'` in `__init__.py`; 10 `.py` files: `__init__.py`, `comparison.py`, `dbstate.py`,
+  `gold.py`, `main.py`, `project.py`, `project_rules.py`, `tables.py`, `ties.py`, `values.py`);
+- `tests/next-v2/task.json`: the per-task rules.
+
+Present where a task uses them or carries them from upstream:
+- `tests/next-v2/expected/*.jsonl`: the expected output rows, in most tasks, plus `tests/next-v2/expected/ties.json` in
+  the 11 DEB tasks that have one;
+- `tests/next-v2/checks.py`: the per-task project rules, in the 72 tasks that have one;
+- `job-config.yaml` at `<key>/`'s top level in some DEB tasks, and upstream directories (`project/`, `scripts/`,
+  `seeds/` including `solution__*.csv` answer seeds, `solutions/` and `setup/`) in some ADE-bench tasks.
+
+Downloading the Release therefore puts the reference solution and the scoring code on disk for every task, and the
+expected output rows for most tasks, `test` tasks included. See [Splits and contamination](#splits-and-contamination)
+for what `train` and `test` mean here.
 
 ### x86_64: Docker
 
@@ -88,36 +100,37 @@ cd .. && for f in archives/*.tar.gz; do tar -xzf "$f" -C tree; done
      --network no-network --tree "tree/$k" --dest "tasks/$k" --index "$repo/release/images-index.json"; done
    ```
    A task's `task.toml` names its image by env_id. `scripts/deploy_task.py` copies the task and sets the copy's
-   `docker_image` to that env_id's image in the images index, [`release/images-index.json`](release/images-index.json),
-   after checking that the image's id is the index's `image_id` (the id Docker's classic image store reports) or
-   `registry_digest` (the id its containerd image store reports). It also sets `network_mode = "no-network"`, which
-   turns on Harbor's egress control for the task. Nothing else in the copy changes.
+   `docker_image` to that env_id's image in [`release/images-index.json`](release/images-index.json), after checking
+   that the local image's id matches the index's `image_id` (reported by Docker's classic image store) or
+   `registry_digest` (reported by its containerd image store). It also sets `network_mode = "no-network"`, which turns
+   on Harbor's egress control for the task (this is egress filtering, not an offline mode; see
+   [Your own agent](#your-own-agent)). Nothing else in the copy changes.
 3. Run the job: `"$repo/runtime/.venv/bin/harbor" run -c "$repo/release/jobs/job-docker.json"`.
 
-[`job-docker.json`](release/jobs/job-docker.json) uses Harbor's `docker` environment and removes each trial's
-containers afterwards (`"delete": true`). It runs two trials at a time, and each trial runs two containers, the
-task's and Harbor's egress sidecar; set `n_concurrent_trials` to suit your machine.
+[`job-docker.json`](release/jobs/job-docker.json) uses Harbor's `docker` environment and removes each trial's containers
+afterwards (`"delete": true`). It runs two trials at a time, and each trial runs two containers, the task's and Harbor's
+egress sidecar; set `n_concurrent_trials` to suit your machine.
 
 ### aarch64: Apptainer
 
-What you need, besides the above:
+What you need, besides [What you need](#what-you-need) above:
 - **Apptainer with `--fakeroot`**, which needs unprivileged user namespaces. DEB tasks copy their start state into
-  `/app` when the container starts (`environment/files/setup.sh`, which Harbor runs first). Without fakeroot the
-  copy fails and the error names the fix.
-- **`APPTAINER_IGNORE_FAKEROOT_COMMAND=1`** where a host `fakeroot` command is installed. Otherwise Apptainer uses
-  that command, and Harbor fails to stage the tests.
+  `/app` when the container starts (`environment/files/setup.sh`, which Harbor runs first). Without fakeroot the copy
+  fails and the error names the fix.
+- **`APPTAINER_IGNORE_FAKEROOT_COMMAND=1`** where a host `fakeroot` command is installed. Otherwise Apptainer uses that
+  command, and Harbor fails to stage the tests.
 - **`singularity` on `PATH`:** Harbor calls it, and a symlink to `apptainer` works.
-- **fuse-overlayfs v1.18 on `PATH`, where Apptainer is a non-setuid install.** Without it, `dbt deps` fails there in
-  the ADE-bench and Spider2-DBT images ([why](docs/RELEASE-NOTES-v2.md#fuse-overlayfs)). Get it from its
+- **fuse-overlayfs v1.18 on `PATH`, where Apptainer is a non-setuid install.** Without it, `dbt deps` fails there in the
+  ADE-bench and Spider2-DBT images ([why](docs/RELEASE-NOTES-v2.md#fuse-overlayfs)). Get it from its
   [release page](https://github.com/containers/fuse-overlayfs/releases/tag/v1.18): the aarch64 static binary,
   `fuse-overlayfs-aarch64`, has sha256 `82fed736197b2a881a822e5357b488796f654e8371ce8573a1592331510a0133`.
-- **Harbor's patches:** three patches to Harbor 0.25.0, in [`patches/`](patches/). Apply them to the runtime's
-  install in the order and with the commands in [`patches/HARBOR-APPTAINER-V2.md`](patches/HARBOR-APPTAINER-V2.md),
-  which also says what each one changes.
+- **Harbor's patches:** three patches to Harbor 0.25.0, in [`patches/`](patches/). Apply them to the runtime's install
+  in the order and with the commands in [`patches/HARBOR-APPTAINER-V2.md`](patches/HARBOR-APPTAINER-V2.md), which also
+  says what each one changes.
 
 Steps:
-1. Pull the SIFs with ORAS into a folder of their own, here `sifs/`, each named `image-<sha256>.sif` as in the
-   images index, and copy the index there. For all 51:
+1. Pull the SIFs with ORAS into a folder of their own, here `sifs/`, each named `image-<sha256>.sif` as in the images
+   index, and copy the index there. For all 51:
    ```bash
    mkdir -p sifs && cp "$repo/release/images-index.json" sifs/
    python3 -c 'import json,sys; print("\n".join(e["aarch64"]["sha256"] for e in json.load(sys.stdin).values()))' \
@@ -134,8 +147,8 @@ Steps:
 3. Run the job: `"$repo/runtime/.venv/bin/harbor" run -c "$repo/release/jobs/job-apptainer.json"`.
 
 [`job-apptainer.json`](release/jobs/job-apptainer.json) is `job-docker.json` with three differences: the environment
-type is `singularity`, with `"kwargs": {"singularity_no_mount": "home,tmp,cwd,hostfs,bind-paths"}` and no `delete`;
-and it runs eight trials at a time.
+type is `singularity`, with `"kwargs": {"singularity_no_mount": "home,tmp,cwd,hostfs,bind-paths"}` and no `delete`; and
+it runs eight trials at a time.
 
 DuckDB 1.2.2's aarch64 build gets some filters on `ceil()` of a 128-bit DECIMAL wrong, such as `rank <= ceil(0.2 * n)`
 with BIGINT `rank` and `n`, so an agent's SQL can fail on aarch64 and pass on x86: see
@@ -147,111 +160,135 @@ Both job configs:
 - set `DB_TYPE=duckdb` for the environment, the agents and the verifier. DuckDB is the only database the tasks use.
 - keep `timeout_multiplier` at 1.0, because the verifier's two shares are fixed in `tests/test.sh`.
 - run each task once, with no retries.
-- run Harbor's `oracle` and `nop` agents. To run your own agent, replace them with Harbor agent entries (name, model
-  and the rest, as Harbor documents them), and keep `"env": {"DB_TYPE": "duckdb"}` in each.
+- run Harbor's `oracle` and `nop` agents. To run your own agent, replace them with Harbor agent entries (name, model and
+  the rest, as Harbor documents them), and keep `"env": {"DB_TYPE": "duckdb"}` in each.
 
-No task step needs the network: the dbt packages are installed in the images. On Docker, Harbor's egress control
-still lets an agent reach its own inference host when it can tell which one that is, and a job config can allow more
-hosts with `extra_allowed_hosts`.
+No task step needs the network, because the dbt packages are installed in the images. On Docker,
+`network_mode = "no-network"` turns on Harbor's egress control rather than cutting off all network access: Harbor still
+lets an agent reach its own inference host when it can tell which one that is, and a job config can allow more hosts
+with `extra_allowed_hosts`.
 
 ## Scoring
 
-Each task scores 0 or 1. It scores 1 only when the task's own tests (native) **and** our added verifier layer both
-pass. Anything else scores 0, including a verifier error or a timeout.
+Each task scores 0 or 1. It scores 1 only when the task's own tests (native) **and** our added verifier layer both pass.
+Anything else scores 0, including a verifier error or a timeout.
 
-After the agent finishes, `tests/test.sh` runs the native tests unchanged, then the added layer. The added layer:
+After the agent finishes, `tests/test.sh` runs the native tests unchanged, then the added layer (`tests/next-v2/`). The
+added layer:
 - puts the agent's project files back as they were before the native tests ran;
-- checks that dbt, its installed packages and, where a task pins the date, the clock are as shipped;
-- resets the database to its start state and rebuilds the agent's dbt project, so every required table must be
-  built by its own model in the project;
+- checks that dbt, the image's package store and, where a task pins the date, the clock are as shipped, and that any
+  package left in `dbt_packages/` matches the shipped copy (a removed package is reinstalled for the rebuild, not
+  failed);
+- resets the database to its start state and rebuilds the agent's dbt project, so every required table must be built by
+  its own model in the project;
 - checks that the input tables are unchanged;
 - compares each required table with expected rows fixed before the run, by SQL type, with per-column tolerances;
 - runs a task's own checks where its instruction states a rule, such as a row order or a profile setting.
 
-`/logs/verifier/next-v2.json` gives each check's result and reason. Next to it, `native-reward.txt` keeps the
-native result.
-
-**Time limits.**
-- **Agent:** each task keeps the upstream time limit and resources in `task.toml`.
-- **Verifier:** the limit is split into two fixed shares, one for the native tests and one for the added layer, and
-  each share is at least three times what we measured on one CPU. Running out of either share scores 0.
-- **Changed limits:** two verifier limits were raised so that both shares fit: dbt-price-elasticity's, from 3000
-  to 3600 s, and ade-bench-airbnb007's, from 300 to 500 s. No other limit or resource changed: agent time limits,
-  CPUs, memory, storage and build timeouts are as in the tasks we started from.
-
-### Known strictness beyond the tasks' own tests
-
-The added layer can fail an answer that a task's own tests accept:
-- Numeric answers must use SQL numeric types, as the last paragraph of each instruction says. Digit strings are
-  rejected even where a task's own test would accept them.
-- Required tables must come from the dbt project. The database is reset and the project rebuilt (see Scoring), so
-  tables written another way don't count.
-
-Beyond a task's own tests, the added layer checks:
-- the values in each deliverable's columns against the reference, including columns the task's own tests don't
-  read (3285 columns in 238 of the 239 deliverables over the 97 tasks; the other must exist with its columns);
+Across the 97 tasks, the added layer checks:
+- the values in each deliverable's columns against the reference, including columns the task's own tests don't read
+  (3285 columns in 238 of the 239 deliverables over the 97 tasks; the other must exist with its columns);
 - each column's SQL type family, where the task's `task.json` sets one;
 - NOT NULL and keys, where the task's `task.json` sets them (129 and 172 deliverables);
 - the materialization, where the task's `task.json` sets one (94 deliverables);
 - per-task rules in `tests/next-v2/checks.py` (72 tasks), such as a row order or a profile setting.
 
-Each task's `tests/next-v2/task.json` and `checks.py` are the full list.
+Each task's `tests/next-v2/task.json` and `checks.py` are the full list. Inside the trial logs,
+`/logs/verifier/next-v2.json` gives each check's result and reason, and `native-reward.txt` next to it keeps the native
+result.
 
-Where the added layer's rounding is stricter than a task's own tests on the columns those tests check, and wherever
-the recorded answers we re-ran show it rejecting a rounding or a NULL those tests accept, the instruction states the
-rule. The instruction text we added for this is in the entries marked T1 in each task's `CHANGES.md`.
+**Time limits.**
+- **Agent:** each task keeps the upstream time limit and resources in `task.toml`.
+- **Verifier:** the limit is split into two fixed shares, one for the native tests and one for the added layer, and each
+  share is at least three times what we measured on one CPU. Running out of either share scores 0.
+- **Changed limits:** two verifier limits were raised so that both shares fit: dbt-price-elasticity's, from 3000 to
+  3600 s, and ade-bench-airbnb007's, from 300 to 500 s. No other limit or resource changed: agent time limits, CPUs,
+  memory, storage and build timeouts are as in the tasks we started from.
 
-For v2.1 we audited every rule of the added layer except its rounding rules, which v2's review set as described
-above. For each we asked: does the instruction state the rule or imply it, or do the task's own tests already enforce
-it? Where a rule had none of these, v2.1 relaxes it, or adds the sentence that states it where the reference's choice
-is the one the task needs. Besides the changes in every task, the numeric-types paragraph and verifier 1.1, v2.1
-relaxes the added layer's rules in 62 tasks and adds instruction text in 22. The v2.1 section of each task's
-`CHANGES.md` lists its changes, and [the release notes](docs/RELEASE-NOTES-v2.md#v21) sum them up.
+### Known strictness beyond the tasks' own tests
 
-Rounding ties: where a column's `task.json` entry declares a rounding (`round_places`, in 38 DEB and 4 ADE-bench
-tasks), the added layer accepts the exact value rounded to that many places; at a tie, either rounding passes. In
-the 11 DEB tasks with a `tests/next-v2/expected/ties.json`, the values computed from a tie must also follow the
-answer's choice. Two limits remain:
-- A tie that exists only when another tie is rounded one way (a nested tie) is accepted either way only in
-  dbt-customer-lifetime-value, the one task where we looked for them. The other 10 tasks with a `ties.json` keep v2's
-  tie handling: there, a nested tie, if there is one, is accepted only one way.
-- Every other numeric column is compared with the reference as stored, exactly or within its tolerance, with no rule
-  for ties.
+The added layer can reject an answer that a task's own tests accept:
+- **Columns and rules the native tests skip.** It checks every column, type family, NOT NULL, key, materialization and
+  project rule configured in `task.json` and `checks.py` (listed above under [Scoring](#scoring)), including outputs a
+  task's own tests do not read.
+- **SQL numeric types.** Numeric answers must use SQL numeric types, as the last paragraph of each instruction states;
+  digit strings are rejected even where a task's own test accepts them.
+- **Project rebuild.** Required tables must come from rebuilding the dbt project on a reset database (see
+  [Scoring](#scoring)); tables written outside the project do not count.
+- **Stricter rounding and NULL rules.** Where the added layer's rounding is stricter than a task's own tests on the
+  columns those tests check, and wherever the recorded answers we re-ran show it rejecting a rounding or a NULL those
+  tests accept, the instruction states the rule (marked T1 in the task's `CHANGES.md`).
+- **Rounding ties.** Where a column's `task.json` entry declares `round_places` (38 DEB and 4 ADE-bench tasks), the
+  added layer accepts the exact value rounded to that many places, and at a tie accepts either rounding. In the 11 DEB
+  tasks with a `tests/next-v2/expected/ties.json`, values computed from a tie must follow the answer's choice. Two
+  limits remain:
+  - A nested tie (a tie that exists only when another tie is rounded one way) is accepted either way only in
+    dbt-customer-lifetime-value, the one task where we looked for them. The other 10 tasks with a `ties.json` keep v2's
+    tie handling: there, a nested tie, if there is one, is accepted only one way.
+  - Every other numeric column is compared with the reference as stored, exactly or within its tolerance, with no rule
+    for ties.
+
+Every non-rounding rule in the added layer was audited for v2.1 to check that the instruction states or implies it or
+the native tests already enforce it: rules with none of these were relaxed (62 tasks) or stated in the instruction where
+the task needs the reference's choice (22 tasks), alongside the numeric-types paragraph and verifier 1.1 in every task.
+The v2.1 section of each task's `CHANGES.md` lists its changes, and [the release notes](docs/RELEASE-NOTES-v2.md#v21)
+sum them up.
 
 ## Splits and contamination
 
-Every task keeps the label frozen on 2026-11-17 for DBT Bench v1. That frozen split is described in
-[catalog/README.md](catalog/README.md). Labels were assigned by family, so related tasks (variants of one task, or
-tasks on one project) always share a label. The counts are in the table above.
-[`release/splits-v2.json`](release/splits-v2.json) lists each task's label, with the version and sha256 of the frozen
-file it was taken from.
+Every task keeps the label frozen on 2026-11-17 for DBT Bench v1, described in [catalog/README.md](catalog/README.md).
+Labels were assigned by family, so related tasks (variants of one task, or tasks on one project) always share a label.
+The counts are in the table at the top of this file, and [`release/splits-v2.json`](release/splits-v2.json) lists each
+task's label with the version and sha256 of the frozen file it was taken from.
 
 - **train**: tasks that may be trained on.
 - **test**: tasks we held out of our own training.
 
-All tasks and their reference solutions are public, upstream and here, so later models may have seen any of them,
-test tasks included.
+All tasks and their reference solutions are public, upstream and here, and the Release archives here also include the
+expected output rows and scoring code (see [Get the tasks](#get-the-tasks)), so later models may have seen any of them,
+`test` tasks included.
 
-Our released model was trained on train tasks only. It is the LoRA adapter
+Our released model was trained on `train` tasks only. It is the LoRA adapter
 [`lanczos/Qwen3.6-35B-A3B-dbt-bench-LoRA`](https://huggingface.co/lanczos/Qwen3.6-35B-A3B-dbt-bench-LoRA) on Hugging
 Face.
+
+## Versions and provenance
+
+- **v2.1 (current):** Release
+  [`assets-v2.1-20261205`](https://github.com/zhuconv/dbt-bench/releases/tag/assets-v2.1-20261205). Revises v2 on the
+  same 97 tasks and images, with the added layer's rules audited against each task's instruction (see
+  [Known strictness](#known-strictness-beyond-the-tasks-own-tests)); see
+  [docs/RELEASE-NOTES-v2.md](docs/RELEASE-NOTES-v2.md) for what v2.1 changed and how we made and checked both.
+- **v2:** Release [`assets-v2-20261203`](https://github.com/zhuconv/dbt-bench/releases/tag/assets-v2-20261203).
+- **v1:** Described in [docs/README-v1.md](docs/README-v1.md), with task archives on Release
+  [`assets-v1-20261112`](https://github.com/zhuconv/dbt-bench/releases/tag/assets-v1-20261112).
+- **Task lists:** [`release/task-lists-v2.md`](release/task-lists-v2.md) and
+  [`task-lists-v2.json`](release/task-lists-v2.json) list the 97 tasks with their benchmark, split, dataset, data
+  license, archive sha256 and tree sha256.
+- **Per-task change logs:** We reviewed each task and fixed its instruction, expected outputs or reference solution
+  where needed. Each task's `release/changes/<key>/CHANGES.md` lists our changes and why (`<key>` is the task's source
+  and name, such as `deb__dbt-consolidate`). The `evidence/` paths and sha256 hashes cited in `CHANGES.md` name our
+  internal records, which are not part of the release.
+- **Replaced references:** [`release/changes/REPLACED-REFERENCES.md`](release/changes/REPLACED-REFERENCES.md) lists
+  every task whose reference solution or expected outputs we replaced, with what was wrong with the original.
 
 ## Licenses
 
 - **Our code** (the added verifier layer, scripts, packaging and `scripts/deploy_task.py`): Apache-2.0, in
   [`LICENSE`](LICENSE).
 - **Harbor's patches** are Harbor source with our changes, so they are under Harbor's license, Apache-2.0.
-- **Task files** keep their upstream licenses: Spider2-DBT MIT, ADE-bench Apache-2.0, DEB Apache-2.0 with its
-  NOTICE, and Harbor's packaged copies Apache-2.0.
-- **Data**, and the expected outputs computed from it, keep each dataset's license: see [`DATA-NOTICE.md`](DATA-NOTICE.md).
+- **Task files** keep their upstream licenses: Spider2-DBT MIT, ADE-bench Apache-2.0, DEB Apache-2.0 with its NOTICE,
+  and Harbor's packaged copies Apache-2.0.
+- **Data**, and the expected outputs computed from it, keep each dataset's license: see
+  [`DATA-NOTICE.md`](DATA-NOTICE.md).
   - Two datasets are NonCommercial (CC BY-NC-SA 4.0): f1 and airbnb.
   - The 11 tasks that use them may be used for non-commercial purposes only.
 - **activity001**, from Spider2-DBT, is a separate GPL-3.0 component. Its archive holds the GPL-3.0 text and the
-  component's notice at its root, beside the task directory, and [`components/gpl-3.0/`](components/gpl-3.0/) holds
-  the text with a README that says where each copy is and repeats the notice.
+  component's notice at its root, beside the task directory, and [`components/gpl-3.0/`](components/gpl-3.0/) holds the
+  text with a README that says where each copy is and repeats the notice.
 - **Software in the images** keeps its own license, with its text in the image.
-- **Software you install yourself**, such as Harbor, Apptainer and fuse-overlayfs (GPL-2.0), keeps its own license.
-  The release doesn't include it.
+- **Software you install yourself**, such as Harbor, Apptainer and fuse-overlayfs (GPL-2.0), keeps its own license. The
+  release doesn't include it.
 - **License files:** [`LICENSES/`](LICENSES/) holds the full texts, from SPDX license-list-data v3.29.0.
   [`release/third-party-notices/`](release/third-party-notices/) holds the upstream notices, DEB's NOTICE among them.
 
