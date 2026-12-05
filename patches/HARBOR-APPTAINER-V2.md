@@ -57,5 +57,5 @@ Each patch folder's `metadata.json` is its own record: reason, files, regression
 
 - Verified on an x86_64 host: all three applied in this order to a fresh install of `runtime/uv.lock`. Every before
   and after hash matched, nothing was left over, and the patched modules import.
-- The aarch64 check (the oracle and nop on every shipped tree with all three patches, plus one command over 10
-  minutes) is reported in the release README.
+- The aarch64 check (the oracle and nop on every shipped tree with all three patches, plus an agent command and a
+  verifier command that each ran 610 s) is reported in `docs/RELEASE-NOTES-v2.md`, under "The checks we ran on v2".
