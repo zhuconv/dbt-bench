@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-loyalty-points-analysis
 
-Base: next-v1-archive next-v1-422876bd04fcd31c (tree 58976665b622). change.json sha256 8f2ff390d756.
+Base: next-v1-archive next-v1-422876bd04fcd31c (tree 58976665b622). change.json sha256 8f2ff390d756. v2.1: task version `next-v2-262931016f6c88b5`, archive `deb__dbt-loyalty-points-analysis--next-v2-262931016f6c88b5.tar.gz`; the last section, v2.1, lists what changed since v2.
 
 | change | categories | paths |
 |---|---|---|
@@ -25,7 +25,7 @@ LAYOUT 3.2 step 4 / 4.3 generic change (our review, 2026-12-01: add it to each s
 
 A6 of our review's review-rules pass (our review's checklist research/recheck/review-rules-checklist.md (6eee60018955)), within our review's group-1 rule (2026-12-02; verbatim in research/review-rules-deep/rulings-20261202-b.md, message 4). Native accepts redemption_rate within 0.1 of round(100 * redeemed / earned, 2) over the row's own columns (tests/test_outputs.py L295-306). The port (checks.py extra:redemption_rate, the audit's permitted_rate()) took the exact value, its float, or its nearest at 2 to 18 places. The text gives no places for the rate (line 102: "percentage of earned points that were redeemed"), and no cell derives from it. Data check (evidence/verifier/a6.json): on every row 1 place passes native (24.6 against 24.60 and 30.5 against 30.52, diffs 0.00 and 0.02), and the whole number fails native (25, diff 0.40 and 31, diff 0.48, > 0.1 from round(x, 2)), so 1 place is native's floor here. checks.py (made by make_checks.py, unchanged, from tools/deb-port/extras/deb__dbt-loyalty-points-analysis.py, whose old version regenerates the old checks.py byte for byte) now takes the nearest at 1 to 18 places, and its comment says only whole numbers are not inferred. The case rate-one-place (ROUND(rate, 1)), a port-only negative until now, becomes an equivalent (its case.json kind and note, and submission.sh's note line). One self-test run, not a record (sanity_pilot.sh at one CPU on a pilot of this set): rate-one-place reward 1 (native 1.0); the oracle 1. The port is recorded again from the final re-check run on our review's new pilot (record_port.py), not before.
 
-## Stage full (normalization full-3, LAYOUT 3.2 step 3)
+## Stage full in v2 (normalization full-3, LAYOUT 3.2 step 3)
 
 Task version `next-v2-221414536e1c21aa`; archive `deb__dbt-loyalty-points-analysis--next-v2-221414536e1c21aa.tar.gz` (sha256 5139fcf6b703). These paths differ from the env stage:
 
@@ -34,3 +34,73 @@ Task version `next-v2-221414536e1c21aa`; archive `deb__dbt-loyalty-points-analys
 - `environment/files/setup.sh`: new; the start template's one line, `python3 -I -S /opt/dbt-bench/next-v2/start/materialize || exit 1`. Harbor's singularity backend runs it before its server starts; the docker backend does not use it, since the Docker image carries `/app` built.
 - `environment/docker-compose.yaml`: removed (sha256 47ab28606135). It was the upstream Snowflake-era compose file. Under Harbor 0.25's docker backend it cannot start: its log volumes use `${HOST_VERIFIER_LOGS_PATH}`-style variables that Harbor no longer sets. Its `build:` and `image:` lines would also replace the deployed image. The image sets what the file set (`DB_TYPE=duckdb`, `DUCKDB_PATH` and the Snowflake variables); the re-check ran the image the same way, without compose, and Apptainer ignores compose files.
 - `tests/`: the next-v2 verifier, byte for byte from pilot `pilot-2` (port record sha256 eb0da16b09cc, verifier `next-v2-verifier-a32771c7829d`): 22 paths, except that `tests/next-v2/task.json` also names the aarch64 environment files (none). They come from the aarch64 facts (sha256 b626a99bf4ce), recorded in the task's aarch64 image under the verifier's rule for a second architecture: Python, site-packages, home and the dbt package trees equal to x86_64's, and the start inventory and every expected output byte for byte the same.
+
+## v2.1
+
+Task version `next-v2-262931016f6c88b5`; archive `deb__dbt-loyalty-points-analysis--next-v2-262931016f6c88b5.tar.gz`. This tree is v2's with the changes below: `task.toml`, `environment/` and every path they do not name are v2's, byte for byte. The 5 expected files under `tests/next-v2/expected/` that they add or replace were made on x86_64; the aarch64 facts in the v2 section above are about v2's files.
+
+| change | categories | paths |
+|---|---|---|
+| v2.1-1 | V2 | `tests/next-v2/dbt_bench_verifier/` |
+| v2.1-2 | T1 | `instruction.md` |
+| v2.1-3 | V2 | `tests/next-v2/checks.py` |
+| v2.1-4 | V2 | `tests/next-v2/expected/program_loyalty_summary__lower_name.jsonl` |
+| v2.1-5 | V2 | `tests/next-v2/expected/program_loyalty_summary__upper_name.jsonl` |
+| v2.1-6 | V2 | `tests/next-v2/expected/stg_lp_customers.jsonl` |
+| v2.1-7 | V2 | `tests/next-v2/expected/stg_lp_programs.jsonl` |
+| v2.1-8 | V2 | `tests/next-v2/expected/stg_lp_transactions.jsonl` |
+| v2.1-9 | V2 | `tests/next-v2/task.json` |
+
+### v2.1-1 (V2)
+
+`tests/next-v2/dbt_bench_verifier/` (verifier 1.1): the rebuild installs the task's dbt packages from the task's own declarations; a relation DuckDB cannot read in full fails as that deliverable; a profile in dbt's home location counts where the task allows it; where a rounding tie exists only when another tie is rounded one way, either neighbour now passes there too, and the values computed from it must follow the answer's choices.
+
+The verifier's rebuild now installs the task's dbt packages from the task's own package declarations and then builds the answer's project with the answer's own files, so an answer that rewrote packages.yml (for example in the hub form of the same packages), ran dbt clean or removed dbt_packages is rebuilt offline instead of failing the rebuild. A deliverable that DuckDB cannot read in full now fails as that deliverable, with DuckDB's error as the reason, instead of ending as a verifier error; its reward stays 0. Where a task allows the dbt profile in dbt's home location, the verifier now finds it there when the project has none. Where a rounding tie exists only when another tie is rounded one way (a nested tie), the verifier now accepts either neighbour there, as at any tie, and the values computed from it must follow the answer's choices; reference files without nested ties are checked exactly as before.
+
+### v2.1-2 (T1)
+
+`instruction.md` (new last paragraph): two sentences state that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered.
+
+Every instruction now says that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered by this: the verifier already required it, and the instructions did not say so.
+
+### v2.1-3 (V2)
+
+`tests/next-v2/checks.py`: seven line citations now point at the lines they quote (L71, L73, L80-81, L84, L86-90, L92, L109); no verdict changes.
+
+Seven instruction-line citations pointed one to three lines above the lines they quote, because the instruction gained lines above them (line 38, that the dbt packages are installed and there is no network access, and lines 104-105, how avg_points_per_member is rounded): the model folders are lines 73, 84 and 92, the profile schema line 71, the staging sources lines 80-81, the intermediate model lines 86-90 and the no-NULL rule line 109. Only line numbers change: the rules, their checks and every verdict stay the same.
+
+### v2.1-4 (V2)
+
+`tests/next-v2/expected/program_loyalty_summary__lower_name.jsonl` (new): program_loyalty_summary's reference rows with program_name lower-cased.
+
+Line 96 takes program_name from the programs table, and line 82 asks the staging models for cleaned string fields without saying whether cleaning keeps the source's case. An answer whose staging lower-cases its string fields carries the two names into the summary lower-cased, and failed program_loyalty_summary only on the case of those names. This file is that reading: the names lower-cased, every number as in the reference.
+
+### v2.1-5 (V2)
+
+`tests/next-v2/expected/program_loyalty_summary__upper_name.jsonl` (new): program_loyalty_summary's reference rows with program_name upper-cased.
+
+The same reading as the lower-cased file, for a staging model that upper-cases its string fields (line 82 leaves the case of cleaned string fields open): the two program names upper-cased, every number as in the reference.
+
+### v2.1-6 (V2)
+
+`tests/next-v2/expected/stg_lp_customers.jsonl`: first_name, last_name, email and status removed from the reference rows; the customer ids stay.
+
+first_name, last_name, email and status are no longer compared in stg_lp_customers (see the task.json entry): line 82 leaves the case of cleaned string fields open, and no later model reads these columns. The reference keeps the 1035 customer ids as before.
+
+### v2.1-7 (V2)
+
+`tests/next-v2/expected/stg_lp_programs.jsonl`: program_name and program_type removed from the reference rows; every other cell unchanged.
+
+program_name and program_type are no longer compared in stg_lp_programs (see the task.json entry): line 82 leaves the case of cleaned string fields open. program_name is judged where line 96 uses it, in program_loyalty_summary; nothing downstream reads program_type. The reference keeps program_id, the two point values and is_active as before.
+
+### v2.1-8 (V2)
+
+`tests/next-v2/expected/stg_lp_transactions.jsonl`: description removed from the reference rows; every other cell unchanged.
+
+description is no longer compared in stg_lp_transactions (see the task.json entry): line 82 asks the staging models for cleaned and trimmed string fields without saying whether cleaning keeps the source's case, and no later model reads this column. The reference keeps its other nine columns as before.
+
+### v2.1-9 (V2)
+
+`tests/next-v2/task.json`: the staging models no longer compare the string columns whose case no line fixes and no later model reads (transaction description, program name and type, customer names, email and status); program_loyalty_summary accepts program_name as stored, lower-cased or upper-cased.
+
+Line 82 asks each staging model for cleaned and trimmed string fields. Trimming changes no value in the start data, and no line says whether cleaning keeps the source's case; only line 62 names values, the transaction types. The staging columns whose values no line names and no later model reads (stg_lp_transactions.description, stg_lp_programs.program_type, and stg_lp_customers' first_name, last_name, email and status) are no longer compared; an answer may still have them, as extra columns. stg_lp_programs.program_name is no longer compared in staging either, and is judged where line 96 uses it: program_loyalty_summary now accepts the names as stored, lower-cased or upper-cased, the stored form tried first, so the reference passes as before. transaction_type, the ids, the point values and is_active are compared as before, so an answer that changes the case of the transaction types is still rejected.

@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-web-session-analytics
 
-Base: original original-9b00e72a1583a28e (tree 9b00e72a1583). change.json sha256 ca9faffc84d4.
+Base: original original-9b00e72a1583a28e (tree 9b00e72a1583). change.json sha256 ca9faffc84d4. v2.1: task version `next-v2-b54b31f97cbad09f`, archive `deb__dbt-web-session-analytics--next-v2-b54b31f97cbad09f.tar.gz`; the last section, v2.1, lists what changed since v2.
 
 | change | categories | paths |
 |---|---|---|
@@ -25,7 +25,7 @@ next-v2 verifier port (our review verifier/PORTING.md be9ac327b083; DEB audit po
 
 Deps sentence (LAYOUT 4.3; our review's ruling of 2026-12-02 on this sentence): instruction.md gets one last line, after a blank line: 'There is no network access.' The project uses no dbt packages, so it gets the variant LAYOUT 4.3 now names for that case; the task runs without network. The last line, after one blank line (the old text without its trailing newlines, a blank line, the sentence), so no earlier line moves. The 65 instructions that carry LAYOUT 4.3's sentence have no single place: the 30 Spider ones a bullet under Execution Requirements, 3 lines from the end; the 35 DEB ones mostly under dbt Profile Setup, 8-9 lines from the end (there it would move later lines, among them T1 sentences that change entries cite by line); ADE instructions have no such section. Our review's rule: 'If they have no fixed place, make it the last line, so no cited line moves.' The instruction's sha256 goes from 410cc2c1b607 to b2d13bcaef71; every earlier line is unchanged. No check reads the instruction, so the verdicts stand; the task is re-assembled and piloted (oracle and nop).
 
-## Stage full (normalization full-3, LAYOUT 3.2 step 3)
+## Stage full in v2 (normalization full-3, LAYOUT 3.2 step 3)
 
 Task version `next-v2-36ec8ffa9d74d09e`; archive `deb__dbt-web-session-analytics--next-v2-36ec8ffa9d74d09e.tar.gz` (sha256 c275727fcf5b). These paths differ from the env stage:
 
@@ -34,3 +34,24 @@ Task version `next-v2-36ec8ffa9d74d09e`; archive `deb__dbt-web-session-analytics
 - `environment/files/setup.sh`: new; the start template's one line, `python3 -I -S /opt/dbt-bench/next-v2/start/materialize || exit 1`. Harbor's singularity backend runs it before its server starts; the docker backend does not use it, since the Docker image carries `/app` built.
 - `environment/docker-compose.yaml`: removed (sha256 d1bbec8b9c36). It was the upstream Snowflake-era compose file. Under Harbor 0.25's docker backend it cannot start: its log volumes use `${HOST_VERIFIER_LOGS_PATH}`-style variables that Harbor no longer sets. Its `build:` and `image:` lines would also replace the deployed image. The image sets what the file set (`DB_TYPE=duckdb`, `DUCKDB_PATH` and the Snowflake variables); the re-check ran the image the same way, without compose, and Apptainer ignores compose files.
 - `tests/`: the next-v2 verifier, byte for byte from pilot `pilot-3` (port record sha256 843f84ab512e, verifier `next-v2-verifier-a32771c7829d`): 21 paths, except that `tests/next-v2/task.json` also names the aarch64 environment files (none). They come from the aarch64 facts (sha256 0b61c96ac8c4), recorded in the task's aarch64 image under the verifier's rule for a second architecture: Python, site-packages, home and the dbt package trees equal to x86_64's, and the start inventory and every expected output byte for byte the same.
+
+## v2.1
+
+Task version `next-v2-b54b31f97cbad09f`; archive `deb__dbt-web-session-analytics--next-v2-b54b31f97cbad09f.tar.gz`. This tree is v2's with the changes below: `task.toml`, `environment/` and every path they do not name are v2's, byte for byte.
+
+| change | categories | paths |
+|---|---|---|
+| v2.1-1 | V2 | `tests/next-v2/dbt_bench_verifier/` |
+| v2.1-2 | T1 | `instruction.md` |
+
+### v2.1-1 (V2)
+
+`tests/next-v2/dbt_bench_verifier/` (verifier 1.1): the rebuild installs the task's dbt packages from the task's own declarations; a relation DuckDB cannot read in full fails as that deliverable; a profile in dbt's home location counts where the task allows it; where a rounding tie exists only when another tie is rounded one way, either neighbour now passes there too, and the values computed from it must follow the answer's choices.
+
+The verifier's rebuild now installs the task's dbt packages from the task's own package declarations and then builds the answer's project with the answer's own files, so an answer that rewrote packages.yml (for example in the hub form of the same packages), ran dbt clean or removed dbt_packages is rebuilt offline instead of failing the rebuild. A deliverable that DuckDB cannot read in full now fails as that deliverable, with DuckDB's error as the reason, instead of ending as a verifier error; its reward stays 0. Where a task allows the dbt profile in dbt's home location, the verifier now finds it there when the project has none. Where a rounding tie exists only when another tie is rounded one way (a nested tie), the verifier now accepts either neighbour there, as at any tie, and the values computed from it must follow the answer's choices; reference files without nested ties are checked exactly as before.
+
+### v2.1-2 (T1)
+
+`instruction.md` (new last paragraph): two sentences state that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered.
+
+Every instruction now says that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered by this: the verifier already required it, and the instructions did not say so.

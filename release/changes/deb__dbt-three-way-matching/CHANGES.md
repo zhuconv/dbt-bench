@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-three-way-matching
 
-Base: variant phase4-instruction-3b870cad913036eb (tree 59097e7cae80). change.json sha256 28b3604a9f7c.
+Base: variant phase4-instruction-3b870cad913036eb (tree 59097e7cae80). change.json sha256 28b3604a9f7c. v2.1: task version `next-v2-644e827134dac0a6`, archive `deb__dbt-three-way-matching--next-v2-644e827134dac0a6.tar.gz`; the last section, v2.1, lists what changed since v2.
 
 | change | categories | paths |
 |---|---|---|
@@ -43,7 +43,7 @@ A7-A10 of our review's review-rules pass (our review's checklist research/rechec
 - A10 price_variance_pct: besides the 2-place floor, native's 0.1 band around the value from the row's own invoice_unit_price (L336-355), whichever base the percentage was rounded from (the exact average, the row's price or its price_variance; the exact rounding needs the base the submission used). The other two bases may lie up to 0.01 / po_unit_price x 100 from native's: with the price truncated to cents in the output and the percentage from the 4-place price, 1 line (69ab6970-49f6-444f-825c-7f9e74f4e6fb, PO price 5.80) is 0.131 off, which native rejected and the port accepted; ROUNDed prices stay within 0.049 of native's value (research/review-rules-deep/a10/: A10.md, a unit test of extra:price before and after on the pilot's 393 lines, and a survey of the forms).
 checks.py is made by make_checks.py (unchanged) from tools/deb-port/extras/deb__dbt-three-way-matching.py, whose old version regenerates the old checks.py byte for byte. New cases: rejection-rate-one-place (equivalent, ROUND(rate, 1) in the output) 1 (native 1.0); rejection-rate-whole 0 (native 0.0); variance-pct-whole (both percentages whole) 0 (native 0.0); price-whole-dollars (the price whole) 0 (native 0.0); price-truncated-to-cents (the price truncated to cents) 0 (native 0.0). One self-test run, not a record (sanity_pilot.sh, one container, on a pilot of this set and the official tree, image next-v2-deb-base-8d2b889261b3 (x86_64 build)): percentages-six-places 1 (native 1.0), price-late-rounding 1 (native 1.0), price-rounded-to-cents 1 (native 1.0), weighted-price-simple-average 0 (native 0.0), price-pct-over-invoice-price 0 (native 0.0), rejection-rate-double 0 (native 1.0), fractional-rejection-zero-points 0 (native 1.0), witness 1 (native 1.0); the oracle 1 (evidence/verifier/a7-a10.json). The port is recorded again from the final re-check run on our review's new pilot (record_port.py), not before.
 
-## Stage full (normalization full-3, LAYOUT 3.2 step 3)
+## Stage full in v2 (normalization full-3, LAYOUT 3.2 step 3)
 
 Task version `next-v2-d53a0f36a1667e2d`; archive `deb__dbt-three-way-matching--next-v2-d53a0f36a1667e2d.tar.gz` (sha256 325ebcf695c1). These paths differ from the env stage:
 
@@ -52,3 +52,122 @@ Task version `next-v2-d53a0f36a1667e2d`; archive `deb__dbt-three-way-matching--n
 - `environment/files/setup.sh`: new; the start template's one line, `python3 -I -S /opt/dbt-bench/next-v2/start/materialize || exit 1`. Harbor's singularity backend runs it before its server starts; the docker backend does not use it, since the Docker image carries `/app` built.
 - `environment/docker-compose.yaml`: removed (sha256 47ab28606135). It was the upstream Snowflake-era compose file. Under Harbor 0.25's docker backend it cannot start: its log volumes use `${HOST_VERIFIER_LOGS_PATH}`-style variables that Harbor no longer sets. Its `build:` and `image:` lines would also replace the deployed image. The image sets what the file set (`DB_TYPE=duckdb`, `DUCKDB_PATH` and the Snowflake variables); the re-check ran the image the same way, without compose, and Apptainer ignores compose files.
 - `tests/`: the next-v2 verifier, byte for byte from pilot `pilot-2` (port record sha256 5cc109ea5cae, verifier `next-v2-verifier-a32771c7829d`): 21 paths, except that `tests/next-v2/task.json` also names the aarch64 environment files (none). They come from the aarch64 facts (sha256 a668408939c1), recorded in the task's aarch64 image under the verifier's rule for a second architecture: Python, site-packages, home and the dbt package trees equal to x86_64's, and the start inventory and every expected output byte for byte the same.
+
+## v2.1
+
+Task version `next-v2-644e827134dac0a6`; archive `deb__dbt-three-way-matching--next-v2-644e827134dac0a6.tar.gz`. This tree is v2's with the changes below: `task.toml`, `environment/` and every path they do not name are v2's, byte for byte. The 5 expected files under `tests/next-v2/expected/` that they add or replace were made on x86_64; the aarch64 facts in the v2 section above are about v2's files.
+
+| change | categories | paths |
+|---|---|---|
+| v2.1-1 | V2 | `tests/next-v2/dbt_bench_verifier/` |
+| v2.1-2 | T1 | `instruction.md` |
+| v2.1-3 | T1 | `instruction.md` |
+| v2.1-4 | V2 | `tests/next-v2/checks.py` |
+| v2.1-5 | V2 | `tests/next-v2/checks.py` |
+| v2.1-6 | V2 | `tests/next-v2/checks.py` |
+| v2.1-7 | V2 | `tests/next-v2/checks.py` |
+| v2.1-8 | V2 | `tests/next-v2/checks.py` |
+| v2.1-9 | V2 | `tests/next-v2/expected/original_models.jsonl` |
+| v2.1-10 | V2 | `tests/next-v2/expected/original_models_config.jsonl` (removed) |
+| v2.1-11 | V2 | `tests/next-v2/expected/original_project_files.jsonl` |
+| v2.1-12 | V2 | `tests/next-v2/expected/three_way_match__empty_counts_null.jsonl` |
+| v2.1-13 | V2 | `tests/next-v2/expected/three_way_match__headerless_line_dropped.jsonl` |
+| v2.1-14 | V2 | `tests/next-v2/expected/three_way_match__headerless_line_dropped__empty_counts_null.jsonl` |
+| v2.1-15 | V2 | `tests/next-v2/task.json` |
+| v2.1-16 | V2 | `tests/next-v2/task.json` |
+
+### v2.1-1 (V2)
+
+`tests/next-v2/dbt_bench_verifier/` (verifier 1.1): the rebuild installs the task's dbt packages from the task's own declarations; a relation DuckDB cannot read in full fails as that deliverable; a profile in dbt's home location counts where the task allows it; where a rounding tie exists only when another tie is rounded one way, either neighbour now passes there too, and the values computed from it must follow the answer's choices.
+
+The verifier's rebuild now installs the task's dbt packages from the task's own package declarations and then builds the answer's project with the answer's own files, so an answer that rewrote packages.yml (for example in the hub form of the same packages), ran dbt clean or removed dbt_packages is rebuilt offline instead of failing the rebuild. A deliverable that DuckDB cannot read in full now fails as that deliverable, with DuckDB's error as the reason, instead of ending as a verifier error; its reward stays 0. Where a task allows the dbt profile in dbt's home location, the verifier now finds it there when the project has none. Where a rounding tie exists only when another tie is rounded one way (a nested tie), the verifier now accepts either neighbour there, as at any tie, and the values computed from it must follow the answer's choices; reference files without nested ties are checked exactly as before.
+
+### v2.1-2 (T1)
+
+`instruction.md` (new last paragraph): two sentences state that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered.
+
+Every instruction now says that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered by this: the verifier already required it, and the instructions did not say so.
+
+### v2.1-3 (T1)
+
+`instruction.md` L61: one sentence asks to leave the installed dbt packages in place, since the task's tests run dbt without installing them.
+
+These tasks' own tests run dbt without installing packages, so an answer that removes the installed packages, for example with dbt clean, fails them. The instruction now says to leave the installed dbt packages in place.
+
+### v2.1-4 (V2)
+
+`tests/next-v2/checks.py`: seven line citations now point at the lines they quote (L64, L76, L80, L84, L101, L105-106, L236, L310-311); no verdict changes.
+
+Seven instruction-line citations pointed one to three lines above the lines they quote, since the instruction gained lines above them: the single-model line is 80, the DuckDB profile line 64, the staging and materialization lines 76, 310 and 311, the match_id column line 84, and the price lines 101, 105-106 and 236. Only line numbers change: the rules, their checks and every verdict stay the same.
+
+### v2.1-5 (V2)
+
+`tests/next-v2/checks.py`: the price check accepts no row for the one invoiced PO line whose purchase order has no header; when the row is present, its prices are still checked.
+
+One invoiced PO line belongs to a purchase order with no header in the staged purchase orders. No instruction line says whether such a line is matched: line 234 leaves out only lines without an invoice, and an answer that inner-joins the PO header drops it. Such an answer now passes the price check, which before failed it only for that missing row; when the line is present, its prices are checked as every other line's.
+
+### v2.1-6 (V2)
+
+`tests/next-v2/checks.py`: the staging-reads check reads a VALUES list (a lookup of literal rows) as reading no relation, instead of failing on it.
+
+The staging-reads check walks the model's compiled SQL for the relations it reads, and it stopped with an error at a VALUES list: a model that used a lookup of literal rows failed the check although it read exactly the seven staging models, and native accepted it. A VALUES list now counts as reading no relation; a subquery inside one is still followed, so a read placed there still counts.
+
+### v2.1-7 (V2)
+
+`tests/next-v2/checks.py`: model materialization is checked as dbt resolves it for each original model (L311), and only the staging layer and the macros it calls must stay unchanged (L76, L310); other edits that keep every materialization pass.
+
+Line 311 forbids changing model materialization, and lines 76 and 310 forbid modifying the staging layer. Before, any edit to the project's models configuration and to any original model or macro file failed, even when no model's materialization changed. Now each original model's materialization, as dbt resolves it, must be the same after the rebuild, wherever an answer would set it, and only the staging models and the macros they call must keep their bytes. Other edits that keep every materialization pass; changing an existing model's materialization still fails.
+
+### v2.1-8 (V2)
+
+`tests/next-v2/checks.py`: enabling one of the image's disabled models also fails the materialization rule (L311).
+
+Line 311 forbids changing model materialization. Enabling one of the image's disabled models changes whether it materializes at all, as disabling an enabled model does, which already fails. Before v2.1 such an answer failed too: each of these models is disabled in its own file, and every original model file had to keep its bytes.
+
+### v2.1-9 (V2)
+
+`tests/next-v2/expected/original_models.jsonl`: new, each original model's resolved materialization.
+
+The materialization each original model has before any change, for the materialization rule (line 311).
+
+### v2.1-10 (V2)
+
+`tests/next-v2/expected/original_models_config.jsonl`: removed; the models mapping is no longer compared byte for byte, only each original model's resolved materialization.
+
+The materialization rule compares each original model's resolved materialization (expected/original_models.jsonl), so the project's models mapping is no longer compared byte for byte and this file is unused.
+
+### v2.1-11 (V2)
+
+`tests/next-v2/expected/original_project_files.jsonl`: lists the staging layer's files and the macros it calls only.
+
+The files that must keep their bytes are now the staging layer's (lines 76, 310): its models and the macros they call.
+
+### v2.1-12 (V2)
+
+`tests/next-v2/expected/three_way_match__empty_counts_null.jsonl`: new, receipt_count NULL on the PO lines without receipts.
+
+The reading with the receipt count NULL on the PO lines without receipts.
+
+### v2.1-13 (V2)
+
+`tests/next-v2/expected/three_way_match__headerless_line_dropped.jsonl`: new, the reference rows without the invoiced PO line whose purchase order has no header (392 rows).
+
+The 392-row reading: the reference rows without the one invoiced PO line whose purchase order has no header, every other row unchanged.
+
+### v2.1-14 (V2)
+
+`tests/next-v2/expected/three_way_match__headerless_line_dropped__empty_counts_null.jsonl`: new, the 392-row reading with receipt_count NULL on the PO lines without receipts.
+
+The two readings crossed: without the invoiced PO line whose purchase order has no header, and with the receipt count NULL on the PO lines without receipts.
+
+### v2.1-15 (V2)
+
+`tests/next-v2/task.json`: three_way_match also accepts the 392-row reading without the invoiced PO line whose purchase order has no header.
+
+The reference keeps the invoiced PO line whose purchase order has no header; an answer that inner-joins the PO header leaves that one line out, and no instruction line rules on it. The deliverable now also accepts the reference without that line; every other row is still compared as before.
+
+### v2.1-16 (V2)
+
+`tests/next-v2/task.json`: three_way_match also accepts a NULL receipt_count on the PO lines without receipts (0 or NULL on all of them, not both).
+
+receipt_count counts a PO line's receipts (line 249). Line 314 states 0 for the receipt, accepted and rejected quantities of a line without receipts, not for this count, and a count taken from a left-joined per-line aggregate leaves NULL there. The deliverable now also accepts NULL receipt counts on exactly those lines, in both row readings; one answer may not mix NULL and 0.

@@ -1,6 +1,6 @@
 # Changes in next-v2: ade__ade-bench-f1002
 
-Base: original original-e9aa227cc10ccabf (tree e9aa227cc10c). change.json sha256 8e9526e49ef6.
+Base: original original-e9aa227cc10ccabf (tree e9aa227cc10c). change.json sha256 8e9526e49ef6. v2.1: task version `next-v2-970e465288ea9520`, archive `ade__ade-bench-f1002--next-v2-970e465288ea9520.tar.gz`; the last section, v2.1, lists what changed since v2.
 
 | change | categories | paths |
 |---|---|---|
@@ -78,10 +78,31 @@ Deps sentence (LAYOUT 4.3; our review's ruling of 2026-12-02 on this sentence): 
 
 Release wording: env/env.json's "schema" string becomes "next-v2-env/1", so the environment manifest no longer carries an internal name. Nothing else in env.json changes: the same items and the same files with the same sha256. Assembly, the clock scan and the image build read only the items and their files, never that string, so the assembled environment differs only in this file. env/env.json goes from df22f773d72e to 0ef2a24f6aa1. Earlier citations now carry the new sha256: env/env.json in C4. No check reads it, so the verdicts stand.
 
-## Stage full (normalization full-3, LAYOUT 3.2 step 3)
+## Stage full in v2 (normalization full-3, LAYOUT 3.2 step 3)
 
 Task version `next-v2-85b335559b17d108`; archive `ade__ade-bench-f1002--next-v2-85b335559b17d108.tar.gz` (sha256 b55528cd8a33). These paths differ from the env stage:
 
 - `task.toml`: `docker_image = "next-v2-ade-f1002-6a78d242d926"`, the environment's id (not set before).
 - `environment/next-v2-image.json`: new; names the environment `next-v2-ade-f1002-6a78d242d926` (family `ade-f1002`), which tools/deploy_task.py maps to the image for each backend.
 - `tests/`: the next-v2 verifier, byte for byte from pilot `pilot-4` (port record sha256 6181b4e57ed6, verifier `next-v2-verifier-a32771c7829d`): 21 paths, except that `tests/next-v2/task.json` also names the aarch64 environment files (none). They come from the aarch64 facts (sha256 93de10414ed1), recorded in the task's aarch64 image under the verifier's rule for a second architecture: Python, site-packages, home and the dbt package trees equal to x86_64's, and the start inventory and every expected output byte for byte the same.
+
+## v2.1
+
+Task version `next-v2-970e465288ea9520`; archive `ade__ade-bench-f1002--next-v2-970e465288ea9520.tar.gz`. This tree is v2's with the changes below: `task.toml`, `environment/` and every path they do not name are v2's, byte for byte.
+
+| change | categories | paths |
+|---|---|---|
+| v2.1-1 | V2 | `tests/next-v2/dbt_bench_verifier/` |
+| v2.1-2 | T1 | `instruction.md` |
+
+### v2.1-1 (V2)
+
+`tests/next-v2/dbt_bench_verifier/` (verifier 1.1): the rebuild installs the task's dbt packages from the task's own declarations; a relation DuckDB cannot read in full fails as that deliverable; a profile in dbt's home location counts where the task allows it; where a rounding tie exists only when another tie is rounded one way, either neighbour now passes there too, and the values computed from it must follow the answer's choices.
+
+The verifier's rebuild now installs the task's dbt packages from the task's own package declarations and then builds the answer's project with the answer's own files, so an answer that rewrote packages.yml (for example in the hub form of the same packages), ran dbt clean or removed dbt_packages is rebuilt offline instead of failing the rebuild. A deliverable that DuckDB cannot read in full now fails as that deliverable, with DuckDB's error as the reason, instead of ending as a verifier error; its reward stays 0. Where a task allows the dbt profile in dbt's home location, the verifier now finds it there when the project has none. Where a rounding tie exists only when another tie is rounded one way (a nested tie), the verifier now accepts either neighbour there, as at any tie, and the values computed from it must follow the answer's choices; reference files without nested ties are checked exactly as before.
+
+### v2.1-2 (T1)
+
+`instruction.md` (new last paragraph): two sentences state that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered.
+
+Every instruction now says that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered by this: the verifier already required it, and the instructions did not say so.

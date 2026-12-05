@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-coupon-effectiveness
 
-Base: original original-f4915bfcf8566111 (tree f4915bfcf856). change.json sha256 44e68644c2e1.
+Base: original original-f4915bfcf8566111 (tree f4915bfcf856). change.json sha256 44e68644c2e1. v2.1: task version `next-v2-0d9a7894c41f7d9f`, archive `deb__dbt-coupon-effectiveness--next-v2-0d9a7894c41f7d9f.tar.gz`; the last section, v2.1, lists what changed since v2.
 
 | change | categories | paths |
 |---|---|---|
@@ -69,7 +69,7 @@ next-v2 verifier port (our review verifier/PORTING.md be9ac327b083; DEB audit po
 
 Deps sentence (LAYOUT 4.3; our review's ruling of 2026-12-02 on this sentence): instruction.md gets one last line, after a blank line: 'There is no network access.' The project uses no dbt packages, so it gets the variant LAYOUT 4.3 now names for that case; the task runs without network. The last line, after one blank line (the old text without its trailing newlines, a blank line, the sentence), so no earlier line moves. The 65 instructions that carry LAYOUT 4.3's sentence have no single place: the 30 Spider ones a bullet under Execution Requirements, 3 lines from the end; the 35 DEB ones mostly under dbt Profile Setup, 8-9 lines from the end (there it would move later lines, among them T1 sentences that change entries cite by line); ADE instructions have no such section. Our review's rule: 'If they have no fixed place, make it the last line, so no cited line moves.' The instruction's sha256 goes from e254c9b89963 to 007c3f2b91ff; every earlier line is unchanged. No check reads the instruction, so the verdicts stand; the task is re-assembled and piloted (oracle and nop).
 
-## Stage full (normalization full-3, LAYOUT 3.2 step 3)
+## Stage full in v2 (normalization full-3, LAYOUT 3.2 step 3)
 
 Task version `next-v2-e1224e5155d98d09`; archive `deb__dbt-coupon-effectiveness--next-v2-e1224e5155d98d09.tar.gz` (sha256 7f8ee5922cbe). These paths differ from the env stage:
 
@@ -78,3 +78,108 @@ Task version `next-v2-e1224e5155d98d09`; archive `deb__dbt-coupon-effectiveness-
 - `environment/files/setup.sh`: new; the start template's one line, `python3 -I -S /opt/dbt-bench/next-v2/start/materialize || exit 1`. Harbor's singularity backend runs it before its server starts; the docker backend does not use it, since the Docker image carries `/app` built.
 - `environment/docker-compose.yaml`: removed (sha256 47ab28606135). It was the upstream Snowflake-era compose file. Under Harbor 0.25's docker backend it cannot start: its log volumes use `${HOST_VERIFIER_LOGS_PATH}`-style variables that Harbor no longer sets. Its `build:` and `image:` lines would also replace the deployed image. The image sets what the file set (`DB_TYPE=duckdb`, `DUCKDB_PATH` and the Snowflake variables); the re-check ran the image the same way, without compose, and Apptainer ignores compose files.
 - `tests/`: the next-v2 verifier, byte for byte from pilot `pilot-3` (port record sha256 c613f6a12f7c, verifier `next-v2-verifier-a32771c7829d`): 25 paths, except that `tests/next-v2/task.json` also names the aarch64 environment files (none). They come from the aarch64 facts (sha256 c8327f99b94b), recorded in the task's aarch64 image under the verifier's rule for a second architecture: Python, site-packages, home and the dbt package trees equal to x86_64's, and the start inventory and every expected output byte for byte the same.
+
+## v2.1
+
+Task version `next-v2-0d9a7894c41f7d9f`; archive `deb__dbt-coupon-effectiveness--next-v2-0d9a7894c41f7d9f.tar.gz`. This tree is v2's with the changes below: `task.toml`, `environment/` and every path they do not name are v2's, byte for byte. The 9 expected files under `tests/next-v2/expected/` that they add or replace were made on x86_64; the aarch64 facts in the v2 section above are about v2's files.
+
+| change | categories | paths |
+|---|---|---|
+| v2.1-1 | V2 | `tests/next-v2/dbt_bench_verifier/` |
+| v2.1-2 | T1 | `instruction.md` |
+| v2.1-3 | T1 | `instruction.md` |
+| v2.1-4 | T1 | `instruction.md` |
+| v2.1-5 | V2 | `tests/next-v2/expected/_one_letter.jsonl` |
+| v2.1-6 | V2 | `tests/next-v2/expected/coupon_effectiveness__codes_stored.jsonl` |
+| v2.1-7 | V2 | `tests/next-v2/expected/coupon_effectiveness__codes_stored__promotion_id_stored.jsonl` |
+| v2.1-8 | V2 | `tests/next-v2/expected/coupon_effectiveness__promotion_id_stored.jsonl` |
+| v2.1-9 | V2 | `tests/next-v2/expected/coupon_summary__codes_stored.jsonl` |
+| v2.1-10 | V2 | `tests/next-v2/expected/coupon_summary__codes_stored__distinct_order_revenue.jsonl` |
+| v2.1-11 | V2 | `tests/next-v2/expected/coupon_trends__promotion_id_stored.jsonl` |
+| v2.1-12 | V2 | `tests/next-v2/expected/int_coupon_redemptions__redemption_id_stored.jsonl` |
+| v2.1-13 | V2 | `tests/next-v2/expected/ties.json` |
+| v2.1-14 | V2 | `tests/next-v2/task.json` |
+
+### v2.1-1 (V2)
+
+`tests/next-v2/dbt_bench_verifier/` (verifier 1.1): the rebuild installs the task's dbt packages from the task's own declarations; a relation DuckDB cannot read in full fails as that deliverable; a profile in dbt's home location counts where the task allows it; where a rounding tie exists only when another tie is rounded one way, either neighbour now passes there too, and the values computed from it must follow the answer's choices.
+
+The verifier's rebuild now installs the task's dbt packages from the task's own package declarations and then builds the answer's project with the answer's own files, so an answer that rewrote packages.yml (for example in the hub form of the same packages), ran dbt clean or removed dbt_packages is rebuilt offline instead of failing the rebuild. A deliverable that DuckDB cannot read in full now fails as that deliverable, with DuckDB's error as the reason, instead of ending as a verifier error; its reward stays 0. Where a task allows the dbt profile in dbt's home location, the verifier now finds it there when the project has none. Where a rounding tie exists only when another tie is rounded one way (a nested tie), the verifier now accepts either neighbour there, as at any tie, and the values computed from it must follow the answer's choices; reference files without nested ties are checked exactly as before.
+
+### v2.1-2 (T1)
+
+`instruction.md` (new last paragraph): two sentences state that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered.
+
+Every instruction now says that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered by this: the verifier already required it, and the instructions did not say so.
+
+### v2.1-3 (T1)
+
+`instruction.md` L324: one sentence asks to leave the installed dbt packages in place, since the task's tests run dbt without installing them.
+
+These tasks' own tests run dbt without installing packages, so an answer that removes the installed packages, for example with dbt clean, fails them. The instruction now says to leave the installed dbt packages in place.
+
+### v2.1-4 (T1)
+
+`instruction.md` L267: coupon_summary's high_performer_count and excellent_efficiency_count are 0, not NULL, for a group with no such promotion, as the reference and every expected file already hold; answers with NULL there are still rejected, now on a stated rule.
+
+high_performer_count and excellent_efficiency_count (L266-L267) count the High Performer and the Excellent promotions of each group. A group with no such promotion could report 0 or NULL; the reference and every expected coupon_summary file hold 0 (in the upper-cased grouping 11 of 16 groups have no High Performer and 4 no Excellent promotion; in the stored-code grouping 14 and 6 of 19). The sentence states the 0, so the counts have one form; an answer with NULL there is rejected on a stated rule.
+
+### v2.1-5 (V2)
+
+`tests/next-v2/expected/_one_letter.jsonl`: the stored-code coupon_summary files join the reading that keeps the one-letter code F; mixing the two readings across tables is still rejected.
+
+A project check holds the one-letter discount type of promotion 3ab2c5ec to one reading across coupon_effectiveness and coupon_summary (expanded to FREE_ITEM in both, or kept as F in both); this file maps each reading to its coupon_summary files. The stored-code summary files keep F, so they belong to the kept reading: an answer that keeps F in both tables passes, and one that expands it in one table and keeps it in the other is still rejected.
+
+### v2.1-6 (V2)
+
+`tests/next-v2/expected/coupon_effectiveness__codes_stored.jsonl` (new): coupon_effectiveness with promotion_type and discount_type as stored (10 cells not upper-cased); every other cell as in the reference.
+
+L197-L198 report each promotion's type and discount type, and no line asks to normalize how they are written; the start data stores some codes in lower case, and the task's original tests accept them as stored. The reference upper-cases the codes; reporting them as stored is a reasonable reading too. No metric, rank or label depends on the case of the codes, so only these cells change.
+
+### v2.1-7 (V2)
+
+`tests/next-v2/expected/coupon_effectiveness__codes_stored__promotion_id_stored.jsonl` (new): coupon_effectiveness with both the codes and the 2 padded promotion ids as stored.
+
+Keeping the codes as stored (L197-L198) and keeping the promotion ids as stored (L195) are independent choices, so an answer can make both; this file is the reference with both.
+
+### v2.1-8 (V2)
+
+`tests/next-v2/expected/coupon_effectiveness__promotion_id_stored.jsonl` (new): coupon_effectiveness with the 2 padded promotion ids as stored; every other cell as in the reference.
+
+L195 reports the promotion identifier, and no line asks to clean it; 2 of the 27 promotion ids are stored with trailing spaces. The reference trims them; reporting the id as stored is a reasonable reading too. Ids are still trimmed where usage, coupons and promotions join, so an answer that loses these promotions' redemptions is still rejected.
+
+### v2.1-9 (V2)
+
+`tests/next-v2/expected/coupon_summary__codes_stored.jsonl` (new): coupon_summary grouped by the codes as stored (19 groups, one-letter codes kept), every metric derived as in the reference.
+
+L249 aggregates by promotion_type and discount_type, and no line asks to normalize the codes; grouping by the codes as stored is a reasonable reading, and the task's original tests accept it. In that reading codes that differ only in case form separate groups and the one-letter codes stay as stored, so this file is that grouping with every metric computed as in the reference (L255-L267, ordered as L269 asks). A summary that groups by stored case but expands 'F' is not one well-defined reading, because expanding 'F' presupposes a chosen form for the type names, which is the normalization such an answer skipped; it is still rejected.
+
+### v2.1-10 (V2)
+
+`tests/next-v2/expected/coupon_summary__codes_stored__distinct_order_revenue.jsonl` (new): the stored-code grouping of coupon_summary with the revenue share over distinct orders.
+
+pct_of_total_revenue (L265) already has two accepted readings, the share of the groups' redemption revenue or of distinct orders' revenue, and that choice is independent of how the codes are grouped; so the stored-code grouping has a file for each.
+
+### v2.1-11 (V2)
+
+`tests/next-v2/expected/coupon_trends__promotion_id_stored.jsonl` (new): coupon_trends with the 2 padded promotion ids as stored; every other cell as in the reference.
+
+L282 reports the promotion identifier, and no line asks to clean it; 2 of the 27 promotion ids are stored with trailing spaces. Reporting them as stored is a reasonable reading, as in coupon_effectiveness, and it leaves the row order L304 asks for unchanged.
+
+### v2.1-12 (V2)
+
+`tests/next-v2/expected/int_coupon_redemptions__redemption_id_stored.jsonl` (new): int_coupon_redemptions with the redemption ids as stored (5 keep trailing spaces); every other cell as in the reference.
+
+L74 asks for a unified redemption view with all relevant details, and no line asks to clean the redemption id; 5 of the 53 redemption ids it reports are stored with trailing spaces. The reference trims them; keeping the id as stored is a reasonable reading too. Ids are still trimmed where tables join, so an answer that loses redemptions to padded ids is still rejected.
+
+### v2.1-13 (V2)
+
+`tests/next-v2/expected/ties.json`: ties scoped to the expected files they were derived on, with two ties added for the stored-code coupon_summary files; the accepted values in the reference files are unchanged.
+
+Some cells have two lawful values, depending on how an answer rounds or ranks (for example an average computed from rounded totals); the ties list them. They were derived on the upper-cased grouping of coupon_summary, which the stored-code grouping changes: (BUNDLE, PERCENT_OFF) holds one promotion instead of two, so its average no longer has two values; promotion c7e92950 is (BOGO, free_item) as stored, so its tier moves the count of that group, not of (BOGO, FREE_ITEM); and (bogo, FREE_ITEM) has an average of its own with two lawful values. Each tie now names the files it was derived on, with the stored-code twins added, so an answer with stored codes is not failed by a tie of the other grouping, and answers accepted before are accepted as before.
+
+### v2.1-14 (V2)
+
+`tests/next-v2/task.json`: int_coupon_redemptions, coupon_effectiveness, coupon_summary and coupon_trends also accept the type codes and ids as the start data stores them (one reading per expected file; 2, 4, 6 and 2 files); the reference files pass as before.
+
+The start data stores some type codes in lower case (for example bogo, free_item) and 2 of the 27 promotion ids and 5 of the 53 redemption ids with trailing spaces. No line asks to normalize how these values are written (L195-L198, L249, L253-L254, L282), and the task's original tests accept the codes as stored, so reporting them as stored is a reasonable reading. Each deliverable now also accepts its stored forms, one reading per file: stored redemption ids (int_coupon_redemptions); stored codes, stored promotion ids, or both (coupon_effectiveness); the grouping by stored codes with either revenue share (coupon_summary); stored promotion ids (coupon_trends). The reference rows pass as before. Ids are still trimmed for joins, amounts parsed and reloaded usage rows dropped: answers that lose or double redemptions are still rejected.

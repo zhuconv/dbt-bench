@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-payment-fraud-analysis
 
-Base: variant phase4-instruction-d72295b539bf664b (tree cd6250798542). change.json sha256 1f6f6bc0aae1.
+Base: variant phase4-instruction-d72295b539bf664b (tree cd6250798542). change.json sha256 1f6f6bc0aae1. v2.1: task version `next-v2-a022bea5d32c03ab`, archive `deb__dbt-payment-fraud-analysis--next-v2-a022bea5d32c03ab.tar.gz`; the last section, v2.1, lists what changed since v2.
 
 | change | categories | paths |
 |---|---|---|
@@ -81,7 +81,7 @@ Empty counts (2026-12-02; the deep review-rules pass, flag D1; our review's R4 s
 Verifier port (PORTING.md) from the phase-2 audit: the payment-stockout-v1 suite (validation/phase2-review-v1/deb_commerce/payment-stockout-v1), run for this task by validation/deb/dbt-payment-fraud-analysis/audit_phase2_v1 (audit.py, check.py), each file's sha256 checked against contract.yaml code_refs. Expected rows: derive.py runs the audit's own derivation and checks that it reproduces the audit's recorded run from the start database (verifier/audited.json). Deliverables: the four relations in fraud_analytics with the audit's keys and columns, extra columns allowed; every cell compared, the counts and amounts exactly. No column types are declared (L56-66), so values only, the counts integral in any numeric type (the type ruling). Of the audit's open readings the port keeps the ones the instruction states: pending_count counts AUTHORIZED as pending (C1, L56), and pct_of_total_orders is over the scored orders (L68). The fractions (L70) use the tie rule (round_places 4; 9 amount_per_day cells are exactly halfway, and is_high_velocity is the same from every lawful rounding, so no ties). anomaly_flags (L66) is checked in checks.py: each payment's flags, in any order, each once, spaces around the commas allowed. checks.py also holds the profile name (package rule) and path (profile_path) and reads_inputs (L49). Dropped: echo $DB_TYPE first (DB_TYPE is pinned), DBT_PROFILES_DIR in the agent's shell, unknown outcomes. 70 cases plus the oracle, all as expected: the witness, 12 equivalents and 57 negatives, 43 of them from the audit's 44 rule proofs (late-echo is not ported); every negative names its expected failure (case.json expect_failed). The recorded run was at normal load (run_cases.py rules; max 1-minute load 49.9 on 64 cores).
 2026-12-02 (the deep review-rules pass, reports/2026-12-02-review-rules-deep.md 3e55df17eed7; our review's rulings in decisions.md 2026-12-02, third to fifth batches; evidence/review-2026-12-02.json): no rule changes. The instruction now states is_high_velocity's type (C8), the payment dates' type (C9) and the empty counts (C10). New negatives: velocity-flag-text, velocity-flag-integer, payment-dates-timestamp, failed-count-null, failed-payment-count-null, failure-rate-2-places (flag C1), and own-schema-test-fails, named native. That last one is the looseness our review kept (option (a), third batch (1)): native runs dbt build and requires exit 0 (test_outputs.py L307-310), while the port's rebuild runs deps and run, so a submission whose own schema test fails scores 0 only through native. This port's record is the re-check's new pilot and run; the pilot and summary above are its 2026-12-01 record, before these changes. Check run, not a record: out/review-fixes/deb__dbt-payment-fraud-analysis/run-1. Re-recorded on 2026-12-02 from the final re-check (plan 766b2ffb79f2), after every g and x group of the port was done: the pilot is out/recheck/deb__dbt-payment-fraud-analysis/pilot-2 (port-record.json 0435e0998561), and the cases summaries are the summary.json of the groups g1, g2, g3, from the lanes that ran them (the oracle in g1; the shared nop group left out): 78 cases, every one as expected at normal load (highest 1-minute load 59.87 on 64 cores). They replace the earlier record named above, which stays at out/verifier-pilot/deb__dbt-payment-fraud-analysis/build-2 and out/verifier-pilot/deb__dbt-payment-fraud-analysis/cases-1/summary.json.
 
-## Stage full (normalization full-3, LAYOUT 3.2 step 3)
+## Stage full in v2 (normalization full-3, LAYOUT 3.2 step 3)
 
 Task version `next-v2-ae1117a012253283`; archive `deb__dbt-payment-fraud-analysis--next-v2-ae1117a012253283.tar.gz` (sha256 23854de4ce02). These paths differ from the env stage:
 
@@ -90,3 +90,24 @@ Task version `next-v2-ae1117a012253283`; archive `deb__dbt-payment-fraud-analysi
 - `environment/files/setup.sh`: new; the start template's one line, `python3 -I -S /opt/dbt-bench/next-v2/start/materialize || exit 1`. Harbor's singularity backend runs it before its server starts; the docker backend does not use it, since the Docker image carries `/app` built.
 - `environment/docker-compose.yaml`: removed (sha256 47ab28606135). It was the upstream Snowflake-era compose file. Under Harbor 0.25's docker backend it cannot start: its log volumes use `${HOST_VERIFIER_LOGS_PATH}`-style variables that Harbor no longer sets. Its `build:` and `image:` lines would also replace the deployed image. The image sets what the file set (`DB_TYPE=duckdb`, `DUCKDB_PATH` and the Snowflake variables); the re-check ran the image the same way, without compose, and Apptainer ignores compose files.
 - `tests/`: the next-v2 verifier, byte for byte from pilot `pilot-2` (port record sha256 0435e0998561, verifier `next-v2-verifier-a32771c7829d`): 21 paths, except that `tests/next-v2/task.json` also names the aarch64 environment files (none). They come from the aarch64 facts (sha256 99b957449354), recorded in the task's aarch64 image under the verifier's rule for a second architecture: Python, site-packages, home and the dbt package trees equal to x86_64's, and the start inventory and every expected output byte for byte the same.
+
+## v2.1
+
+Task version `next-v2-a022bea5d32c03ab`; archive `deb__dbt-payment-fraud-analysis--next-v2-a022bea5d32c03ab.tar.gz`. This tree is v2's with the changes below: `task.toml`, `environment/` and every path they do not name are v2's, byte for byte.
+
+| change | categories | paths |
+|---|---|---|
+| v2.1-1 | V2 | `tests/next-v2/dbt_bench_verifier/` |
+| v2.1-2 | T1 | `instruction.md` |
+
+### v2.1-1 (V2)
+
+`tests/next-v2/dbt_bench_verifier/` (verifier 1.1): the rebuild installs the task's dbt packages from the task's own declarations; a relation DuckDB cannot read in full fails as that deliverable; a profile in dbt's home location counts where the task allows it; where a rounding tie exists only when another tie is rounded one way, either neighbour now passes there too, and the values computed from it must follow the answer's choices.
+
+The verifier's rebuild now installs the task's dbt packages from the task's own package declarations and then builds the answer's project with the answer's own files, so an answer that rewrote packages.yml (for example in the hub form of the same packages), ran dbt clean or removed dbt_packages is rebuilt offline instead of failing the rebuild. A deliverable that DuckDB cannot read in full now fails as that deliverable, with DuckDB's error as the reason, instead of ending as a verifier error; its reward stays 0. Where a task allows the dbt profile in dbt's home location, the verifier now finds it there when the project has none. Where a rounding tie exists only when another tie is rounded one way (a nested tie), the verifier now accepts either neighbour there, as at any tie, and the values computed from it must follow the answer's choices; reference files without nested ties are checked exactly as before.
+
+### v2.1-2 (T1)
+
+`instruction.md` (new last paragraph): two sentences state that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered.
+
+Every instruction now says that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered by this: the verifier already required it, and the instructions did not say so.

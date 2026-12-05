@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-test-orders-filter
 
-Base: original original-140348aefe2d4838 (tree 140348aefe2d). change.json sha256 3cb6ce8b4d06.
+Base: original original-140348aefe2d4838 (tree 140348aefe2d). change.json sha256 3cb6ce8b4d06. v2.1: task version `next-v2-82d6137aaca3117f`, archive `deb__dbt-test-orders-filter--next-v2-82d6137aaca3117f.tar.gz`; the last section, v2.1, lists what changed since v2.
 
 | change | categories | paths |
 |---|---|---|
@@ -63,7 +63,7 @@ The instruction requires running `echo $DB_TYPE` before writing any code; the re
 
 Verifier port (PORTING.md) from the phase-2 audit validation/deb/dbt-test-orders-filter/audit_phase2_v1 (policy.json, check.py, workflow.py, project_workflow.py, derive_expected.py, observed_schema.json; engine shared_projects/test-orders-hr-v1/orders_hr_audit_v4.py, kind 'orders'), each file's sha256 checked against contract.yaml code_refs (port.json ported_from). Expected rows: derive.py runs the audit's own derivation over the start database's main.orders (2037 rows, equal to the audit's input capture) and checks that it reproduces the audit's recorded run row for row (verifier/audited.json, from independent-derived-v1.json e22bf31a...); the expected rows then hold the exact source values. Deliverable: main.production_sales, a table (L7, L64; built as table or incremental), keyed by order_id, with every column of main.orders plus order_date: 110 columns, extra columns allowed. Keeping all the columns is the gold change C5 (the instruction's "Preserve all columns"; +105 columns against old gold); we decided on 2026-12-01 that it stays. The port follows the text. Rows: the three purpose flags exclude an order, a NULL flag does not, and nothing else does (C1; 1950 rows, where the other readings give 1930 or 1913). order_date is the date part of ordered_at (C3). The amount columns are rounded to 2 places (C2, L67) and judged with round_places 2 (the tie rule): 323 cells are exact half cents, 154 of them where half-up and half-even differ; no other cell is computed from a rounded amount, so no ties. Types per our review's type ruling (decisions.md "Declared types", L56-60): VARCHAR any string type, order_date DATE, grand_total any DECIMAL; the other 105 columns declare no type, so values only. The rebuild runs deps, then the model with its ancestors, with the project's own profile. checks.py holds the profile name (L39, the package's profile rule) and path (L43). Dropped: unresolved_policy (settled by C1), echo $DB_TYPE first and the backend check (DB_TYPE is pinned), DBT_PROFILES_DIR in the agent's shell (the rebuild uses the project's own profiles.yml), deps before run (C4), unknown outcomes. Not ported, as in the audit for kind 'orders': the model's path and source_or_ref (the instruction states neither). 39 cases plus the oracle, all as expected: the witness, 14 equivalents and 24 negatives. 12 of the cases are the audit's case proofs (old-*: 11 negatives and 1 equivalent); every negative names its expected failure (case.json expect_failed). The recorded run, cases-2 on build-1 with 3 jobs, was at normal load (run_cases.py rules; max 1-minute load 44.73 on 64 cores). cases-1 on the same build (40/40 as expected) ran through a load spike (99.12) and is not recorded (out/verifier-pilot/deb__dbt-test-orders-filter/cases-1.NOT-RECORDED.txt). 2026-12-02 (the deep review-rules pass, reports/2026-12-02-review-rules-deep.md 3e55df17eed7): 2 new negatives, grand-total-varchar, order-id-null, for C flags (forms native and the port both reject that no case exercised); the port itself is unchanged. They run as extra groups in the re-check on its current pilot, and that run is their record (our decision log, 2026-12-02 fifth batch). Re-recorded on 2026-12-02 from the final re-check (plan 766b2ffb79f2), after every g and x group of the port was done: the pilot is out/recheck/deb__dbt-test-orders-filter/pilot (port-record.json b082d246a300), and the cases summaries are the summary.json of the groups g1, g2, g3, from the lanes that ran them (the oracle in g1; the shared nop group left out): 42 cases, every one as expected at normal load (highest 1-minute load 52.61 on 64 cores). They replace the earlier record named above, which stays at out/verifier-pilot/deb__dbt-test-orders-filter/build-1 and out/verifier-pilot/deb__dbt-test-orders-filter/cases-2/summary.json.
 
-## Stage full (normalization full-3, LAYOUT 3.2 step 3)
+## Stage full in v2 (normalization full-3, LAYOUT 3.2 step 3)
 
 Task version `next-v2-e5b7e5267c02d34d`; archive `deb__dbt-test-orders-filter--next-v2-e5b7e5267c02d34d.tar.gz` (sha256 db7a64ca125f). These paths differ from the env stage:
 
@@ -72,3 +72,38 @@ Task version `next-v2-e5b7e5267c02d34d`; archive `deb__dbt-test-orders-filter--n
 - `environment/files/setup.sh`: new; the start template's one line, `python3 -I -S /opt/dbt-bench/next-v2/start/materialize || exit 1`. Harbor's singularity backend runs it before its server starts; the docker backend does not use it, since the Docker image carries `/app` built.
 - `environment/docker-compose.yaml`: removed (sha256 47ab28606135). It was the upstream Snowflake-era compose file. Under Harbor 0.25's docker backend it cannot start: its log volumes use `${HOST_VERIFIER_LOGS_PATH}`-style variables that Harbor no longer sets. Its `build:` and `image:` lines would also replace the deployed image. The image sets what the file set (`DB_TYPE=duckdb`, `DUCKDB_PATH` and the Snowflake variables); the re-check ran the image the same way, without compose, and Apptainer ignores compose files.
 - `tests/`: the next-v2 verifier, byte for byte from pilot `pilot` (port record sha256 b082d246a300, verifier `next-v2-verifier-a32771c7829d`): 17 paths, except that `tests/next-v2/task.json` also names the aarch64 environment files (none). They come from the aarch64 facts (sha256 830415ae8f70), recorded in the task's aarch64 image under the verifier's rule for a second architecture: Python, site-packages, home and the dbt package trees equal to x86_64's, and the start inventory and every expected output byte for byte the same.
+
+## v2.1
+
+Task version `next-v2-82d6137aaca3117f`; archive `deb__dbt-test-orders-filter--next-v2-82d6137aaca3117f.tar.gz`. This tree is v2's with the changes below: `task.toml`, `environment/` and every path they do not name are v2's, byte for byte.
+
+| change | categories | paths |
+|---|---|---|
+| v2.1-1 | V2 | `tests/next-v2/task.json` |
+| v2.1-2 | V2 | `tests/next-v2/dbt_bench_verifier/` |
+| v2.1-3 | T1 | `instruction.md` |
+| v2.1-4 | V2 | `tests/next-v2/task.json` |
+
+### v2.1-1 (V2)
+
+`tests/next-v2/task.json`: a column NULL in every row of the reference, whose type no line gives, may have any type.
+
+These columns are NULL in every row of the reference, and the instruction gives them no SQL type, so their declared types only repeated the reference's own choice: an answer whose NULL column had another type, such as the INTEGER that an untyped NULL gets, matched every value and failed only the type check. Any SQL type is accepted now; the values check still requires NULL in every row.
+
+### v2.1-2 (V2)
+
+`tests/next-v2/dbt_bench_verifier/` (verifier 1.1): the rebuild installs the task's dbt packages from the task's own declarations; a relation DuckDB cannot read in full fails as that deliverable; a profile in dbt's home location counts where the task allows it; where a rounding tie exists only when another tie is rounded one way, either neighbour now passes there too, and the values computed from it must follow the answer's choices.
+
+The verifier's rebuild now installs the task's dbt packages from the task's own package declarations and then builds the answer's project with the answer's own files, so an answer that rewrote packages.yml (for example in the hub form of the same packages), ran dbt clean or removed dbt_packages is rebuilt offline instead of failing the rebuild. A deliverable that DuckDB cannot read in full now fails as that deliverable, with DuckDB's error as the reason, instead of ending as a verifier error; its reward stays 0. Where a task allows the dbt profile in dbt's home location, the verifier now finds it there when the project has none. Where a rounding tie exists only when another tie is rounded one way (a nested tie), the verifier now accepts either neighbour there, as at any tie, and the values computed from it must follow the answer's choices; reference files without nested ties are checked exactly as before.
+
+### v2.1-3 (T1)
+
+`instruction.md` (new last paragraph): two sentences state that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered.
+
+Every instruction now says that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered by this: the verifier already required it, and the instructions did not say so.
+
+### v2.1-4 (V2)
+
+`tests/next-v2/task.json`: a column NULL in every row of the reference, whose type no line gives, may have any type.
+
+These columns are NULL in every row of the reference, and the instruction gives them no SQL type, so their declared types only repeated the reference's own choice: an answer whose NULL column had another type, such as the INTEGER that an untyped NULL gets, matched every value and failed only the type check. Any SQL type is accepted now; the values check still requires NULL in every row.

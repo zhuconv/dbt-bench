@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-customer-cltv-forecasting
 
-Base: next-v1-archive next-v1-6a7350aea7344098 (tree ff1d57153922). change.json sha256 6ead7e0fa728.
+Base: next-v1-archive next-v1-6a7350aea7344098 (tree ff1d57153922). change.json sha256 6ead7e0fa728. v2.1: task version `next-v2-a7f94738c83a9db3`, archive `deb__dbt-customer-cltv-forecasting--next-v2-a7f94738c83a9db3.tar.gz`; the last section, v2.1, lists what changed since v2.
 
 | change | categories | paths |
 |---|---|---|
@@ -36,7 +36,7 @@ LAYOUT 3.2 step 4 / 4.3 generic change (our review, 2026-12-01: add it to each s
 
 Group-4 negatives for the C flags of our review's review-rules pass (notes/deb__dbt-customer-cltv-forecasting.md; our review, 2026-12-02 08:23Z: add them under group 4, no ruling needed; research/review-rules-deep/rulings-20261202-c.md, message 3). Each is a form native rejects and the port rejects too, which no case exercised: avg-order-value-one-place (avg_order_value rounded to 1 place (still typed DECIMAL(18,2)); expect_failed native, deliverables:rpt_customer_cltv_forecast: self-test reward 0, native 0.0); null-customer-kept (the customer filter dropped from valid_orders; expect_failed native, deliverables:rpt_customer_cltv_forecast: self-test reward 0, native 0.0). The C1 form exists in this data, so the flag's condition holds: 40 valid orders (not cancelled, dated, on or before the latest order date) with a NULL customer_id (a read-only probe of the image's database, research/review-rules-deep/probe/c_probe.py). Cases only: the verifier's rules, its other cases and the tree are unchanged; make_cases.py regenerated every existing case byte for byte. One self-test run, not a record (sanity_pilot.sh, one container, on a pilot of this set, image next-v2-deb-base-8d2b889261b3 (x86_64 build)): the oracle 1 (evidence/verifier/c-negatives.json). The cases run as extra groups of the final re-check on the current pilot.
 
-## Stage full (normalization full-3, LAYOUT 3.2 step 3)
+## Stage full in v2 (normalization full-3, LAYOUT 3.2 step 3)
 
 Task version `next-v2-b8e471dc356a8e49`; archive `deb__dbt-customer-cltv-forecasting--next-v2-b8e471dc356a8e49.tar.gz` (sha256 608970790e0d). These paths differ from the env stage:
 
@@ -45,3 +45,38 @@ Task version `next-v2-b8e471dc356a8e49`; archive `deb__dbt-customer-cltv-forecas
 - `environment/files/setup.sh`: new; the start template's one line, `python3 -I -S /opt/dbt-bench/next-v2/start/materialize || exit 1`. Harbor's singularity backend runs it before its server starts; the docker backend does not use it, since the Docker image carries `/app` built.
 - `environment/docker-compose.yaml`: removed (sha256 47ab28606135). It was the upstream Snowflake-era compose file. Under Harbor 0.25's docker backend it cannot start: its log volumes use `${HOST_VERIFIER_LOGS_PATH}`-style variables that Harbor no longer sets. Its `build:` and `image:` lines would also replace the deployed image. The image sets what the file set (`DB_TYPE=duckdb`, `DUCKDB_PATH` and the Snowflake variables); the re-check ran the image the same way, without compose, and Apptainer ignores compose files.
 - `tests/`: the next-v2 verifier, byte for byte from pilot `pilot` (port record sha256 83c56116aefc, verifier `next-v2-verifier-a32771c7829d`): 17 paths, except that `tests/next-v2/task.json` also names the aarch64 environment files (none). They come from the aarch64 facts (sha256 ac55f0dd09b0), recorded in the task's aarch64 image under the verifier's rule for a second architecture: Python, site-packages, home and the dbt package trees equal to x86_64's, and the start inventory and every expected output byte for byte the same.
+
+## v2.1
+
+Task version `next-v2-a7f94738c83a9db3`; archive `deb__dbt-customer-cltv-forecasting--next-v2-a7f94738c83a9db3.tar.gz`. This tree is v2's with the changes below: `task.toml`, `environment/` and every path they do not name are v2's, byte for byte. The expected file under `tests/next-v2/expected/` that they add or replace was made on x86_64; the aarch64 facts in the v2 section above are about v2's files.
+
+| change | categories | paths |
+|---|---|---|
+| v2.1-1 | V2 | `tests/next-v2/dbt_bench_verifier/` |
+| v2.1-2 | T1 | `instruction.md` |
+| v2.1-3 | V2 | `tests/next-v2/expected/rpt_customer_cltv_forecast__empty_counts_null.jsonl` |
+| v2.1-4 | V2 | `tests/next-v2/task.json` |
+
+### v2.1-1 (V2)
+
+`tests/next-v2/dbt_bench_verifier/` (verifier 1.1): the rebuild installs the task's dbt packages from the task's own declarations; a relation DuckDB cannot read in full fails as that deliverable; a profile in dbt's home location counts where the task allows it; where a rounding tie exists only when another tie is rounded one way, either neighbour now passes there too, and the values computed from it must follow the answer's choices.
+
+The verifier's rebuild now installs the task's dbt packages from the task's own package declarations and then builds the answer's project with the answer's own files, so an answer that rewrote packages.yml (for example in the hub form of the same packages), ran dbt clean or removed dbt_packages is rebuilt offline instead of failing the rebuild. A deliverable that DuckDB cannot read in full now fails as that deliverable, with DuckDB's error as the reason, instead of ending as a verifier error; its reward stays 0. Where a task allows the dbt profile in dbt's home location, the verifier now finds it there when the project has none. Where a rounding tie exists only when another tie is rounded one way (a nested tie), the verifier now accepts either neighbour there, as at any tie, and the values computed from it must follow the answer's choices; reference files without nested ties are checked exactly as before.
+
+### v2.1-2 (T1)
+
+`instruction.md` (new last paragraph): two sentences state that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered.
+
+Every instruction now says that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered by this: the verifier already required it, and the instructions did not say so.
+
+### v2.1-3 (V2)
+
+`tests/next-v2/expected/rpt_customer_cltv_forecast__empty_counts_null.jsonl` (new): rpt_customer_cltv_forecast's reference rows with current_order_count NULL for the 4 customers whose rows carry no order_id.
+
+current_order_count counts distinct order_id over the customer's kept rows (line 26); for 4 customers whose kept rows all lack an order_id it counts nothing. No line states whether that count is 0, as in the reference, or NULL, and the original tests accept either. This file is the NULL form; avg_order_value (line 27) does not change, since GREATEST(NULL, 1) is 1 in DuckDB.
+
+### v2.1-4 (V2)
+
+`tests/next-v2/task.json`: rpt_customer_cltv_forecast also accepts current_order_count NULL for customers whose rows carry no order_id (the column is no longer required non-NULL; a NULL elsewhere still fails); the reference passes as before.
+
+rpt_customer_cltv_forecast now also accepts current_order_count NULL, instead of 0, for the 4 customers whose kept rows have no order_id. No line requires that count to be non-NULL, so the column leaves the table's not-NULL list; a NULL on any other row still fails the comparison, and the reference passes as before.

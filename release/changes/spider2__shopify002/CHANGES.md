@@ -1,6 +1,6 @@
 # Changes in next-v2: spider2__shopify002
 
-Base: next-v1-archive next-v1-8c8ec4480d49b92c (tree 9ffd672400b1). change.json sha256 8ea2b72bff54.
+Base: next-v1-archive next-v1-8c8ec4480d49b92c (tree 9ffd672400b1). change.json sha256 8ea2b72bff54. v2.1: task version `next-v2-ca0c11b73b7ce4ac`, archive `spider2__shopify002--next-v2-ca0c11b73b7ce4ac.tar.gz`; the last section, v2.1, lists what changed since v2.
 
 | change | categories | paths |
 |---|---|---|
@@ -40,10 +40,45 @@ Deep review-rules pass, D (our review's checklist research/recheck/review-rules-
 
 next-v2 verifier port (our review verifier/PORTING.md be9ac327b083; validated audit port; f1011 pattern: interface and grain in port.json, the audited content check in verifier/checks.py). After the trusted rebuild of the agent's own models, the deliverables are compared by column name: shopify__discounts (discount_code_id, code, price_rule_id, usage_count, created_at, updated_at, _fivetran_synced, source_relation, discounts_unique_key, target_selection, target_type, title, usage_limit, value, value_type, allocation_limit, allocation_method, is_once_per_customer, customer_selection, prereq_min_quantity, prereq_max_shipping_price, prereq_min_subtotal, prereq_min_purchase_quantity_for_entitlement, prereq_buy_x_get_this, prereq_buy_this_get_y, starts_at, ends_at, price_rule_created_at, price_rule_updated_at, count_orders, count_abandoned_checkouts, avg_order_discount_amount, total_order_discount_amount, total_abandoned_checkout_discount_amount, total_order_line_items_price, total_order_shipping_cost, total_abandoned_checkout_shipping_price, total_order_refund_amount, count_customers, count_customer_emails, count_abandoned_checkout_customers, count_abandoned_checkout_customer_emails): interface and grain in port.json, then verifier/checks.py (the audited table check) against the rows derived from the start DB by verifier/derive.py. Native: test_dbt.py checks shopify__discounts: 11 of 42 columns (discount_code_id, code, price_rule_id, usage_count, count_orders, count_abandoned_checkouts, total_order_discount_amount, total_abandoned_checkout_discount_amount, total_order_line_items_price, total_order_shipping_cost, total_abandoned_checkout_shipping_price). Built with tools/port_verifier.py on next-v2-spider-shopify002-d9a16f523bc4 (x86_64 build) and our review's official assembled tree (index-env.json 58370ac7db67, env-2c35ee1c728d1ad3); the instruction promises no rerun, so the rebuild runs once (PORTING rule 6; searched for idempotent, incremental, rerun/re-run, run again, second run, run twice). Cases run with tools/run_cases.py at 1 CPU with --oracle, whose solve.sh is this set's solution/ (the assembled tree already carried it; evidence/verifier/solution-note.json). In 2 runs (cases-summary.json, cases-summary-x1.json), 17/17 as expected: extra-column, model-as-view, oracle score 1; abandoned-count-invented, abandoned-shipping-positive, codes-rotated, customers-exceed-orders, discount-code-id-as-varchar, duplicate-row, invented-discount-row, order-count-invented, order-shipping-positive, price-rule-title-invented, shipping-target-fixed-amount, tables-without-models, validity-window-reversed, avg-discount-zero score 0, and native alone accepts 11 of those (abandoned-count-invented, abandoned-shipping-positive, codes-rotated, customers-exceed-orders, order-count-invented, order-shipping-positive, price-rule-title-invented, shipping-target-fixed-amount, tables-without-models, validity-window-reversed, avg-discount-zero); every negative names the failure it expects (expect_failed in its case.json) and failed there, none timed out or ended as verifier_error, at normal load (highest 1-minute load 41.38, 53.23 on 64 cores). Budget: native 200 s + added 380 s, within the task's verifier timeout of 600 s (task.toml) less 10 s. Ported from the phase-3 audit shopify2_phase3_audit_v1.py: derive.py runs its derive() unchanged (vendored with shopify_audit_v2.py and common_io_v1.py in verifier/audit/, MANIFEST.json); its rows have every column but discounts_unique_key, which the audit checks only for uniqueness and non-NULL, and checks.py rebuilds the phase-3 money options from the derived money values, which is all they hold (derive.py checks that). checks.py ports the phase-3 inspect() and the shopify_audit_v2 inspect() and policy() it scores, with the common_io_v1 helpers. Run on this host with the real audit_tables, the audit's derive() gives the port's expected rows exactly (evidence/verifier/derived-vs-audit.json: 3 rows; that host check stubs workflow_suite_v1, which the module imports for its run() only and which does not import on this host). No clock pin (our review's clock result: no_pin, the compared discounts table is outside the calendar spine). The negatives break the 12 requirements of the phase-3 contract one each (case.json names the requirement), and each fails on the rule it was written for (evidence/verifier/case-targets.json); the equivalents are an extra column and a view. Re-recorded on 2026-12-02 from the final re-check's lane runs, replacing C2: our review's plan 766b2ffb79f2, pilot pilot-4 (its port-record.json), groups g1 (with the oracle), x1, run by our review's lanes at --cpus 1 --memory 4g --jobs 1; the nop group is left out (our review's rules of 12:12Z). The earlier record is in out/superseded-evidence/spider2__shopify002-rerecord-1202/. The slowest case took 35 s in the verifier.
 
-## Stage full (normalization full-3, LAYOUT 3.2 step 3)
+## Stage full in v2 (normalization full-3, LAYOUT 3.2 step 3)
 
 Task version `next-v2-2855ed753850dfdd`; archive `spider2__shopify002--next-v2-2855ed753850dfdd.tar.gz` (sha256 6315f7e27c26). These paths differ from the env stage:
 
 - `task.toml`: `docker_image = "next-v2-spider-shopify002-d9a16f523bc4"`, the environment's id (was `next-v1-spider-shopify002-4711598516e2.sif`); 1 measurement-only `[[verifier.collect]]` hook(s) removed (Q3; a measurement run adds its collector at deploy time).
 - `environment/next-v2-image.json`: new; names the environment `next-v2-spider-shopify002-d9a16f523bc4` (family `spider-shopify002`), which tools/deploy_task.py maps to the image for each backend.
 - `tests/`: the next-v2 verifier, byte for byte from pilot `pilot-4` (port record sha256 fdcc981d0d34, verifier `next-v2-verifier-a32771c7829d`): 17 paths, except that `tests/next-v2/task.json` also names the aarch64 environment files (none). They come from the aarch64 facts (sha256 2ff583ce6cda), recorded in the task's aarch64 image under the verifier's rule for a second architecture: Python, site-packages, home and the dbt package trees equal to x86_64's, and the start inventory and every expected output byte for byte the same.
+
+## v2.1
+
+Task version `next-v2-ca0c11b73b7ce4ac`; archive `spider2__shopify002--next-v2-ca0c11b73b7ce4ac.tar.gz`. This tree is v2's with the changes below: `task.toml`, `environment/` and every path they do not name are v2's, byte for byte.
+
+| change | categories | paths |
+|---|---|---|
+| v2.1-1 | V2 | `tests/next-v2/dbt_bench_verifier/` |
+| v2.1-2 | T1 | `instruction.md` |
+| v2.1-3 | V2 | `tests/next-v2/checks.py` |
+| v2.1-4 | V2 | `tests/next-v2/checks.py` |
+
+### v2.1-1 (V2)
+
+`tests/next-v2/dbt_bench_verifier/` (verifier 1.1): the rebuild installs the task's dbt packages from the task's own declarations; a relation DuckDB cannot read in full fails as that deliverable; a profile in dbt's home location counts where the task allows it; where a rounding tie exists only when another tie is rounded one way, either neighbour now passes there too, and the values computed from it must follow the answer's choices.
+
+The verifier's rebuild now installs the task's dbt packages from the task's own package declarations and then builds the answer's project with the answer's own files, so an answer that rewrote packages.yml (for example in the hub form of the same packages), ran dbt clean or removed dbt_packages is rebuilt offline instead of failing the rebuild. A deliverable that DuckDB cannot read in full now fails as that deliverable, with DuckDB's error as the reason, instead of ending as a verifier error; its reward stays 0. Where a task allows the dbt profile in dbt's home location, the verifier now finds it there when the project has none. Where a rounding tie exists only when another tie is rounded one way (a nested tie), the verifier now accepts either neighbour there, as at any tie, and the values computed from it must follow the answer's choices; reference files without nested ties are checked exactly as before.
+
+### v2.1-2 (T1)
+
+`instruction.md` (new last paragraph): two sentences state that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered.
+
+Every instruction now says that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered by this: the verifier already required it, and the instructions did not say so.
+
+### v2.1-3 (V2)
+
+`tests/next-v2/checks.py`: discounts_unique_key may have any type; it stays non-NULL and unique.
+
+No line gives discounts_unique_key a type, so it may now have any SQL type; it must still be non-NULL and unique.
+
+### v2.1-4 (V2)
+
+`tests/next-v2/checks.py`: a discount code's empty order and checkout counts and money totals may be NULL instead of 0, each kind in one form; the average stays NULL.
+
+No line states the empty form of a discount code's order and checkout aggregates, and native accepts NULL there. For a code that no order, or no abandoned checkout, uses, the counts may now be NULL instead of 0, and so may the money totals, each kind in one form across the table; avg_order_discount_amount stays NULL, as the instruction states.

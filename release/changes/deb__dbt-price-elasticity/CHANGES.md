@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-price-elasticity
 
-Base: next-v1-archive next-v1-393a5d7d63cf2b3d (tree 5d82261ea99d). change.json sha256 58db4fa8f071.
+Base: next-v1-archive next-v1-393a5d7d63cf2b3d (tree 5d82261ea99d). change.json sha256 fc650444052e. v2.1: task version `next-v2-24d7d3d62e2b2e6a`, archive `deb__dbt-price-elasticity--next-v2-24d7d3d62e2b2e6a.tar.gz`; the last section, v2.1, lists what changed since v2.
 
 | change | categories | paths |
 |---|---|---|
@@ -34,7 +34,7 @@ The shipped solution/solve.sh contradicts the instruction. The base oracle's dif
 
 ## C3 (T1)
 
-One sentence is added after line 60, in the Requirements list, and no line changes (evidence/instruction/t1.json). No line says which orders count toward a month's quantity: line 54 points to "order/sales data", line 59 says "Aggregate to monthly periods for price and quantity", and line 60 "Exclude months with zero sales or zero/negative prices". The validated audit fixes one population (contract-v2.json R-monthly-quantity, accepted from the blind witness's decisions). Native passes the validated reference and the cancelled-, test- and excluded-orders-kept negatives alike, so any list of accepted populations would be arbitrary (our review, 2026-12-01). Our review therefore chose a sentence that states derive_price_v1.py lines 13-23 exactly, naming the columns: the net QUANTITY_ORDERED (credit lines subtract) of the ORDERS.ORDER_LINES whose order exists, has a STATUS other than CANCELLED, is not a test order and is not flagged EXCLUDE_FROM_REPORTING, by the month of the order's ORDERED_AT; returned, internal and sample orders count; a month counts only when that net is positive. Lines 20-23 of the same function also make a month count only when PRODUCT.PRICE_HISTORY has entries for the product dated in that month, and take their average PRICE as the month's price. The sentence states that too, since carrying a price forward into a month without an entry changes 31 rows and the month's latest entry 243 (evidence/verifier/populations3.py). The data behind the wording (evidence/verifier/population_facts.py): no order has a NULL STATUS; 37 orders have NULL flags, which the audit keeps and which change no row if dropped; 18 lines have no order and 50 have QUANTITY_ORDERED <= 0. The shipped solve.sh's population (RETURNED and FAILED excluded, test and excluded-from-reporting orders kept, non-positive lines dropped) contradicts the sentence. The validated reference satisfies it.
+One sentence is added after line 61, in the Requirements list, and no line changes (evidence/instruction/t1.json). No line says which orders count toward a month's quantity: line 55 points to "order/sales data", line 60 says "Aggregate to monthly periods for price and quantity", and line 61 "Exclude months with zero sales or zero/negative prices". The validated audit fixes one population (contract-v2.json R-monthly-quantity, accepted from the blind witness's decisions). Native passes the validated reference and the cancelled-, test- and excluded-orders-kept negatives alike, so any list of accepted populations would be arbitrary (our review, 2026-12-01). Our review therefore chose a sentence that states derive_price_v1.py lines 13-23 exactly, naming the columns: the net QUANTITY_ORDERED (credit lines subtract) of the ORDERS.ORDER_LINES whose order exists, has a STATUS other than CANCELLED, is not a test order and is not flagged EXCLUDE_FROM_REPORTING, by the month of the order's ORDERED_AT; returned, internal and sample orders count; a month counts only when that net is positive. Lines 20-23 of the same function also make a month count only when PRODUCT.PRICE_HISTORY has entries for the product dated in that month, and take their average PRICE as the month's price. The sentence states that too, since carrying a price forward into a month without an entry changes 31 rows and the month's latest entry 243 (evidence/verifier/populations3.py). The data behind the wording (evidence/verifier/population_facts.py): no order has a NULL STATUS; 37 orders have NULL flags, which the audit keeps and which change no row if dropped; 18 lines have no order and 50 have QUANTITY_ORDERED <= 0. The shipped solve.sh's population (RETURNED and FAILED excluded, test and excluded-from-reporting orders kept, non-positive lines dropped) contradicts the sentence. The validated reference satisfies it.
 
 ## C4 (E1)
 
@@ -44,7 +44,7 @@ LAYOUT 3.2 step 4 / 4.3 generic change (our review, 2026-12-01: add it to each s
 
 Verifier timeout and budget (our review, 2026-12-02; we approved the timeout). task.toml's [verifier] timeout_sec goes from 3000 s (upstream's; line 19 of the base task.toml 36f403ebe7b3..., the only line changed: overlay/task.toml) to 3600 s, and port.json's budget from native 2500 s + added 480 s to native 3500 s + added 90 s, as our review sent it after its timing. Our review's rule: each side gets at least 3x its largest directly measured time in any normal-load run, witness or negative; native is measured from the one-core timed runs, added from the budget runs and the recorded runs. our review timed the port at one CPU (31 normal-load run summaries, 32 case runs: 3 witness, 7 equivalent, 22 negative, all as expected, none timed out): native 493-1071 s per case, the largest 1070.8 s (count-as-double, an equivalent); added at most 14.3 s (month-price-latest-entry, a negative). The recorded run (C1, run 20261201T202657Z-2221062, normal load) adds its added-layer times, at most 29.1 s (unit-band-0.1, a negative). Floors: native 3 x 1070.8 = 3212 s and added 3 x 29.1 = 87.4 s (unit-band-0.1, recorded run), rounded up to 10 s 3220 + 90 = 3310 s: over upstream's 3000 s less 10 s, within 3590 s. The budget gives native 3500 s (3.27x) and added 90 s (3.09x; 7.09x the largest witness added time). The proportional split of the witness maxima would have given added 40 s, 1.37x that 29.1 s. No new case runs (our review): the recorded cases ran under the earlier budget and finish inside the new one, at most 1237 s per case in all; the final re-check reruns every case. port.json differs from the recorded one only in its budget. task.toml is no image family's build input, so no env_id moves. our review's record of the timing agrees with every summary, case time, maximum and floor used here. evidence/verifier/budget.json holds the measurements, the floors, our review's ruling, and our review's message and record.
 
-## Stage full (normalization full-3, LAYOUT 3.2 step 3)
+## Stage full in v2 (normalization full-3, LAYOUT 3.2 step 3)
 
 Task version `next-v2-ae6d47fc4af90f7e`; archive `deb__dbt-price-elasticity--next-v2-ae6d47fc4af90f7e.tar.gz` (sha256 12a0d4f44e1f). These paths differ from the env stage:
 
@@ -53,3 +53,45 @@ Task version `next-v2-ae6d47fc4af90f7e`; archive `deb__dbt-price-elasticity--nex
 - `environment/files/setup.sh`: new; the start template's one line, `python3 -I -S /opt/dbt-bench/next-v2/start/materialize || exit 1`. Harbor's singularity backend runs it before its server starts; the docker backend does not use it, since the Docker image carries `/app` built.
 - `environment/docker-compose.yaml`: removed (sha256 d1bbec8b9c36). It was the upstream Snowflake-era compose file. Under Harbor 0.25's docker backend it cannot start: its log volumes use `${HOST_VERIFIER_LOGS_PATH}`-style variables that Harbor no longer sets. Its `build:` and `image:` lines would also replace the deployed image. The image sets what the file set (`DB_TYPE=duckdb`, `DUCKDB_PATH` and the Snowflake variables); the re-check ran the image the same way, without compose, and Apptainer ignores compose files.
 - `tests/`: the next-v2 verifier, byte for byte from pilot `pilot` (port record sha256 b71bbe083614, verifier `next-v2-verifier-a32771c7829d`): 17 paths, except that `tests/next-v2/task.json` also names the aarch64 environment files (none). They come from the aarch64 facts (sha256 087003c8cfe0), recorded in the task's aarch64 image under the verifier's rule for a second architecture: Python, site-packages, home and the dbt package trees equal to x86_64's, and the start inventory and every expected output byte for byte the same.
+
+## v2.1
+
+Task version `next-v2-24d7d3d62e2b2e6a`; archive `deb__dbt-price-elasticity--next-v2-24d7d3d62e2b2e6a.tar.gz`. This tree is v2's with the changes below: `task.toml`, `environment/` and every path they do not name are v2's, byte for byte.
+
+| change | categories | paths |
+|---|---|---|
+| v2.1-1 | V2 | `tests/next-v2/dbt_bench_verifier/` |
+| v2.1-2 | T1 | `instruction.md` |
+| v2.1-3 | V2 | `tests/next-v2/checks.py` |
+| v2.1-4 | V2 | `tests/next-v2/task.json` |
+| v2.1-5 | record | `CHANGES.md` (this file) |
+
+### v2.1-1 (V2)
+
+`tests/next-v2/dbt_bench_verifier/` (verifier 1.1): the rebuild installs the task's dbt packages from the task's own declarations; a relation DuckDB cannot read in full fails as that deliverable; a profile in dbt's home location counts where the task allows it; where a rounding tie exists only when another tie is rounded one way, either neighbour now passes there too, and the values computed from it must follow the answer's choices.
+
+The verifier's rebuild now installs the task's dbt packages from the task's own package declarations and then builds the answer's project with the answer's own files, so an answer that rewrote packages.yml (for example in the hub form of the same packages), ran dbt clean or removed dbt_packages is rebuilt offline instead of failing the rebuild. A deliverable that DuckDB cannot read in full now fails as that deliverable, with DuckDB's error as the reason, instead of ending as a verifier error; its reward stays 0. Where a task allows the dbt profile in dbt's home location, the verifier now finds it there when the project has none. Where a rounding tie exists only when another tie is rounded one way (a nested tie), the verifier now accepts either neighbour there, as at any tie, and the values computed from it must follow the answer's choices; reference files without nested ties are checked exactly as before.
+
+### v2.1-2 (T1)
+
+`instruction.md` (new last paragraph): two sentences state that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered.
+
+Every instruction now says that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered by this: the verifier already required it, and the instructions did not say so.
+
+### v2.1-3 (V2)
+
+`tests/next-v2/checks.py`: the profile rule's line citation now ends at the line it quotes (L39-45); no verdict changes.
+
+The profile rule cited lines 39-44, but the DuckDB line it quotes is line 45, because the instruction gained a line in its profile section (line 42, the sentence that the dbt packages are installed and there is no network access). It now cites lines 39-45. Only the line numbers change: the rule, its check and every verdict stay the same.
+
+### v2.1-4 (V2)
+
+`tests/next-v2/task.json`: product_elasticity accepts elasticity_coefficient, avg_price and avg_quantity within 0.005 of the exact means, so values rounded to 2 or more places pass.
+
+L71, L74 and L75 ask for averages and no line gives them a number of places or asks for rounding, and the original tests check only their ranges. The reference keeps the exact means. An answer that rounds them to 2 or more places, as the original solution did, or computes them in another order, is within 0.005 of the reference and now passes. Readings that change the averages by more, such as capping the mean instead of each comparison, another monthly price, or other months and orders, still fail.
+
+### v2.1-5 (record)
+
+CHANGES.md line 37 (the text of C3) changes: the instruction line citations name the shipped instruction's lines. Line 3's change.json sha256 changes from 58db4fa8f071 to fc650444052e.
+
+Entry C3's text cited instruction lines by the numbers they had before line 42 (the sentence that the dbt packages are installed and there is no network access) was added, so its four citations of the instruction pointed one line above the lines they describe: the sentence C3 adds follows line 61, 'Exclude months with zero sales or zero/negative prices', and the lines it quotes are 55, 60 and 61. Its citations of lines 13-23 and 20-23 are of the reference function, not the instruction, and stay. Only these line numbers change in the text, and nothing else in the change record changes.

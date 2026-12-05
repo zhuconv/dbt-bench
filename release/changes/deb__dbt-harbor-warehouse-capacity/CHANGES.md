@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-harbor-warehouse-capacity
 
-Base: next-v1-archive next-v1-6783b6be1e434012 (tree f2521841845f). change.json sha256 84c026aecabd.
+Base: next-v1-archive next-v1-6783b6be1e434012 (tree f2521841845f). change.json sha256 84c026aecabd. v2.1: task version `next-v2-cd082443028351ae`, archive `deb__dbt-harbor-warehouse-capacity--next-v2-cd082443028351ae.tar.gz`; the last section, v2.1, lists what changed since v2.
 
 | change | categories | paths |
 |---|---|---|
@@ -25,7 +25,7 @@ next-v2 verifier port (our review verifier/PORTING.md be9ac327b083; DEB audit po
 
 Deps sentence (LAYOUT 4.3; our review's ruling of 2026-12-02 on this sentence): instruction.md gets one last line, after a blank line: 'There is no network access.' The project uses no dbt packages, so it gets the variant LAYOUT 4.3 now names for that case; the task runs without network. The last line, after one blank line (the old text without its trailing newlines, a blank line, the sentence), so no earlier line moves. The 65 instructions that carry LAYOUT 4.3's sentence have no single place: the 30 Spider ones a bullet under Execution Requirements, 3 lines from the end; the 35 DEB ones mostly under dbt Profile Setup, 8-9 lines from the end (there it would move later lines, among them T1 sentences that change entries cite by line); ADE instructions have no such section. Our review's rule: 'If they have no fixed place, make it the last line, so no cited line moves.' The instruction's sha256 goes from 74f90aa3b02a to 64702af9dea9; every earlier line is unchanged. No check reads the instruction, so the verdicts stand; the task is re-assembled and piloted (oracle and nop).
 
-## Stage full (normalization full-3, LAYOUT 3.2 step 3)
+## Stage full in v2 (normalization full-3, LAYOUT 3.2 step 3)
 
 Task version `next-v2-80a55de99db62c63`; archive `deb__dbt-harbor-warehouse-capacity--next-v2-80a55de99db62c63.tar.gz` (sha256 dd6682f187de). These paths differ from the env stage:
 
@@ -34,3 +34,45 @@ Task version `next-v2-80a55de99db62c63`; archive `deb__dbt-harbor-warehouse-capa
 - `environment/files/setup.sh`: new; the start template's one line, `python3 -I -S /opt/dbt-bench/next-v2/start/materialize || exit 1`. Harbor's singularity backend runs it before its server starts; the docker backend does not use it, since the Docker image carries `/app` built.
 - `environment/docker-compose.yaml`: removed (sha256 47ab28606135). It was the upstream Snowflake-era compose file. Under Harbor 0.25's docker backend it cannot start: its log volumes use `${HOST_VERIFIER_LOGS_PATH}`-style variables that Harbor no longer sets. Its `build:` and `image:` lines would also replace the deployed image. The image sets what the file set (`DB_TYPE=duckdb`, `DUCKDB_PATH` and the Snowflake variables); the re-check ran the image the same way, without compose, and Apptainer ignores compose files.
 - `tests/`: the next-v2 verifier, byte for byte from pilot `pilot-3` (port record sha256 30338f070f95, verifier `next-v2-verifier-a32771c7829d`): 26 paths, except that `tests/next-v2/task.json` also names the aarch64 environment files (none). They come from the aarch64 facts (sha256 f5e64b318b82), recorded in the task's aarch64 image under the verifier's rule for a second architecture: Python, site-packages, home and the dbt package trees equal to x86_64's, and the start inventory and every expected output byte for byte the same.
+
+## v2.1
+
+Task version `next-v2-cd082443028351ae`; archive `deb__dbt-harbor-warehouse-capacity--next-v2-cd082443028351ae.tar.gz`. This tree is v2's with the changes below: `task.toml`, `environment/` and every path they do not name are v2's, byte for byte. The 2 expected files under `tests/next-v2/expected/` that they add or replace were made on x86_64; the aarch64 facts in the v2 section above are about v2's files.
+
+| change | categories | paths |
+|---|---|---|
+| v2.1-1 | V2 | `tests/next-v2/dbt_bench_verifier/` |
+| v2.1-2 | T1 | `instruction.md` |
+| v2.1-3 | V2 | `tests/next-v2/expected/fct_warehouse_capacity__empty_sums_null.jsonl` |
+| v2.1-4 | V2 | `tests/next-v2/expected/int_capacity__daily_utilization__empty_sums_null.jsonl` |
+| v2.1-5 | V2 | `tests/next-v2/task.json` |
+
+### v2.1-1 (V2)
+
+`tests/next-v2/dbt_bench_verifier/` (verifier 1.1): the rebuild installs the task's dbt packages from the task's own declarations; a relation DuckDB cannot read in full fails as that deliverable; a profile in dbt's home location counts where the task allows it; where a rounding tie exists only when another tie is rounded one way, either neighbour now passes there too, and the values computed from it must follow the answer's choices.
+
+The verifier's rebuild now installs the task's dbt packages from the task's own package declarations and then builds the answer's project with the answer's own files, so an answer that rewrote packages.yml (for example in the hub form of the same packages), ran dbt clean or removed dbt_packages is rebuilt offline instead of failing the rebuild. A deliverable that DuckDB cannot read in full now fails as that deliverable, with DuckDB's error as the reason, instead of ending as a verifier error; its reward stays 0. Where a task allows the dbt profile in dbt's home location, the verifier now finds it there when the project has none. Where a rounding tie exists only when another tie is rounded one way (a nested tie), the verifier now accepts either neighbour there, as at any tie, and the values computed from it must follow the answer's choices; reference files without nested ties are checked exactly as before.
+
+### v2.1-2 (T1)
+
+`instruction.md` (new last paragraph): two sentences state that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered.
+
+Every instruction now says that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered by this: the verifier already required it, and the instructions did not say so.
+
+### v2.1-3 (V2)
+
+`tests/next-v2/expected/fct_warehouse_capacity__empty_sums_null.jsonl` (new): fct_warehouse_capacity's reference rows with total_order_value NULL on the days without orders.
+
+total_order_value (line 128) is the day's order value, taken from the daily table; on the same 202 days without orders it is a sum over nothing. This file is its NULL form on those days, as in the daily table's new file; no other column is computed from it, and the bottleneck report, which keeps only days with a utilization_rate of at least 0.75 (line 139), holds none of those days and does not change. The counts and utilization_rate keep their 0 (line 189, and the table's not-NULL rule on utilization_rate).
+
+### v2.1-4 (V2)
+
+`tests/next-v2/expected/int_capacity__daily_utilization__empty_sums_null.jsonl` (new): int_capacity__daily_utilization's reference rows with daily_order_value NULL on the days without orders.
+
+daily_order_value (line 103) is the day's total order value; on the 202 warehouse-days that have shipments but no orders it sums nothing. No line states whether that sum is 0, as in the reference, or NULL, as SUM over no row gives, and the original tests only check the column's type. This file is the NULL form on those days; no other column is computed from the order value. The day's counts keep their 0: utilization_rate (line 106) is computed from daily_orders, and line 189 requires it to be non-NULL.
+
+### v2.1-5 (V2)
+
+`tests/next-v2/task.json`: int_capacity__daily_utilization and fct_warehouse_capacity also accept the day's order value NULL, instead of 0, on days without orders (one form per table); the counts and utilization_rate keep 0; the reference passes as before.
+
+On warehouse-days with shipments but no orders, daily_order_value and total_order_value sum nothing, and no line fixes 0 or NULL for them. The two tables now also accept NULL there, each table on its own; NULL on only some of those days, or on a day with orders, is still rejected. The order and shipment counts keep 0 only: utilization_rate is computed from the order count and must not be NULL (line 189), so a NULL count, which makes the rate NULL, still fails. The reference passes as before.

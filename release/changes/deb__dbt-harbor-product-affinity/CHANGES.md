@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-harbor-product-affinity
 
-Base: original original-35a5981126c053c5 (tree 35a5981126c0). change.json sha256 0aa7bac4f074.
+Base: original original-35a5981126c053c5 (tree 35a5981126c0). change.json sha256 6d13147773d7. v2.1: task version `next-v2-24853c667d25e149`, archive `deb__dbt-harbor-product-affinity--next-v2-24853c667d25e149.tar.gz`; the last section, v2.1, lists what changed since v2.
 
 | change | categories | paths |
 |---|---|---|
@@ -69,9 +69,9 @@ It drops the orphan, test, internal, sample and excluded classes and declares al
 
 ## C3 (T1)
 
-Two sentences are added and no line changes (evidence/instruction/t1.json). Line numbers are the base instruction's. Both were listed in our review's harbor report to our review (reports/2026-11-26-harbor-question.md, "Also in harbor's change set"), and no rule the verifier enforces depends on either.
-- After line 179: "There is no network access, so this research (here and in the Guidelines and Tips below) means applying your own knowledge of market basket analysis." Lines 178, 262 and 271 ask the agent to research market basket analysis practices, and next-v2 runs offline (LAYOUT 4.3's sentence: "The dbt packages this project uses are already installed, and there is no network access."). The sentence says what that research can be. The thresholds stay the agent's choice: the verifier checks only that the four are declared and met (line 175) and that the fact meets line 176.
-- After line 230: line 227's run step does `cd $DBT_PROJECT_DIR`, which the instruction never defines. The image does not set it either: the image sets DBT_PROJECT_DIR_DUCKDB=/app/dbt_models_duckdb and DBT_PROJECT_DIR_SNOWFLAKE, and its BASH_ENV file (/etc/dbt_bench_env.sh) sources only a Snowflake file. our review's instruction scan flagged it (research/instruction-tools.json: DBT_PROJECT_DIR, "used as `cd $DBT_PROJECT_DIR`; the text never says what sets it", for this task and customer-lifetime-value). Our review asked for the fix as a change-set entry (2026-11-25), as in customer-lifetime-value's C3. The sentence added after the run step says what the variable stands for: the DuckDB project directory that lines 18 and 77 name.
+Two sentences are added and no line changes (evidence/instruction/t1.json). Both were listed in our review's harbor report to our review (reports/2026-11-26-harbor-question.md, "Also in harbor's change set"), and no rule the verifier enforces depends on either.
+- "There is no network access, so this research (here and in the Guidelines and Tips below) means applying your own knowledge of market basket analysis." is added as line 182, after line 181 (base line 179), with a blank line after it. Lines 180, 268 and 277 ask the agent to research market basket analysis practices, and next-v2 runs offline (LAYOUT 4.3's sentence: "The dbt packages this project uses are already installed, and there is no network access."). The sentence says what that research can be. The thresholds stay the agent's choice: the verifier checks only that the four are declared and met (line 177) and that the fact meets line 178.
+- The second sentence is added as line 236, after line 235 (base line 231), with a blank line after it. Line 231's run step does `cd $DBT_PROJECT_DIR`, which the instruction never defines. The image does not set it either: the image sets DBT_PROJECT_DIR_DUCKDB=/app/dbt_models_duckdb and DBT_PROJECT_DIR_SNOWFLAKE, and its BASH_ENV file (/etc/dbt_bench_env.sh) sources only a Snowflake file. our review's instruction scan flagged it (research/instruction-tools.json: DBT_PROJECT_DIR, "used as `cd $DBT_PROJECT_DIR`; the text never says what sets it", for this task and customer-lifetime-value). Our review asked for the fix as a change-set entry (2026-11-25), as in customer-lifetime-value's C3. The sentence added after the run step says what the variable stands for: the DuckDB project directory that lines 18 and 78 name.
 
 ## C4 (E1)
 
@@ -84,7 +84,7 @@ B2 and A4 of our review's review-rules pass (our review's checklist research/rec
 - A4 (R1's exception, our review's group-1 rule). Native accepts support, confidence, lift and conviction within 1e-6 of its formulas (L459-466, L586-593, L683-684); the port's DOUBLE contract (checks.py _hb_compare: abs 1e-10, rel 1e-12) takes only the unrounded value. A 6-place rounding can move other cells: bundle_rank is ranked by lift (lines 195 and 205 of the new instruction) and the fact's lift > 1.0 and > 1.5 filters pick rows by lift (line 178). So the audit's floor stays, and a T1 sentence states it: "Support, confidence, lift and conviction are not rounded." is added as line 145, after line 144 (base line 143) in int_affinity__association_rules' metric requirements; no line changes (evidence/instruction/t1-a4.json). It agrees with the DOUBLE typing (lines 128-131, 164-167 and 200-201): no places are given anywhere. The lines after 144 move down one; t1.json and e1.json carry their new numbers and the new overlay's sha256.
 The port is recorded again from the final re-check run on our review's new pilot (record_port.py), not before (our review, 2026-12-02).
 
-## Stage full (normalization full-3, LAYOUT 3.2 step 3)
+## Stage full in v2 (normalization full-3, LAYOUT 3.2 step 3)
 
 Task version `next-v2-2bc5af10c56df2d3`; archive `deb__dbt-harbor-product-affinity--next-v2-2bc5af10c56df2d3.tar.gz` (sha256 f9a53b43002b). These paths differ from the env stage:
 
@@ -93,3 +93,66 @@ Task version `next-v2-2bc5af10c56df2d3`; archive `deb__dbt-harbor-product-affini
 - `environment/files/setup.sh`: new; the start template's one line, `python3 -I -S /opt/dbt-bench/next-v2/start/materialize || exit 1`. Harbor's singularity backend runs it before its server starts; the docker backend does not use it, since the Docker image carries `/app` built.
 - `environment/docker-compose.yaml`: removed (sha256 47ab28606135). It was the upstream Snowflake-era compose file. Under Harbor 0.25's docker backend it cannot start: its log volumes use `${HOST_VERIFIER_LOGS_PATH}`-style variables that Harbor no longer sets. Its `build:` and `image:` lines would also replace the deployed image. The image sets what the file set (`DB_TYPE=duckdb`, `DUCKDB_PATH` and the Snowflake variables); the re-check ran the image the same way, without compose, and Apptainer ignores compose files.
 - `tests/`: the next-v2 verifier, byte for byte from pilot `pilot-2` (port record sha256 a628bc06cfad, verifier `next-v2-verifier-a32771c7829d`): 18 paths, except that `tests/next-v2/task.json` also names the aarch64 environment files (none). They come from the aarch64 facts (sha256 92386f9cdf1e), recorded in the task's aarch64 image under the verifier's rule for a second architecture: Python, site-packages, home and the dbt package trees equal to x86_64's, and the start inventory and every expected output byte for byte the same.
+
+## v2.1
+
+Task version `next-v2-24853c667d25e149`; archive `deb__dbt-harbor-product-affinity--next-v2-24853c667d25e149.tar.gz`. This tree is v2's with the changes below: `task.toml`, `environment/` and every path they do not name are v2's, byte for byte. The 2 expected files under `tests/next-v2/expected/` that they add or replace were made on x86_64; the aarch64 facts in the v2 section above are about v2's files.
+
+| change | categories | paths |
+|---|---|---|
+| v2.1-1 | V2 | `tests/next-v2/dbt_bench_verifier/` |
+| v2.1-2 | T1 | `instruction.md` |
+| v2.1-3 | V2 | `tests/next-v2/checks.py` |
+| v2.1-4 | V2 | `tests/next-v2/checks.py` |
+| v2.1-5 | V2 | `tests/next-v2/checks.py` |
+| v2.1-6 | V2 | `tests/next-v2/expected/harbor_classes.jsonl` |
+| v2.1-7 | V2 | `tests/next-v2/expected/harbor_lines.jsonl` |
+| v2.1-8 | record | `CHANGES.md` (this file) |
+
+### v2.1-1 (V2)
+
+`tests/next-v2/dbt_bench_verifier/` (verifier 1.1): the rebuild installs the task's dbt packages from the task's own declarations; a relation DuckDB cannot read in full fails as that deliverable; a profile in dbt's home location counts where the task allows it; where a rounding tie exists only when another tie is rounded one way, either neighbour now passes there too, and the values computed from it must follow the answer's choices.
+
+The verifier's rebuild now installs the task's dbt packages from the task's own package declarations and then builds the answer's project with the answer's own files, so an answer that rewrote packages.yml (for example in the hub form of the same packages), ran dbt clean or removed dbt_packages is rebuilt offline instead of failing the rebuild. A deliverable that DuckDB cannot read in full now fails as that deliverable, with DuckDB's error as the reason, instead of ending as a verifier error; its reward stays 0. Where a task allows the dbt profile in dbt's home location, the verifier now finds it there when the project has none. Where a rounding tie exists only when another tie is rounded one way (a nested tie), the verifier now accepts either neighbour there, as at any tie, and the values computed from it must follow the answer's choices; reference files without nested ties are checked exactly as before.
+
+### v2.1-2 (T1)
+
+`instruction.md` (new last paragraph): two sentences state that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered.
+
+Every instruction now says that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered by this: the verifier already required it, and the instructions did not say so.
+
+### v2.1-3 (V2)
+
+`tests/next-v2/checks.py`: the staging check accepts dropping any of nine more whole classes of orders (cancelled, returned, unpaid, failed or pending fraud check, chargeback, reprocess, hold, analyst review), from an explicit list; partial or unlisted drops still fail.
+
+Line 65 says some orders may have data quality issues that need handling, and the staging check accepted only six classes of lines to leave out. The start data marks more orders a reader may treat as not valid sales: cancelled and returned orders, unpaid orders, orders that failed or await the fraud check, and orders flagged for a chargeback, reprocessing, a hold or an analyst's review. Each of these nine is now on the list as a whole class, so an answer that also drops, say, the cancelled orders passes. Dropping part of a class, or a class not on the list (such as an order type or a fulfillment status), still fails. The downstream checks follow the answer's own staging, and every listed drop, alone or all together, still leaves the 50 bundles and at least 100 directional pairs with lift above 1.5 that lines 178 and 244-245 ask for.
+
+### v2.1-4 (V2)
+
+`tests/next-v2/checks.py`: the stored row order of rpt_recommended_bundles is no longer checked; bundle_rank must still follow the stated ordering (L204-211).
+
+A table's rows have no stored order that an answer can be held to, and the bundles check already requires bundle_rank 1 to 50 to follow the ordering the instruction states (lines 204-211) on the answer's own affinity table. An answer that stores the same bundle rows in another order now passes; one whose ranks break the stated ordering still fails.
+
+### v2.1-5 (V2)
+
+`tests/next-v2/checks.py`: line citations now point at the lines they quote (e.g. L42, L204, L221); no verdict changes.
+
+The checks file's instruction-line citations pointed one to six lines above the lines they quote, since the instruction gained lines above them; they now name the shipped lines, whose text is unchanged.
+
+### v2.1-6 (V2)
+
+`tests/next-v2/expected/harbor_classes.jsonl`: adds the sizes of the order classes added to the staging list.
+
+The class sizes recorded with the expected data now include the nine order classes added to the staging list and their NULL companions, all of them empty in this data.
+
+### v2.1-7 (V2)
+
+`tests/next-v2/expected/harbor_lines.jsonl`: each line also names the order classes added to the staging list.
+
+The staging check reads each catalog-backed order line with the classes it belongs to; the file now also records the nine order classes added to the list, so the check can tell a whole-class drop from a partial one.
+
+### v2.1-8 (record)
+
+CHANGES.md lines 72, 73, 74 (the text of C3) change: its notes on the two added sentences give the shipped line each is added as (182 and 236) and the line it follows, with that line's base number in parentheses; its other instruction citations name the shipped instruction's lines, and its declaration of base numbering is dropped. Line 3's change.json sha256 changes from 0aa7bac4f074 to 6d13147773d7.
+
+Entry C3 declared the base instruction's numbering, and its notes named the base line after which each sentence was added. The first note quotes the added sentence next to a number that now holds other text in the shipped instruction: the sentence on network access is its line 182. The entry now numbers lines as the shipped instruction does, in the form that later entries use, entry C5 of this set among them: each note says which line the sentence is added as and which line it follows, with that line's base number in parentheses, and names the blank line added with it. The second note now names the blank line the sentence follows, as the change set's own record of the added lines does, where it named the last line of the code block above it. The entry's other citations move with the lines added above them, and its declaration of base numbering is dropped. Only these words and line numbers change, and nothing else in the change record changes.
