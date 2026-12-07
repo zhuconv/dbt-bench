@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-fulfillment-sla
 
-Base: variant phase4-instruction-57bb781b92b013da (tree ff7a37aa7527). change.json sha256 4ebac56127df. v2.1: task version `next-v2-a843326582fbf3fd`, archive `deb__dbt-fulfillment-sla--next-v2-a843326582fbf3fd.tar.gz`; the last section, v2.1, lists what changed since v2.
+Base: variant phase4-instruction-57bb781b92b013da (tree ff7a37aa7527). change.json sha256 732aabc4cb4e. v2.1: task version `next-v2-a843326582fbf3fd`, archive `deb__dbt-fulfillment-sla--next-v2-a843326582fbf3fd.tar.gz`; the last section, v2.1, lists what changed since v2.
 
 | change | categories | paths |
 |---|---|---|
@@ -44,7 +44,7 @@ The shipped oracle (solution/solve.sh 9d045ba681aa) joins on untrimmed identifie
     - carrier_name = "Amazon Logistics", service_tier = "Express": `avg_total_days` is 16.8 in the original, "16.16666666666666666666666666666666666667" in gold.
 - **Problem:** `original/solution/solve.sh` L112-140: The shipments, ship_methods and warehouses CTEs keep their ids as stored (L112, L114, L126, L140). Two warehouses and two ship methods have ids with trailing spaces in the staging views.
 - **Problem:** `original/solution/solve.sh` L192-193: The inner joins on those untrimmed ids drop the padded warehouses' and ship methods' shipments: int_shipment_times keeps 44 of 96 rows, and every downstream table loses them.
-- **Why not used:** contradicts instruction.md L397: "If a shipping method's name is NULL, use its shipping_method_code as shipping_method_name, so that shipping_method_name is never NULL in fulfillment_sla."; the instruction leaves this open; gold follows the validated audit's reading (our decision of 2026-12-01): ids are trimmed before the joins (our review's q3 (a), 2026-11-25). L397's NULL shipping-method name exists only on INTERNATIONAL, a padded ship method, so the rule reaches rows only when the joins trim the ids..
+- **Why not used:** the instruction leaves this open; gold follows the validated audit's reading (our decision of 2026-12-01): ids are trimmed before the joins (our review's q3 (a), 2026-11-25). L397's NULL shipping-method name exists only on INTERNATIONAL, a padded ship method, so the rule reaches rows only when the joins trim the ids..
 
 ## C4 (T1)
 

@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-abc-classification
 
-Base: original original-bf522d060dd34ddd (tree bf522d060dd3). change.json sha256 1c64cd9e0858. v2.1: task version `next-v2-c43750a9be5e455a`, archive `deb__dbt-abc-classification--next-v2-c43750a9be5e455a.tar.gz`; the last section, v2.1, lists what changed since v2.
+Base: original original-bf522d060dd34ddd (tree bf522d060dd3). change.json sha256 8309eba69265. v2.1: task version `next-v2-c43750a9be5e455a`, archive `deb__dbt-abc-classification--next-v2-c43750a9be5e455a.tar.gz`; the last section, v2.1, lists what changed since v2.
 
 | change | categories | paths |
 |---|---|---|
@@ -76,7 +76,7 @@ On aarch64 the reference scored 0 in our run of all 97 tasks: its native tests p
   - `main.abc_summary`: 0 of 3 gold rows differ (0 cells; the original has 3 rows); SQL types the port rejects: `avg_orders_per_product` DOUBLE (the port allows @decimal), `avg_revenue_per_product` DOUBLE (the port allows @decimal), `product_pct` DOUBLE (the port allows @decimal), `quantity_pct` DOUBLE (the port allows @decimal), `revenue_pct` DOUBLE (the port allows @decimal), `total_quantity` DECIMAL(38,2) (the port allows @integer).
   - `main.abc_category_breakdown`: 0 of 31 gold rows differ (0 cells; the original has 31 rows); SQL types the port rejects: `a_class_pct` DOUBLE (the port allows @decimal), `a_revenue_pct` DOUBLE (the port allows @decimal), `b_class_pct` DOUBLE (the port allows @decimal), `b_revenue_pct` DOUBLE (the port allows @decimal), `c_class_pct` DOUBLE (the port allows @decimal), `c_revenue_pct` DOUBLE (the port allows @decimal).
 - **Problem:** `original/solution/solve.sh` L186-189: is_pareto_product is CASE WHEN product_count_rank <= ceil(total_product_count * 0.2) and cumulative_revenue_pct <= 80 THEN true ELSE false: a comparison with ceil() of a 128-bit DECIMAL, DECIMAL(21,0), as one side of AND, which DuckDB 1.2.2's aarch64 build evaluates as false in every row. In the probe the same form, rank <= ceil(total * 0.2) over 355 rows, keeps 0 rows on aarch64 and 71 on x86.
-- **Why not used:** contradicts instruction.md L131: "- **is_pareto_product**: True if this product is in the top 20% of products by count AND contributes to top 80% of revenue: `product_count_rank` <= CEIL(0.2 × the number of products) and `cumulative_revenue_pct` <= 80".
+- **Why not used:** evidence beyond the text: The original instruction's own line for the column (its L128) reads "- **is_pareto_product**: True if this product is in the top 20% of products by count AND contributes to top 80% of revenue", so the rule is the original's; change C11 appended the formula to that line, which is why the shipped line reads differently..
 
 ## C8 (V2)
 

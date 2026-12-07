@@ -1,6 +1,6 @@
 # Changes in next-v2: ade__ade-bench-f1010-medium
 
-Base: variant phase3-instruction-3308d33d6cca8cf8 (tree 50da71518abf). change.json sha256 77c6b45b207a. v2.1: task version `next-v2-f1974a31259f3448`, archive `ade__ade-bench-f1010-medium--next-v2-f1974a31259f3448.tar.gz`; the last section, v2.1, lists what changed since v2.
+Base: variant phase3-instruction-3308d33d6cca8cf8 (tree 50da71518abf). change.json sha256 e340bf412dde. v2.1: task version `next-v2-f1974a31259f3448`, archive `ade__ade-bench-f1010-medium--next-v2-f1974a31259f3448.tar.gz`; the last section, v2.1, lists what changed since v2.
 
 | change | categories | paths |
 |---|---|---|
@@ -30,7 +30,7 @@ The shipped oracle fails the instruction. The instruction asks for analysis__lap
   - `main.analysis__lap_times`: 273 of 532 gold rows differ (273 cells; the original has 532 rows).
     - circuit_name = "Albert Park Grand Prix Circuit", race_year = 2011: `avg_lap_time_in_ms` is 95619 in the original, "94708.105009633911368015414258188824662813102119461" in gold.
 - **Problem:** `original/solution/solutions/analysis__lap_times.sql` L10-27: analysis__lap_times flags pit-stop laps (has_pit_stop, L10) but averages every lap (L25-27): no lap is left out. The pit-excluding average is in another model, analysis__lap_times_exclude_pit_stops.sql, which solution.sh also builds (L4, L9, L11)
-- **Why not used:** contradicts instruction.md L9: "To account for pit stops, leave out exactly the laps on which a pit stop is recorded, matching each driver, race and lap in pit_stops, and keep every other lap. Keep circuit-years that have no pit-stop data, averaging all their laps.".
+- **Why not used:** the instruction leaves this open; gold follows one of the original's own two answer files. The original instruction asks for "The average lap time in milliseconds of all laps on that track in that year" (L5) and adds "Make sure to account for pit stops correctly." (L7) without saying which laps to leave out, and the original test (tests/AUTO_analysis__lap_times_equality.sql) passes an answer equal to either of its two answer files, all laps or pit-stop laps excluded. The expected rows follow the pit-stop-excluded file, agreeing with it on all 532 circuit-years and with the all-laps file on 259; the sentence at line 9 of the shipped instruction states that reading, and it is ours, not the original's. So this is a narrowing we made, not a fault we found.
 
 ## C4 (T1)
 

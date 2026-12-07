@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-fix-paid-search-attribution
 
-Base: original original-b306c420be46c656 (tree b306c420be46). change.json sha256 882b543a98fd. v2.1: task version `next-v2-07b6be01eae636c1`, archive `deb__dbt-fix-paid-search-attribution--next-v2-07b6be01eae636c1.tar.gz`; the last section, v2.1, lists what changed since v2.
+Base: original original-b306c420be46c656 (tree b306c420be46). change.json sha256 bc1b8ae8d884. v2.1: task version `next-v2-07b6be01eae636c1`, archive `deb__dbt-fix-paid-search-attribution--next-v2-07b6be01eae636c1.tar.gz`; the last section, v2.1, lists what changed since v2.
 
 | change | categories | paths |
 |---|---|---|
@@ -49,7 +49,7 @@ Verdict T2: new reference written blind from the instruction and inputs; schema 
   - Its rows equal gold. It is replaced for a rule the instruction states (quoted below), which the port fails it on: checks, rebuild, workflow:rpt_paid_search_attribution_fixed.
 - **Problem:** `original/solution/solve.sh` L155-161: the model's config() sets schema='analytics' (lowercase): the start database already has the schema ANALYTICS, so the first `dbt run` of the model succeeds and the stated rerun fails with dbt's "found an approximate match" (the port's rebuild: its third command, `dbt run --select rpt_paid_search_attribution_fixed`, exits 1)
 - **Problem:** `original/solution/solve.sh` L85-94: generate_schema_name is written with its branches the other way round (`is none` first), not as the printed macro the instruction says to overwrite the file with; the logic is the same, the code is not (the port's schema_macro compares the code, whitespace aside)
-- **Why not used:** contradicts instruction.md L49: "By default, dbt concatenates the profile's default schema with any custom schema (e.g., producing `main_analytics` instead of `analytics`). You **must** override the `generate_schema_name` macro so that your model materializes in exactly the `analytics` schema. Create the file `macros/utils/generate_schema_name.sql` (overwriting any existing one) with:"; contradicts instruction.md L64: "The start database already has this schema, spelled `ANALYTICS`. dbt matches relation names case-sensitively, so with `schema='analytics'` only the first `dbt run` of the model succeeds, and every later run fails with "dbt found an approximate match". Configure the model with `schema='ANALYTICS'`; DuckDB resolves `analytics.rpt_paid_search_attribution_fixed` to the same table."; contradicts instruction.md L68: "- Running `dbt run --select rpt_paid_search_attribution_fixed` succeeds and creates `analytics.rpt_paid_search_attribution_fixed`.".
+- **Why not used:** contradicts instruction.md L49: "By default, dbt concatenates the profile's default schema with any custom schema (e.g., producing `main_analytics` instead of `analytics`). You **must** override the `generate_schema_name` macro so that your model materializes in exactly the `analytics` schema. Create the file `macros/utils/generate_schema_name.sql` (overwriting any existing one) with:"; contradicts instruction.md L68: "- Running `dbt run --select rpt_paid_search_attribution_fixed` succeeds and creates `analytics.rpt_paid_search_attribution_fixed`.".
 
 ## C9 (T1)
 

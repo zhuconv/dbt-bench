@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-hr-analytics
 
-Base: original original-48e8b58700e8ca2f (tree 48e8b58700e8). change.json sha256 0efa8c64c4e1. v2.1: task version `next-v2-8ce85e52488716dd`, archive `deb__dbt-hr-analytics--next-v2-8ce85e52488716dd.tar.gz`; the last section, v2.1, lists what changed since v2.
+Base: original original-48e8b58700e8ca2f (tree 48e8b58700e8). change.json sha256 98f795efa071. v2.1: task version `next-v2-8ce85e52488716dd`, archive `deb__dbt-hr-analytics--next-v2-8ce85e52488716dd.tar.gz`; the last section, v2.1, lists what changed since v2.
 
 | change | categories | paths |
 |---|---|---|
@@ -72,7 +72,7 @@ R6 total_team_size, option A, staged on 2026-11-25 and pending a decision (our d
     - manager_id = "00492a95-500b-43f8-9ccd-de547e94c599": `total_team_size` is 5 in the original, 184 in gold.
 - **Problem:** `original/solution/solve.sh` L338-345: team_sizes joins hierarchy rows that share the manager (h2.manager_id = h1.manager_id), so it counts the manager's direct reports again, not the employees below them
 - **Problem:** `original/solution/solve.sh` L352: total_team_size = COALESCE(team size, direct_reports): equal to direct_reports on all 40 managers (largest 5, where the closure reaches 184)
-- **Why not used:** contradicts instruction.md L122: "       - total_team_size (count of all employees in hierarchy under this manager, including indirect reports:"; contradicts instruction.md L123: "         every employee reached by following employees.manager_id down from the manager, any status)"; evidence beyond the text: The old gold's total_team_size equals direct_reports on all 40 managers, so it does not count the indirect reports the column names ("including indirect reports"). The new values equal an independent closure over the derivation's staging rows (evidence/r6-team-size.json); 12 int_hr__manager_spans, 11 mart_org_structure and 12 mart_manager_effectiveness cells change, nothing else. Our decision of 2026-12-01: option A is final; our decision log L13 (1)..
+- **Why not used:** evidence beyond the text: The original instruction's own line for the column (its L122) reads "- total_team_size (count of all employees in hierarchy under this manager, including indirect reports)", so the rule is the original's; change C8 appended the closure wording to that line, which is why the shipped line reads differently. The old gold's total_team_size equals direct_reports on all 40 managers, so it does not count the indirect reports the column names ("including indirect reports"). The new values equal an independent closure over the derivation's staging rows (evidence/r6-team-size.json); 12 int_hr__manager_spans, 11 mart_org_structure and 12 mart_manager_effectiveness cells change, nothing else. Our decision of 2026-12-01: option A is final; our decision log L13 (1)..
 
 ## C10 (T1)
 

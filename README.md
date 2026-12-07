@@ -10,8 +10,11 @@ database. The tasks are revised from three public benchmarks:
 | DEB (data-eng-bench) | 51 | 41 | 10 |
 | **Total** | **97** | **73** | **24** |
 
-Most tasks ask for new dbt models; seven DEB tasks ask the agent to fix a broken or wrong model. None of the upstream
-tasks on refactoring, incremental models and snapshots, or project upkeep are included. Each task runs in
+Almost every task asks for new dbt models: by instruction text and start state, 91 of the 95 upstream tasks in this
+release ask the agent to build a model, and 4 ask it to repair one. Seven DEB tasks are described as fixing
+something, but five of those give a full specification to rebuild against. No task in this release asks the agent to
+repair a model in place after working out the fault for itself. None of the upstream tasks on refactoring,
+incremental models and snapshots, or project upkeep are included. Each task runs in
 [Harbor](https://github.com/harbor-framework/harbor) and scores 0 or 1: it passes only when the task's own tests and our
 added verifier layer both pass. Because we revised the tasks and added that verifier layer, scores here are not
 comparable with DBT Bench v1, v2 or the upstream benchmarks.

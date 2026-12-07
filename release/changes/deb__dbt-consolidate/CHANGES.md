@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-consolidate
 
-Base: original original-c82a5f7300935e02 (tree c82a5f730093). change.json sha256 914b4a7faf50. v2.1: task version `next-v2-07cb13fa1797144e`, archive `deb__dbt-consolidate--next-v2-07cb13fa1797144e.tar.gz`; the last section, v2.1, lists what changed since v2.
+Base: original original-c82a5f7300935e02 (tree c82a5f730093). change.json sha256 6c2fa4327a81. v2.1: task version `next-v2-07cb13fa1797144e`, archive `deb__dbt-consolidate--next-v2-07cb13fa1797144e.tar.gz`; the last section, v2.1, lists what changed since v2.
 
 | change | categories | paths |
 |---|---|---|
@@ -47,7 +47,7 @@ Verdict T2 (no reference that passes): new reference written blind from the inst
     - (table): `(relation)` is "absent" in the original, "30 rows" in gold.
 - **Problem:** `original/solution/solve.sh` L107-111: packages.yml declares the hub package dbt-labs/dbt_utils 1.2.0, not the preinstalled local dbt-utils 1.3.3. With only that entry made local (the preinstalled dbt_utils 1.3.3; run consol-nv2b-origlocal-oracle-1, on next-v2's deb-base image, no network), the original builds every deliverable equal to gold (evidence)
 - **Problem:** `original/solution/solve.sh` L216: `dbt deps` then needs hub.getdbt.com; with no network it fails and solve.sh stops (set -e, L4), so nothing is seeded, built or tested
-- **Why not used:** contradicts instruction.md L44: "dbt-utils 1.3.3 is already installed at `/opt/dbt-bench/dbt-packages/dbt_utils-1.3.3`, and there is no network access. Declare it in the new project's `packages.yml` as a local package and run `dbt deps` in the project directory (it works offline):"; fails native: Offline (next-v2 has no network), `dbt deps` (L216) cannot reach hub.getdbt.com for the hub entry dbt_utils 1.2.0 (L107-111) and raises ConnectionError; solve.sh stops under set -e and builds nothing, so native fails and every deliverable is absent (result). No reference that passes offline ships with the task, so C5 replaces it..
+- **Why not used:** fails native: Offline (next-v2 has no network), `dbt deps` (L216) cannot reach hub.getdbt.com for the hub entry dbt_utils 1.2.0 (L107-111) and raises ConnectionError; solve.sh stops under set -e and builds nothing, so native fails and every deliverable is absent (result). No reference that passes offline ships with the task, so C5 replaces it..
 
 ## C6 (T1)
 

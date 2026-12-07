@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-retail-task-10-trust-risk
 
-Base: variant phase3-instruction-5dfb8f31addb301f (tree 958e5aa18dc9). change.json sha256 7e45d037c9c6. v2.1: task version `next-v2-6ca956d59e3d1448`, archive `deb__dbt-retail-task-10-trust-risk--next-v2-6ca956d59e3d1448.tar.gz`; the last section, v2.1, lists what changed since v2.
+Base: variant phase3-instruction-5dfb8f31addb301f (tree 958e5aa18dc9). change.json sha256 ba4e1dc198c6. v2.1: task version `next-v2-6ca956d59e3d1448`, archive `deb__dbt-retail-task-10-trust-risk--next-v2-6ca956d59e3d1448.tar.gz`; the last section, v2.1, lists what changed since v2.
 
 | change | categories | paths |
 |---|---|---|
@@ -36,7 +36,7 @@ review_month cast to TIMESTAMP in select and group by; check_v4 rpt 0.0 -> 1.0.
     - avg_moderation_latency_hours = 10063.0, avg_rating_delta = 2.48, avg_time_to_review_days = NULL, avg_trust_score = 60.0, channel_id = NULL, customer_velocity_flag_count = 0, fraud_risk_level = NULL, product_velocity_flag_count = 0, rating_outlier_count = 1, rejection_reason = "NONE", review_count = 1, review_month = "2020-12-01", review_source = "EMAIL", reviews_with_coupons = 0, reviews_with_returns = 0, risk_bucket = "MEDIUM", verified_purchase_share = 0.0, verified_review_count = 0: `(row)` is "present" in the original, "absent" in gold.
     - avg_moderation_latency_hours = 6436.0, avg_rating_delta = 1.7933333333333332, avg_time_to_review_days = NULL, avg_trust_score = 92.5, channel_id = NULL, customer_velocity_flag_count = 0, fraud_risk_level = NULL, product_velocity_flag_count = 0, rating_outlier_count = 3, rejection_reason = "NONE", review_count = 6, review_month = "2021-08-01", review_source = "MOBILE", reviews_with_coupons = 0, reviews_with_returns = 0, risk_bucket = "LOW", verified_purchase_share = 100.0, verified_review_count = 6: `(row)` is "present" in the original, "absent" in gold.
 - **Problem:** `original/solution/solve.sh` L717: review_month = date_trunc('month', review_date), which is a DATE in DuckDB (review_date is a DATE); it is not cast to TIMESTAMP. rpt_review_moderation_kpis has no key, so in result all 331 of its rows differ: review_month is the only difference. Read as that day's midnight TIMESTAMP, the original's 331 rows equal gold (evidence)
-- **Why not used:** contradicts instruction.md L205: "- Use `date_trunc('month', review_date)` for `review_month`, cast to TIMESTAMP: the column is a timestamp, and in DuckDB `date_trunc` on a DATE returns a DATE."; contradicts instruction.md L352: "| review_month | timestamp |".
+- **Why not used:** contradicts instruction.md L352: "| review_month | timestamp |".
 
 ## C4 (T2)
 
@@ -81,7 +81,7 @@ No dbt deps in the reference: offline dbt deps on a hub entry empties the preins
     - avg_moderation_latency_hours = 10063.0, avg_rating_delta = 2.48, avg_time_to_review_days = NULL, avg_trust_score = 60.0, channel_id = NULL, customer_velocity_flag_count = 0, fraud_risk_level = NULL, product_velocity_flag_count = 0, rating_outlier_count = 1, rejection_reason = "NONE", review_count = 1, review_month = "2020-12-01", review_source = "EMAIL", reviews_with_coupons = 0, reviews_with_returns = 0, risk_bucket = "MEDIUM", verified_purchase_share = 0.0, verified_review_count = 0: `(row)` is "present" in the original, "absent" in gold.
     - avg_moderation_latency_hours = 6436.0, avg_rating_delta = 1.7933333333333332, avg_time_to_review_days = NULL, avg_trust_score = 92.5, channel_id = NULL, customer_velocity_flag_count = 0, fraud_risk_level = NULL, product_velocity_flag_count = 0, rating_outlier_count = 3, rejection_reason = "NONE", review_count = 6, review_month = "2021-08-01", review_source = "MOBILE", reviews_with_coupons = 0, reviews_with_returns = 0, risk_bucket = "LOW", verified_purchase_share = 100.0, verified_review_count = 6: `(row)` is "present" in the original, "absent" in gold.
 - **Problem:** `original/solution/solve.sh` L798: runs `dbt deps` although the packages are preinstalled and there is no network. On the image this entry was made on (our review-base:1.0.0-amd64, whose project packages.yml had a hub entry) an offline `dbt deps` emptied the preinstalled dbt_packages; on next-v2's image the packages.yml names the local dbt_utils 1.3.3, and the call installs it offline (the original's run in result; evidence), so it changes nothing there
-- **Why not used:** contradicts instruction.md L45: "- The dbt packages this project uses are already installed, and there is no network access.".
+- **Why not used:** evidence beyond the text: The original runs `dbt deps` (solve.sh L798) although the task ships its packages installed with no network access; the original instruction says nothing about packages. What decides it is its rows: all 331 gold rows differ (5958 cells) and `review_month` is DATE where the port requires a timestamp..
 
 ## C7 (T1)
 

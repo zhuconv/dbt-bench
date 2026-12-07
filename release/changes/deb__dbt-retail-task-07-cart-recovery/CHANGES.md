@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-retail-task-07-cart-recovery
 
-Base: variant phase3-instruction-01585e9bfa3892d6 (tree 772015f145f4). change.json sha256 dcd57f431058. v2.1: task version `next-v2-07ec4f1aa90846ee`, archive `deb__dbt-retail-task-07-cart-recovery--next-v2-07ec4f1aa90846ee.tar.gz`; the last section, v2.1, lists what changed since v2.
+Base: variant phase3-instruction-01585e9bfa3892d6 (tree 772015f145f4). change.json sha256 7aaa0d412d43. v2.1: task version `next-v2-07ec4f1aa90846ee`, archive `deb__dbt-retail-task-07-cart-recovery--next-v2-07ec4f1aa90846ee.tar.gz`; the last section, v2.1, lists what changed since v2.
 
 | change | categories | paths |
 |---|---|---|
@@ -68,7 +68,7 @@ No dbt deps in the reference: offline dbt deps on a hub entry empties the preins
   - `main.fct_cart_recovery_priority`: 530 of 592 gold rows differ (530 cells; the original has 592 rows); SQL types the port rejects: `items_total` None (the port allows @numeric).
     - cart_id = "0241500b-0f9b-4df6-a2fc-2fe975cdf7f7": `items_total` is NULL in the original, "1081.2800" in gold.
 - **Problem:** `original/solution/solve.sh` L1304: runs `dbt deps` although the packages are preinstalled and there is no network. On the image this entry was made on (our review-base:1.0.0-amd64, whose project packages.yml had a hub entry) an offline `dbt deps` emptied the preinstalled dbt_packages; on next-v2's image the packages.yml names the local dbt_utils 1.3.3, and the call installs it offline (the original's run in result; evidence), so it changes nothing there
-- **Why not used:** contradicts instruction.md L342: "- The dbt packages this project uses are already installed, and there is no network access.".
+- **Why not used:** evidence beyond the text: The original runs `dbt deps` (solve.sh L1304) although the task ships its packages installed with no network access; the original instruction says nothing about packages. What decides it is its rows: 530 of 592 gold rows differ and `items_total` is NULL where gold has a number, which the port rejects as a non-numeric type..
 
 ## C9 (T1)
 
