@@ -8,8 +8,9 @@ README's requirements.
 
 This release starts from 133 of the 236 tasks in the three upstream benchmarks:
 - 55 of Spider2-DBT's 68;
-- 14 of ADE-bench's 65, all tagged `model-creation` or `analysis` (16 with the variants f1003-hard and
-  f1010-medium);
+- 14 of ADE-bench's 65 (16 with the variants f1003-hard and f1010-medium): every one of its 13 tasks that ask
+  for a new model, by instruction text and start state, and one that asks for a repair. 23 of its 65 carry the tag
+  `model-creation` or `analysis`; the other 9 of those were not reviewed for this release;
 - the 64 DEB tasks whose task.toml category is `analytics`.
 
 The other 103 (13 from Spider2-DBT, 51 from ADE-bench, 39 from DEB) were not reviewed for this release. Leaving them
@@ -121,11 +122,13 @@ being stopped at 600 s.
 ## DuckDB 1.2.2 on aarch64
 
 dbt-abc-classification's failure comes from a bug in DuckDB 1.2.2's aarch64 build: a comparison such as
-`rank <= ceil(0.2 * n)`, with BIGINT `rank` and `n` so that `ceil()` takes a 128-bit DECIMAL, is false in every row
-when DuckDB uses it as a filter (in `WHERE` or `FILTER`, or as one side of `AND`), though it is right as a column on
-its own. On x86 the same DuckDB gets it right. The task's expected rows are correct, so only its reference solution
-changed: we rewrote its one such condition in whole numbers, as `rank * 5 <= n + 4`. An agent's SQL with that pattern
-can fail on aarch64 and pass on x86.
+`rank <= ceil(0.2 * n)`, with BIGINT `rank` and `n` so that `ceil()` takes a 128-bit DECIMAL, can be false in every
+row. Which syntactic positions it affects we could not pin down: two runs of ours, on different data and expressions,
+agreed only that it is wrong inside `FILTER (WHERE ...)`. It reproduces through the DuckDB Python wheel, which these
+images use, and not through the official 1.2.2 aarch64 command-line build. On x86 the same DuckDB gets it right, and
+on DuckDB 2.0.1 the aarch64 wheel gets it right too. The task's expected rows are correct, so only its reference
+solution changed: we rewrote its one such condition in whole numbers, as `rank * 5 <= n + 4`. An agent's SQL with
+that pattern can fail on aarch64 and pass on x86.
 
 After this change we ran dbt-abc-classification again, and its oracle scored 1 and its nop 0 on both architectures:
 on x86 with `job-docker.json` as shipped and no network, and on aarch64 in the Apptainer setup above, on its shipped
