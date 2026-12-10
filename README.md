@@ -237,6 +237,10 @@ the task needs the reference's choice (22 tasks), alongside the numeric-types pa
 The v2.1 section of each task's `CHANGES.md` lists its changes, and [the release notes](docs/RELEASE-NOTES-v2.md#v21)
 sum them up.
 
+The added layer can also be **narrower** than a task's own tests, where our expected answer follows one reading of an
+instruction that leaves the point open. [docs/EXPECTED-ANSWERS.md](docs/EXPECTED-ANSWERS.md) lists every task where we
+know that to be so, and gives the measured figures for where our layer is the stricter of the two.
+
 ## Splits and contamination
 
 Every task keeps the label frozen on 2026-11-17 for DBT Bench v1, described in [catalog/README.md](catalog/README.md).
@@ -272,6 +276,9 @@ Face.
   where needed. Each task's `release/changes/<key>/CHANGES.md` lists our changes and why (`<key>` is the task's source
   and name, such as `deb__dbt-consolidate`). The `evidence/` paths and sha256 hashes cited in `CHANGES.md` name our
   internal records, which are not part of the release.
+- **Expected answers:** [`docs/EXPECTED-ANSWERS.md`](docs/EXPECTED-ANSWERS.md) says which parts of the
+  expected answers are ours, and lists every task where our expected answer follows a reading we chose
+  over another reading the task's own instruction allows.
 - **Replaced references:** [`release/changes/REPLACED-REFERENCES.md`](release/changes/REPLACED-REFERENCES.md) lists
   every task whose reference solution or expected outputs we replaced, with what was wrong with the original.
 
