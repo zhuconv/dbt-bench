@@ -497,7 +497,7 @@
       },
       "changes": {
         "path": "release/changes/deb__dbt-fix-paid-search-attribution/CHANGES.md",
-        "sha256": "94e99d47f04705178a814c56e623d18c105e41b044e82d4d3293bcf945533d39"
+        "sha256": "eccfb9a552dde14ab11345758e15357f93b11efdc1ae19f3d10d2bca5b26c5a9"
       },
       "images": {
         "linux-amd64": {
