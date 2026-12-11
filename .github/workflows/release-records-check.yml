@@ -1,0 +1,31 @@
+name: release-records-check
+
+# Four tracked files describe the same 97 tasks: release/assets-v2.json, the two
+# release/manifests/*-v2.json, and release/task-lists-v2.json. Each manifest also
+# records the sha256 of a task's release/changes/<key>/CHANGES.md.
+#
+# Those cross-references went stale and nothing saw it: a pull request edited
+# eleven CHANGES.md files without regenerating the manifests, so for five days
+# eleven entries named a hash no file in the repository had. files-manifest-check
+# cannot catch that class - it asks whether files.sha256 lists every tracked file
+# with the right hash, not whether a record INSIDE one tracked file is still
+# right about another.
+#
+# The checker is the revision's own, for the reasons written out in
+# files-manifest-check.yml.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the release records against each other
+        run: python3 scripts/release_records_check.py
