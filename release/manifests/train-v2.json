@@ -443,7 +443,7 @@
       },
       "changes": {
         "path": "release/changes/ade__ade-bench-f1010-medium/CHANGES.md",
-        "sha256": "d65eec556ece0bb3e4e1dede25f6193f747f16b78dc9c61e4d4c0c23b505badc"
+        "sha256": "57913e82b2230e6dbf129d126cee3be48f0a3b98e9751f09b3d2c3c73f2fd2b6"
       },
       "images": {
         "linux-amd64": {
@@ -713,7 +713,7 @@
       },
       "changes": {
         "path": "release/changes/deb__dbt-abc-classification/CHANGES.md",
-        "sha256": "0dda075ac79484995f7e59285b0355aecb9adfdaef3737c6f8b876ab67ba4d8e"
+        "sha256": "718474781b6c502305d29e7ef8af4d9ee8aff4c3ca7ea8a82e0a217c4d4dfe29"
       },
       "images": {
         "linux-amd64": {
@@ -929,7 +929,7 @@
       },
       "changes": {
         "path": "release/changes/deb__dbt-consolidate/CHANGES.md",
-        "sha256": "977d229cb16efb32e2757fccb0b6cbbea22962bb224da16d444e5827eb903909"
+        "sha256": "14d9c7f2b0a9393df796a9d540d0c543101007a9d3a82969b22ebac811c33e68"
       },
       "images": {
         "linux-amd64": {
@@ -1145,7 +1145,7 @@
       },
       "changes": {
         "path": "release/changes/deb__dbt-customer-cohort-retention/CHANGES.md",
-        "sha256": "3b60de3d8bb873a2c028cacbeee4db6a5f561dfa19194feefe6066c94516d4cd"
+        "sha256": "667ea4ec5926806446647b3ce8742618bdac10ec5e9f5ac0f071301ce8ca762a"
       },
       "images": {
         "linux-amd64": {
@@ -1685,7 +1685,7 @@
       },
       "changes": {
         "path": "release/changes/deb__dbt-fulfillment-sla/CHANGES.md",
-        "sha256": "f68551a74554c794165cbfcadad3362d2305437ca912a93406281d3283d5f273"
+        "sha256": "b94fe3f9809db82afac05520e5e308f3932a68e15b135d356c135950e4a3b5ce"
       },
       "images": {
         "linux-amd64": {
@@ -1847,7 +1847,7 @@
       },
       "changes": {
         "path": "release/changes/deb__dbt-hr-analytics/CHANGES.md",
-        "sha256": "50f7b3ae45e5806385962f24121f601abc067a5d1940b11acec191a8968c8b4e"
+        "sha256": "305654383f175f79c7500f16367c1241ca0765b47a10c4a42e9e2d25edc711f9"
       },
       "images": {
         "linux-amd64": {
@@ -2171,7 +2171,7 @@
       },
       "changes": {
         "path": "release/changes/deb__dbt-price-elasticity/CHANGES.md",
-        "sha256": "c5d121e0555f6d2a8a7a420da1c95d46ea5ae27d0bf7e44c4c7b95a97e5c38e7"
+        "sha256": "c3bc613fd1ceb11cbdcd62f3f9f814a81fe47c8491086438ea12780c090c210d"
       },
       "images": {
         "linux-amd64": {
@@ -2279,7 +2279,7 @@
       },
       "changes": {
         "path": "release/changes/deb__dbt-product-performance-metrics/CHANGES.md",
-        "sha256": "6442b3c7ef5a1e4d5506a10c03a9767c075b209bb4488cfb8c331b29f73c7d67"
+        "sha256": "fee0b6b49efcc9ff581f87347b90dc4ae57281a5888bd496b7a09d211d9c5bfe"
       },
       "images": {
         "linux-amd64": {
@@ -2441,7 +2441,7 @@
       },
       "changes": {
         "path": "release/changes/deb__dbt-retail-task-07-cart-recovery/CHANGES.md",
-        "sha256": "e1a5c028daf8646e4a64b96334ef60e34e433d67bfb8f8d3ebfdf9829e039ccf"
+        "sha256": "51112099f517a4f0162b3ea80ec824a40dd3a35d00d6a72a8545a45a2f994051"
       },
       "images": {
         "linux-amd64": {
@@ -2495,7 +2495,7 @@
       },
       "changes": {
         "path": "release/changes/deb__dbt-retail-task-10-trust-risk/CHANGES.md",
-        "sha256": "d0d0012f96f6db9e1b5d374046a949f5ac072f25caa52bbdf475f5f87396c01f"
+        "sha256": "9d7fd240d14912c0fedd604b4530fe2137b4db91a356fe0ea207b619a1e95b3e"
       },
       "images": {
         "linux-amd64": {
