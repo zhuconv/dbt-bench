@@ -1,0 +1,32 @@
+name: files-manifest-check
+
+# release/files.sha256 lists the sha256 of every tracked file except itself.
+# It went stale twice without anyone noticing, so this turns "remember to
+# regenerate it" into "it goes red if you don't".
+#
+# The checker is the revision's own scripts/files_manifest.py, not the base
+# branch's. ledger-check runs its checker from the base branch so that a pull
+# request cannot change the rules it is checked by; that pattern cannot
+# bootstrap the commit which adds the checker, and for a `pull_request` event
+# GitHub takes the workflow file from the pull request anyway, so the base
+# checkout would guard the script while leaving the step that calls it open.
+# Every pull request here comes from the maintainer. If that changes, move the
+# checker to a base-branch checkout as ledger-check does.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check release/files.sha256
+        run: python3 scripts/files_manifest.py --check
+      - name: Cross-check with sha256sum
+        run: sha256sum --check release/files.sha256
