@@ -61,7 +61,7 @@ In basket_size_analysis, category_velocity_score gives a basket size category 40
 
 The original instruction reads "Count total transitions involving this category (as from OR to)" and "Above average: 40 points; at or below: 20 points" (L374-375), which leaves open what the average is over; the original solution counts a transition once for each side it is on (a self-transition twice) and takes as the average all transitions divided by the number of distinct from-categories (191 / 4 = 47.75).
 
-The two readings differ in one cell: Medium Basket's category_velocity_score is 65 in the expected rows (59 transitions against a mean of 77) and 85 under the original reading (59 against 47.75).
+The two readings differ in one cell: Medium Basket's category_velocity_score is 65 in the expected rows (59 transitions against a mean of 77) and 85 under the original reading (64 against 47.75). The two counts differ because the readings count a self-transition differently: 59 counts it once, 64 counts it on both sides.
 
 The derivation is entry C4 in release/changes/deb__dbt-basket-composition-analysis/CHANGES.md, and the expected rows ship in the task archive as tests/next-v2/expected/basket_size_analysis.jsonl; the evidence files that entry cites are internal records, not part of the release.
 
@@ -303,6 +303,17 @@ part of the scan that could not be measured holds nothing.
 Three further tasks matched that search and were excluded on reading the text, two of them because they
 are the examples quoted above. The third is `deb__dbt-customer-geographic`, whose sentence sits at shipped
 L77 under `### Final Model (models/marts/)` and so does not reach its staging column.
+
+That search skips every column declaring a tolerance, and the exclusion is not free: those 38 tasks hold
+606 numeric columns, so it looked at 113 and passed over 493 of them. A tolerance only excuses a column if
+it can absorb the rounding error, and almost none of these can — 62 declare `abs_tol` 1e-12 and 58 declare
+0. So the scan was run again with the exclusion lifted, which leaves 3 columns excused and 603 tested,
+counting a declared `round_places` as a conflict only where it differs from the precision the sentence
+states. It matches 21 tasks. **All thirteen beyond the eight above are the same artefact**: the precision that breaks the column
+comes from a sentence naming a different column. The largest, `deb__dbt-coupon-effectiveness`, is the
+clearest — it declares each output column's precision in its own table, `decimal(1)` for every percentage
+and `decimal(2)` for every amount, and every hit is a percentage column tested against the monetary rule's
+two places. So the four stand, and the part the first scan passed over holds nothing.
 
 ## 8. What ships and what does not
 
