@@ -236,10 +236,10 @@ They go when those two entries are reverted.
 
 ### 7.2 A rounding rule that reaches a column we compare exactly
 
-Four tasks state, in a section that scopes it to nothing in particular, that monetary values are rounded
-to 2 decimal places, and then compare a staging or intermediate money column **exactly** against expected
-rows that carry four decimal places. An answer that applies the stated rule to that column fails that
-deliverable, and the verifier is conjunctive, so the task scores zero.
+Four tasks state that monetary values are rounded to 2 decimal places, and then compare a staging or
+intermediate money column **exactly** against expected rows that carry four decimal places. An answer that
+applies the stated rule to that column fails that deliverable, and the verifier is conjunctive, so the task
+scores zero.
 
 | task | the sentence | the column compared exactly | expected rows it changes |
 |---|---|---|---|
@@ -248,14 +248,25 @@ deliverable, and the verifier is conjunctive, so the task scores zero.
 | `deb__dbt-weekly-sales-growth` | shipped L119, under `## Output Requirements` | `stg_orders__weekly.grand_total` | 127 of 131 |
 | `deb__dbt-product-performance-metrics` | shipped L220, under `## Output Requirements` | `stg_order_lines__products.line_total` | 177 of 605 |
 
+How far the sentence reaches is not the same in all four, and the difference is worth stating rather than
+flattening. In the first two nothing in the surrounding text pulls it towards one model: `## Guidelines` is
+a top-level section of four operational bullets, and `### Rounding Rules` is a dedicated section naming
+four *kinds* of value — day metrics, percentages, monetary, scores — and no column. In the other two the
+sentence is item 4, "Data Types", of `## Output Requirements`, and the other items in that same list do
+name mart-only columns, so context pulls mart-ward even though the sentence's own words do not.
+
 A fifth, `deb__dbt-customer-lifetime-value` (shipped L82; `int_clv_customer_orders.grand_total`, 480 of
 481 rows), is arguable rather than confirmed: its heading, `### CLV Calculations`, names a group of
 computations rather than the whole task.
 
+None of that changes the fix, because the one sentence removes the ambiguity in every case; and none of it
+changes the defect, because an agent reading the stated rule and the column's own definition is given
+nothing that resolves the two against each other.
+
 This is unlike the twelve in section 3 in two ways. It is not a narrowing of the original benchmark: the
 sentence is the original's, but what contradicts it is our own expected rows, so the original's test does
-not enter the question at all. And it is fixable without changing one expected value, because three other
-tasks in this release already carry the sentence these four lack:
+not enter the question at all. And it is fixable without changing one expected value, because **seven
+other tasks in this release already carry a sentence of this kind**, among them:
 
 - `deb__dbt-order-interval-metrics`, shipped L66: "`grand_total` (the source value, not rounded)"
 - `deb__dbt-exchange-rate-settlement-date`, shipped L62: "`fx_rate` keeps every decimal place of the
@@ -270,8 +281,11 @@ How the four were found, so that the count can be checked rather than taken: ove
 every instruction line stating a number of decimal places, against every deliverable column of kind
 `numeric` or `exact` that declares no `round_places`, `abs_tol` or `rel_tol`, counting the expected rows
 whose value changes when rounded to the stated places — in the primary expected file and in every accepted
-alternative. 38 of the 97 tasks state a precision, and they hold 113 such columns. Four columns, in one
-task, cannot be measured this way, because that deliverable's expected rows are not a row file.
+alternative. 38 of the 97 tasks state a precision, and they hold 113 such columns. Four of the 113 cannot
+be measured this way, because their deliverable's expected rows are not a row file: they are `charge_id`,
+`source_index`, `customer_id` and `address_id` of `spider2__recharge001`'s
+`recharge__charge_line_item_history`. All four are identifiers, which no rounding rule reaches, so the
+part of the scan that could not be measured holds nothing.
 
 Three further tasks matched that search and were excluded on reading the text, two of them because they
 are the examples quoted above. The third is `deb__dbt-customer-geographic`, whose sentence sits at shipped
