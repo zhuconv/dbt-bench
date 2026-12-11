@@ -1,5 +1,5 @@
 {
- "title": "DBT Bench v2.1 task list",
+ "title": "DBT Bench v2.2 task list",
  "task_count": 97,
  "counts": {
   "split": {
@@ -200,8 +200,8 @@
    "split": "train",
    "dataset": "retail",
    "data_license": "Apache-2.0",
-   "archive_sha256": "088d8369dd7fb97ead353caa8bbe18747b54e4a46778a63fbcbdd0a08c2ce581",
-   "tree_sha256": "b34e7a9b710ffb21a7b1a4cffec99283671453d4deb6ee527d77336c40c39575"
+   "archive_sha256": "776cfdc404937a27847603699506a81a41d4b0cadba22aad458829558b36fcb4",
+   "tree_sha256": "1ebad39e3a82124dcd7fa128892877a96dc08357e9ce76d1b12c0ca03e21237b"
   },
   {
    "key": "deb__dbt-calculate-running-balance",
@@ -280,8 +280,8 @@
    "split": "train",
    "dataset": "retail",
    "data_license": "Apache-2.0",
-   "archive_sha256": "1746f2b9480c0b85fd4328bdd3b7679a902a6f9806b2769ac097d8c59ffa27fa",
-   "tree_sha256": "b132727575e9bd435d97f5c65acd7a66cfa0d0e946bccc158e97bc72d144555a"
+   "archive_sha256": "147ba2c8ea892a1a034dff73a7268673724f6e2f5de312976f1a723539f7a6ce",
+   "tree_sha256": "ba816488e470dc7ab228121196ba266ef112a4a1014bedc7035a591cffff7cd2"
   },
   {
    "key": "deb__dbt-customer-geographic",
@@ -300,8 +300,8 @@
    "split": "train",
    "dataset": "retail",
    "data_license": "Apache-2.0",
-   "archive_sha256": "0fd84b7b91d16f990a4424ef47e2c66fc1dbfa5732997d72364979c11c4e0e35",
-   "tree_sha256": "e3d82ccca6bfbf29744340e12426180043cdfe7b42ab04be504e3164378edd53"
+   "archive_sha256": "3bbda174ff1d9bb9fdfacae66cf354ae918dc2f2357c28b460e4e2eeff51dc57",
+   "tree_sha256": "ff01590b5700ced89c0f1a78d7c9e3b26a92439ad751ecccf3e8765cee742c79"
   },
   {
    "key": "deb__dbt-customer-ltv-fix",
@@ -420,8 +420,8 @@
    "split": "train",
    "dataset": "retail",
    "data_license": "Apache-2.0",
-   "archive_sha256": "8effc485e728b94e2cb4c52fe5e67bda39df7274942043dd2d895cc8856c5861",
-   "tree_sha256": "a843326582fbf3fdef89b6e4b4af1d181484f6ce5a360fbce119963de06425f2"
+   "archive_sha256": "99630c0c038ddaa085b6b5c89eb643f113913ceaa65c2b466de272a037493aa6",
+   "tree_sha256": "a3509fe5bc4c72c370bac89799644459e7513737e75d816382066113244281de"
   },
   {
    "key": "deb__dbt-harbor-product-affinity",
@@ -550,8 +550,8 @@
    "split": "train",
    "dataset": "retail",
    "data_license": "Apache-2.0",
-   "archive_sha256": "cda833c4e18c8fcebbdde288f5a0be8f4be52fbeb011949bd0bc93c54c103c41",
-   "tree_sha256": "bff39113c1cdf60b274488c40dee7d418acd569f74e27d88ce22e0eb6d2c0a91"
+   "archive_sha256": "57b93ba83dd084088617c22a23fced1434ae00dd4592759434a4f0ddf957dd58",
+   "tree_sha256": "9f8c1a62b8233ccab53464a8aeb0830e0b606790c94e255eb6a2449dc78d6012"
   },
   {
    "key": "deb__dbt-product-sales-velocity",
@@ -600,8 +600,8 @@
    "split": "train",
    "dataset": "retail",
    "data_license": "Apache-2.0",
-   "archive_sha256": "d031fb8e245f613a64c4b698e9fdc832664533361fc391c5dcc6c50504cc7ea4",
-   "tree_sha256": "c3c5a8f9e2eba9e7ae363de2ea9c5a366710d681f3935ed1d0b21a5a0e869449"
+   "archive_sha256": "0a2a693354eae073e3be343ad6fee8912cdbfc6cb933721698099a207fd7fc0d",
+   "tree_sha256": "2421d60f3cf0b165ef7ef8dc8fa085793f31c190ccd2a2a3442d55a97c1debf3"
   },
   {
    "key": "deb__dbt-rfm-customer-segmentation-2",
@@ -690,8 +690,8 @@
    "split": "train",
    "dataset": "retail",
    "data_license": "Apache-2.0",
-   "archive_sha256": "a85f4522ccdda52be620f2532cd1c1681ac32ba8be4e0d9f47212fe688c6cf82",
-   "tree_sha256": "a19e64dcd21bbaaeef84bb248b110c08b4422fc166786928440a193176f8543a"
+   "archive_sha256": "dfabd03085880d9c835ffca26fe8284dc3781607297ae931d68de81acb829c18",
+   "tree_sha256": "92481a4c480d3800175821208a63016d506605d94c66b204d331d53ddcbab041"
   },
   {
    "key": "spider2__activity001",

@@ -206,14 +206,14 @@
   },
   "deb__dbt-basket-composition-analysis": {
    "agent_timeout_sec": 4000.0,
-   "bytes": 298179,
+   "bytes": 298161,
    "env_id": "next-v2-deb-base-8d2b889261b3",
-   "filename": "deb__dbt-basket-composition-analysis--next-v2-b34e7a9b710ffb21.tar.gz",
-   "sha256": "088d8369dd7fb97ead353caa8bbe18747b54e4a46778a63fbcbdd0a08c2ce581",
+   "filename": "deb__dbt-basket-composition-analysis--next-v2-1ebad39e3a82124d.tar.gz",
+   "sha256": "776cfdc404937a27847603699506a81a41d4b0cadba22aad458829558b36fcb4",
    "source": "deb",
-   "task_version": "next-v2-b34e7a9b710ffb21",
-   "tests_tree_sha256": "9966f0a9562952fb8f7329f8a14ac08663c4a6cc89846ff5ef5465f14f5a4212",
-   "tree_sha256": "b34e7a9b710ffb21a7b1a4cffec99283671453d4deb6ee527d77336c40c39575",
+   "task_version": "next-v2-1ebad39e3a82124d",
+   "tests_tree_sha256": "068841b9aa4900a0f2742d8cf42dd88f54cc2181a95f746d2180126d32d13f11",
+   "tree_sha256": "1ebad39e3a82124dcd7fa128892877a96dc08357e9ce76d1b12c0ca03e21237b",
    "verifier_timeout_sec": 3000.0
   },
   "deb__dbt-calculate-running-balance": {
@@ -302,14 +302,14 @@
   },
   "deb__dbt-customer-cohort-retention": {
    "agent_timeout_sec": 4000.0,
-   "bytes": 230854,
+   "bytes": 230681,
    "env_id": "next-v2-deb-base-8d2b889261b3",
-   "filename": "deb__dbt-customer-cohort-retention--next-v2-b132727575e9bd43.tar.gz",
-   "sha256": "1746f2b9480c0b85fd4328bdd3b7679a902a6f9806b2769ac097d8c59ffa27fa",
+   "filename": "deb__dbt-customer-cohort-retention--next-v2-ba816488e470dc7a.tar.gz",
+   "sha256": "147ba2c8ea892a1a034dff73a7268673724f6e2f5de312976f1a723539f7a6ce",
    "source": "deb",
-   "task_version": "next-v2-b132727575e9bd43",
-   "tests_tree_sha256": "139959fd706641bbd9d1a8115d853309657707ac0a4534f8c1c9a08d7e0c5d98",
-   "tree_sha256": "b132727575e9bd435d97f5c65acd7a66cfa0d0e946bccc158e97bc72d144555a",
+   "task_version": "next-v2-ba816488e470dc7a",
+   "tests_tree_sha256": "f982b2068a0ca097bf2852768de79851b5093a1bcf23f772ddba7ba843fe534e",
+   "tree_sha256": "ba816488e470dc7ab228121196ba266ef112a4a1014bedc7035a591cffff7cd2",
    "verifier_timeout_sec": 3000.0
   },
   "deb__dbt-customer-geographic": {
@@ -326,14 +326,14 @@
   },
   "deb__dbt-customer-lifetime-value": {
    "agent_timeout_sec": 4000.0,
-   "bytes": 339021,
+   "bytes": 339039,
    "env_id": "next-v2-deb-base-8d2b889261b3",
-   "filename": "deb__dbt-customer-lifetime-value--next-v2-e3d82ccca6bfbf29.tar.gz",
-   "sha256": "0fd84b7b91d16f990a4424ef47e2c66fc1dbfa5732997d72364979c11c4e0e35",
+   "filename": "deb__dbt-customer-lifetime-value--next-v2-ff01590b5700ced8.tar.gz",
+   "sha256": "3bbda174ff1d9bb9fdfacae66cf354ae918dc2f2357c28b460e4e2eeff51dc57",
    "source": "deb",
-   "task_version": "next-v2-e3d82ccca6bfbf29",
+   "task_version": "next-v2-ff01590b5700ced8",
    "tests_tree_sha256": "f52bbc43d28109bded18e13bf576b12df90f3fe704446483a43ba298a7e73bfe",
-   "tree_sha256": "e3d82ccca6bfbf29744340e12426180043cdfe7b42ab04be504e3164378edd53",
+   "tree_sha256": "ff01590b5700ced89c0f1a78d7c9e3b26a92439ad751ecccf3e8765cee742c79",
    "verifier_timeout_sec": 3000.0
   },
   "deb__dbt-customer-ltv-fix": {
@@ -470,14 +470,14 @@
   },
   "deb__dbt-fulfillment-sla": {
    "agent_timeout_sec": 4000.0,
-   "bytes": 250661,
+   "bytes": 250683,
    "env_id": "next-v2-deb-base-8d2b889261b3",
-   "filename": "deb__dbt-fulfillment-sla--next-v2-a843326582fbf3fd.tar.gz",
-   "sha256": "8effc485e728b94e2cb4c52fe5e67bda39df7274942043dd2d895cc8856c5861",
+   "filename": "deb__dbt-fulfillment-sla--next-v2-a3509fe5bc4c72c3.tar.gz",
+   "sha256": "99630c0c038ddaa085b6b5c89eb643f113913ceaa65c2b466de272a037493aa6",
    "source": "deb",
-   "task_version": "next-v2-a843326582fbf3fd",
+   "task_version": "next-v2-a3509fe5bc4c72c3",
    "tests_tree_sha256": "00d0db8e6350a4dc93f72f43f62f32e3fb03df115513b1343e375b51583c6fe8",
-   "tree_sha256": "a843326582fbf3fdef89b6e4b4af1d181484f6ce5a360fbce119963de06425f2",
+   "tree_sha256": "a3509fe5bc4c72c370bac89799644459e7513737e75d816382066113244281de",
    "verifier_timeout_sec": 3000.0
   },
   "deb__dbt-harbor-product-affinity": {
@@ -626,14 +626,14 @@
   },
   "deb__dbt-product-performance-metrics": {
    "agent_timeout_sec": 4000.0,
-   "bytes": 351588,
+   "bytes": 351598,
    "env_id": "next-v2-deb-base-8d2b889261b3",
-   "filename": "deb__dbt-product-performance-metrics--next-v2-bff39113c1cdf60b.tar.gz",
-   "sha256": "cda833c4e18c8fcebbdde288f5a0be8f4be52fbeb011949bd0bc93c54c103c41",
+   "filename": "deb__dbt-product-performance-metrics--next-v2-9f8c1a62b8233cca.tar.gz",
+   "sha256": "57b93ba83dd084088617c22a23fced1434ae00dd4592759434a4f0ddf957dd58",
    "source": "deb",
-   "task_version": "next-v2-bff39113c1cdf60b",
+   "task_version": "next-v2-9f8c1a62b8233cca",
    "tests_tree_sha256": "77fc0bfc02bbf0ad42e98428819e6b82c08684df543bf58aeae572dc0ff5dd8c",
-   "tree_sha256": "bff39113c1cdf60b274488c40dee7d418acd569f74e27d88ce22e0eb6d2c0a91",
+   "tree_sha256": "9f8c1a62b8233ccab53464a8aeb0830e0b606790c94e255eb6a2449dc78d6012",
    "verifier_timeout_sec": 3000.0
   },
   "deb__dbt-product-sales-velocity": {
@@ -686,14 +686,14 @@
   },
   "deb__dbt-rfm-customer-segmentation": {
    "agent_timeout_sec": 4000.0,
-   "bytes": 419928,
+   "bytes": 419937,
    "env_id": "next-v2-deb-base-8d2b889261b3",
-   "filename": "deb__dbt-rfm-customer-segmentation--next-v2-c3c5a8f9e2eba9e7.tar.gz",
-   "sha256": "d031fb8e245f613a64c4b698e9fdc832664533361fc391c5dcc6c50504cc7ea4",
+   "filename": "deb__dbt-rfm-customer-segmentation--next-v2-2421d60f3cf0b165.tar.gz",
+   "sha256": "0a2a693354eae073e3be343ad6fee8912cdbfc6cb933721698099a207fd7fc0d",
    "source": "deb",
-   "task_version": "next-v2-c3c5a8f9e2eba9e7",
+   "task_version": "next-v2-2421d60f3cf0b165",
    "tests_tree_sha256": "79661172e19a1c3a163f028cd7c7a1a1dcaefdce04ef24653696b4c690f3a0a2",
-   "tree_sha256": "c3c5a8f9e2eba9e7ae363de2ea9c5a366710d681f3935ed1d0b21a5a0e869449",
+   "tree_sha256": "2421d60f3cf0b165ef7ef8dc8fa085793f31c190ccd2a2a3442d55a97c1debf3",
    "verifier_timeout_sec": 3000.0
   },
   "deb__dbt-rfm-customer-segmentation-2": {
@@ -794,14 +794,14 @@
   },
   "deb__dbt-weekly-sales-growth": {
    "agent_timeout_sec": 4000.0,
-   "bytes": 235144,
+   "bytes": 235157,
    "env_id": "next-v2-deb-base-8d2b889261b3",
-   "filename": "deb__dbt-weekly-sales-growth--next-v2-a19e64dcd21bbaae.tar.gz",
-   "sha256": "a85f4522ccdda52be620f2532cd1c1681ac32ba8be4e0d9f47212fe688c6cf82",
+   "filename": "deb__dbt-weekly-sales-growth--next-v2-92481a4c480d3800.tar.gz",
+   "sha256": "dfabd03085880d9c835ffca26fe8284dc3781607297ae931d68de81acb829c18",
    "source": "deb",
-   "task_version": "next-v2-a19e64dcd21bbaae",
+   "task_version": "next-v2-92481a4c480d3800",
    "tests_tree_sha256": "8d6081dc9fef9fe07650baf71b7418b5e50e21146ca17d9f0c4c3bbd7a62477e",
-   "tree_sha256": "a19e64dcd21bbaaeef84bb248b110c08b4422fc166786928440a193176f8543a",
+   "tree_sha256": "92481a4c480d3800175821208a63016d506605d94c66b204d331d53ddcbab041",
    "verifier_timeout_sec": 3000.0
   },
   "spider2__activity001": {
@@ -1178,7 +1178,7 @@
    "verifier_timeout_sec": 600.0
   }
  },
- "artifact_store_url": "https://github.com/zhuconv/dbt-bench/releases/tag/assets-v2.1-20261205",
+ "artifact_store_url": "https://github.com/zhuconv/dbt-bench/releases/tag/assets-v2.2-20261211",
  "image_registry": "ghcr.io/zhuconv/dbt-bench-images",
  "images": {
   "next-v2-ade-airbnb005-52d9341f950f": {
@@ -1896,7 +1896,7 @@
    }
   }
  },
- "note": "Task archives are on the assets-v2.1-20261205 Release and images on GHCR: linux-amd64 Docker images tagged v2-linux-amd64-<image id>, and linux-arm64 SIF files tagged v2-linux-arm64-<SIF sha256>, pulled with ORAS. Verify every SHA256, and the image id of every Docker image.",
- "release_tag": "assets-v2.1-20261205",
+ "note": "Task archives are on the assets-v2.2-20261211 Release and images on GHCR: linux-amd64 Docker images tagged v2-linux-amd64-<image id>, and linux-arm64 SIF files tagged v2-linux-arm64-<SIF sha256>, pulled with ORAS. Verify every SHA256, and the image id of every Docker image.",
+ "release_tag": "assets-v2.2-20261211",
  "schema_version": 1
 }

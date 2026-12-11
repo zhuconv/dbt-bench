@@ -19,8 +19,8 @@ incremental models and snapshots, or project upkeep are included. Each task runs
 added verifier layer both pass. Because we revised the tasks and added that verifier layer, scores here are not
 comparable with DBT Bench v1, v2 or the upstream benchmarks.
 
-This is **v2.1**, published on Release
-[`assets-v2.1-20261205`](https://github.com/zhuconv/dbt-bench/releases/tag/assets-v2.1-20261205). For task lists,
+This is **v2.2**, published on Release
+[`assets-v2.2-20261211`](https://github.com/zhuconv/dbt-bench/releases/tag/assets-v2.2-20261211). For task lists,
 per-task change logs, replaced references and earlier releases, see [Versions and provenance](#versions-and-provenance).
 
 ## Quick start
@@ -59,7 +59,7 @@ Download the Release's files into `archives/`, check them against its `SHA256SUM
 `tree/`:
 
 ```bash
-url=https://github.com/zhuconv/dbt-bench/releases/download/assets-v2.1-20261205
+url=https://github.com/zhuconv/dbt-bench/releases/download/assets-v2.2-20261211
 mkdir -p archives tree && cd archives
 curl -fsSLO "$url/SHA256SUMS"
 awk -v u="$url" '{print u "/" $2}' SHA256SUMS | xargs -n1 curl -fsSLO
@@ -261,7 +261,13 @@ Face.
 
 ## Versions and provenance
 
-- **v2.1 (current):** Release
+- **v2.2 (current):** Release
+  [`assets-v2.2-20261211`](https://github.com/zhuconv/dbt-bench/releases/tag/assets-v2.2-20261211). Revises v2.1 on the
+  same 97 tasks and images. Seven tasks have new archives: two where we withdrew a change that had replaced the
+  original reference's answer with our own reading of an ambiguous instruction, and five where one money column is
+  compared unrounded while the instruction asked for 2 decimal places. The other 90 archives are v2.1's, unchanged.
+  Each changed task's `release/changes/<key>/CHANGES.md` has a `v2.2` section listing what moved and why.
+- **v2.1:** Release
   [`assets-v2.1-20261205`](https://github.com/zhuconv/dbt-bench/releases/tag/assets-v2.1-20261205). Revises v2 on the
   same 97 tasks and images, with the added layer's rules audited against each task's instruction (see
   [Known strictness](#known-strictness-beyond-the-tasks-own-tests)); see

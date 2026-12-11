@@ -1,13 +1,13 @@
 # Changes in next-v2: deb__dbt-basket-composition-analysis
 
-Base: original original-525fd954173a3ae4 (tree 525fd954173a). change.json sha256 4ae5f397a3e3. v2.1: task version `next-v2-b34e7a9b710ffb21`, archive `deb__dbt-basket-composition-analysis--next-v2-b34e7a9b710ffb21.tar.gz`; the last section, v2.1, lists what changed since v2.
+Base: original original-525fd954173a3ae4 (tree 525fd954173a). change.json sha256 05f24e5d700b. v2.1: task version `next-v2-b34e7a9b710ffb21`, archive `deb__dbt-basket-composition-analysis--next-v2-b34e7a9b710ffb21.tar.gz`; the last section, v2.1, lists what changed since v2. v2.2: task version `next-v2-1ebad39e3a82124d`, archive `deb__dbt-basket-composition-analysis--next-v2-1ebad39e3a82124d.tar.gz`; the last section, v2.2, lists what changed since v2.1.
 
 | change | categories | paths |
 |---|---|---|
 | C1 | T1 | instruction.md |
 | C2 | E1 | instruction.md |
 | C3 | T1 | instruction.md |
-| C4 | T1, D1 | instruction.md |
+| C4 | T1 | instruction.md |
 | C5 | T2, D1 | solution/ |
 | C6 | T2 | solution/ |
 | C7 | T1 | instruction.md |
@@ -28,30 +28,13 @@ LAYOUT v1 section 4.3 generic change: the 'Run dbt deps before dbt run' line is 
 
 Rounding ties (our decision log, 2026-11-25, "Rounding ties, all DEB tasks"; our review's L60 list, 2026-11-25): L443 is now "Round to 2 decimal places; when the exact value is exactly halfway, either neighbour is accepted. For example, an average of exactly 80.225 may be 80.22 or 80.23", replacing the earlier half-away-from-zero sentence and its DuckDB cast hint, which only mattered at ties. No value changes (T1 default): 10 customers have exactly halfway average price ranges, and the original reference's 80.22 for customer bd303272... passes as either neighbour, as does the audit's 80.23. The solution keeps no tie-only edit (C5's typed repair rounds the original DOUBLE average). Superseded reading: Exact half-cent ties: double AVG then ROUND and exact-decimal half-away-from-zero differ on 1 avg_price_range cell; the rule matching the stronger checker (exact Decimal ROUND_HALF_UP) and the declared DECIMAL type is written down.
 
-## C4 (T1, D1)
+## C4 (T1)
 
-Velocity transition-activity 'average' had two readings that differ for Medium Basket (40 vs 20 points); the audit's reading (mean over the four categories, self-transition counted once) is written down. Gold change (D1): the original compared each category's from-or-to count with transitions per from-category (191 / 4 = 47.75), a mean of a different quantity; the mean of the count over the four categories (77) gives Medium Basket 20 transition points, category_velocity_score 85 -> 65 (the only cell). Our decision of 2026-12-01: C4 averaging stays (our decision log L13 (1)).
-
-### Replaced reference (C4, T1, D1): the original solution
-
-- **What:** `solution/solve.sh` (4e24874c0999); upstream https://github.com/Snowflake-Labs/data-eng-bench at a3278ad102829a6084dde086244a0ef665a8011c (tasks/dbt-basket-composition-analysis/solution/solve.sh). Kept verbatim under `original/` in the change set; never run.
-- **Result:** native score 1.0; port verdict fail (deliverables:basket_size_analysis, deliverables:int_basket_transitions, deliverables:int_customer_basket_patterns, deliverables:int_customer_cohorts, deliverables:stg_order_baskets, deliverables:transition_summary).
-  - `main_basket_analytics.stg_order_baskets`: 0 of 334 gold rows differ (0 cells; the original has 334 rows); SQL types the port rejects: `avg_item_price` DOUBLE (the port allows @decimal:2).
-  - `main_basket_analytics.int_customer_basket_patterns`: 0 of 143 gold rows differ (0 cells; the original has 143 rows); SQL types the port rejects: `avg_basket_size` DOUBLE (the port allows @decimal:2), `avg_basket_value` DOUBLE (the port allows @decimal:2), `avg_price_range` DOUBLE (the port allows @decimal:2), `multi_item_ratio` DOUBLE (the port allows @decimal:2).
-  - `main_basket_analytics.int_basket_transitions`: 0 of 14 gold rows differ (0 cells; the original has 14 rows); SQL types the port rejects: `avg_days_between` DOUBLE (the port allows @decimal:2), `transition_pct` DOUBLE (the port allows @decimal:2).
-  - `main_basket_analytics.int_customer_cohorts`: 0 of 3 gold rows differ (0 cells; the original has 3 rows); SQL types the port rejects: `avg_orders_per_customer` DOUBLE (the port allows @decimal:2), `cohort_share_pct` DOUBLE (the port allows @decimal:2), `downgrade_rate` DOUBLE (the port allows @decimal:2), `repeat_rate` DOUBLE (the port allows @decimal:2), `same_category_rate` DOUBLE (the port allows @decimal:2), `upgrade_rate` DOUBLE (the port allows @decimal:2).
-  - `main_basket_analytics.basket_size_analysis`: 3 of 4 gold rows differ (5 cells; the original has 4 rows); SQL types the port rejects: `avg_basket_value` DOUBLE (the port allows @decimal:2), `avg_customer_orders` DOUBLE (the port allows @decimal:2), `avg_discount_per_order` DOUBLE (the port allows @decimal:2), `avg_item_price` DOUBLE (the port allows @decimal:2), `avg_price_range` DOUBLE (the port allows @decimal:2), `avg_quantity_per_order` DOUBLE (the port allows @decimal:2), `category_momentum` DOUBLE (the port allows @decimal:2), `customer_share_pct` DOUBLE (the port allows @decimal:2), `discount_efficiency` DOUBLE (the port allows @decimal:2), `efficiency_vs_avg` DOUBLE (the port allows @decimal:2), `first_order_pct` DOUBLE (the port allows @decimal:2), `order_growth_rate` DOUBLE (the port allows @decimal:2), `order_share_pct` DOUBLE (the port allows @decimal:2), `quarter_order_volatility` DOUBLE (the port allows @decimal:2), `relative_discount_rate` DOUBLE (the port allows @decimal:2), `repeat_customer_pct` DOUBLE (the port allows @decimal:2), `revenue_growth_rate` DOUBLE (the port allows @decimal:2), `revenue_per_customer` DOUBLE (the port allows @decimal:2), `revenue_share_pct` DOUBLE (the port allows @decimal:2), `size_index` DOUBLE (the port allows @decimal:2), `upgrade_rate` DOUBLE (the port allows @decimal:2).
-    - basket_size_category = "Medium Basket": `first_order_pct` is 45.16 in the original, "48.38709677419354838709677419354838709677" in gold.
-    - basket_size_category = "Medium Basket": `category_velocity_score` is 85 in the original, 65 in gold.
-  - `main_basket_analytics.transition_summary`: 0 of 4 gold rows differ (0 cells; the original has 4 rows); SQL types the port rejects: `inflow_rate` DOUBLE (the port allows @decimal:2), `outflow_rate` DOUBLE (the port allows @decimal:2).
-- **Problem:** `original/solution/solve.sh` L368-374: total_transition_count: all transitions divided by count(distinct from_category) (191 / 4 = 47.75, transitions per from-category); L421 uses it as the average
-- **Problem:** `original/solution/solve.sh` L376-387: category_transition_activity counts each transition as from and as to (union all), a self-transition twice; this is the count compared with that average
-- **Problem:** `original/solution/solve.sh` L510-513: 40 transition points when category_transition_activity > avg_transitions_per_category: the count is compared with the mean of a different quantity (Medium Basket: 59 > 47.75, so 40 points and category_velocity_score 85)
-- **Why not used:** contradicts instruction.md L374: "- Count total transitions involving this category (as from OR to); a transition from a category to itself counts once"; contradicts instruction.md L375: "- Above average: 40 points; at or below: 20 points. The average is the mean of this count over the four basket size categories"; evidence beyond the text: The original compares each category's from-or-to transition count with the mean of a different quantity, transitions per from-category (191 / 4 = 47.75), so its threshold is not an average of the count it compares. The mean of that count over the four categories (Single Item 145, Small Basket 93, Medium Basket 59, Large Basket 11; 77) puts Medium Basket below average: 20 transition points, category_velocity_score 85 -> 65, the only cell that changes (evidence/gold-change-first-order.json, c4_activity and cells). The base text ("Above average: 40 points") did not say what the average is over; C4 states the audit's reading, and we decided on 2026-12-01 that it stays.; the instruction leaves this open; gold follows the validated audit's reading (our decision of 2026-12-01): the mean of the from-or-to count over the four basket size categories, a self-transition counted once (C4).
+Velocity transition activity: the base text ("Above average: 40 points; at or below: 20 points") did not say what the average is over, and the two readings of it differ for Medium Basket (40 transition points against 20). L374-375 now state the original reference's own reading: the count takes each transition row on both sides, so a transition from a category to itself counts twice, and the average is all transitions divided by the number of distinct from-categories (191 / 4 = 47.75). Medium Basket's count is 64 against that average, so 40 transition points and category_velocity_score 85. The expected rows are the original's, so this entry writes down the arithmetic the original's own solution does and replaces no answer. Note that this compares each category's from-or-to count against the mean of a different quantity, transitions per from-category, so the threshold is not an average of the count it is compared with; the instruction now states that arithmetic rather than leaving the average unspecified.
 
 ## C5 (T2, D1)
 
-Original reference fails the stronger check on all six models (SQL types vs instruction; first_order_pct wrong in 3 categories, category_velocity_score in 2). Model bodies replaced by the reviewed typed repair v3 (original + 5 bounded edits + CAST projection, verified); dbt deps call removed (C2). Gold change (D1), our review's ruling of 2026-12-01 under our decision log L13 (1): first_order_pct by the earliest order (by order_date, then order_id; L351): Single Item 34.83 -> 45.51, Small Basket 28.41 -> 36.36, Medium Basket 45.16 -> 48.39 (81/178, 32/88, 30/62), and Single Item's category_velocity_score 75 -> 85 with them. The original's min/min test flags no order for 28 of 143 customers (115 first orders), while its own int_customer_cohorts gives each customer one (81/32/30).
+Original reference fails the stronger check on all six models (SQL types vs instruction; first_order_pct wrong in 3 categories, category_velocity_score in 1). Model bodies replaced by the reviewed typed repair v3 (original + 2 bounded edits + CAST projection, verified); dbt deps call removed (C2). Gold change (D1), our review's ruling of 2026-12-01 under our decision log L13 (1): first_order_pct by the earliest order (by order_date, then order_id; L351): Single Item 34.83 -> 45.51, Small Basket 28.41 -> 36.36, Medium Basket 45.16 -> 48.39 (81/178, 32/88, 30/62), and Single Item's category_velocity_score 75 -> 85 with them. The original's min/min test flags no order for 28 of 143 customers (115 first orders), while its own int_customer_cohorts gives each customer one (81/32/30).
 
 ### Replaced reference (C5, T2, D1): the original solution
 
@@ -61,9 +44,9 @@ Original reference fails the stronger check on all six models (SQL types vs inst
   - `main_basket_analytics.int_customer_basket_patterns`: 0 of 143 gold rows differ (0 cells; the original has 143 rows); SQL types the port rejects: `avg_basket_size` DOUBLE (the port allows @decimal:2), `avg_basket_value` DOUBLE (the port allows @decimal:2), `avg_price_range` DOUBLE (the port allows @decimal:2), `multi_item_ratio` DOUBLE (the port allows @decimal:2).
   - `main_basket_analytics.int_basket_transitions`: 0 of 14 gold rows differ (0 cells; the original has 14 rows); SQL types the port rejects: `avg_days_between` DOUBLE (the port allows @decimal:2), `transition_pct` DOUBLE (the port allows @decimal:2).
   - `main_basket_analytics.int_customer_cohorts`: 0 of 3 gold rows differ (0 cells; the original has 3 rows); SQL types the port rejects: `avg_orders_per_customer` DOUBLE (the port allows @decimal:2), `cohort_share_pct` DOUBLE (the port allows @decimal:2), `downgrade_rate` DOUBLE (the port allows @decimal:2), `repeat_rate` DOUBLE (the port allows @decimal:2), `same_category_rate` DOUBLE (the port allows @decimal:2), `upgrade_rate` DOUBLE (the port allows @decimal:2).
-  - `main_basket_analytics.basket_size_analysis`: 3 of 4 gold rows differ (5 cells; the original has 4 rows); SQL types the port rejects: `avg_basket_value` DOUBLE (the port allows @decimal:2), `avg_customer_orders` DOUBLE (the port allows @decimal:2), `avg_discount_per_order` DOUBLE (the port allows @decimal:2), `avg_item_price` DOUBLE (the port allows @decimal:2), `avg_price_range` DOUBLE (the port allows @decimal:2), `avg_quantity_per_order` DOUBLE (the port allows @decimal:2), `category_momentum` DOUBLE (the port allows @decimal:2), `customer_share_pct` DOUBLE (the port allows @decimal:2), `discount_efficiency` DOUBLE (the port allows @decimal:2), `efficiency_vs_avg` DOUBLE (the port allows @decimal:2), `first_order_pct` DOUBLE (the port allows @decimal:2), `order_growth_rate` DOUBLE (the port allows @decimal:2), `order_share_pct` DOUBLE (the port allows @decimal:2), `quarter_order_volatility` DOUBLE (the port allows @decimal:2), `relative_discount_rate` DOUBLE (the port allows @decimal:2), `repeat_customer_pct` DOUBLE (the port allows @decimal:2), `revenue_growth_rate` DOUBLE (the port allows @decimal:2), `revenue_per_customer` DOUBLE (the port allows @decimal:2), `revenue_share_pct` DOUBLE (the port allows @decimal:2), `size_index` DOUBLE (the port allows @decimal:2), `upgrade_rate` DOUBLE (the port allows @decimal:2).
+  - `main_basket_analytics.basket_size_analysis`: 3 of 4 gold rows differ (4 cells; the original has 4 rows); SQL types the port rejects: `avg_basket_value` DOUBLE (the port allows @decimal:2), `avg_customer_orders` DOUBLE (the port allows @decimal:2), `avg_discount_per_order` DOUBLE (the port allows @decimal:2), `avg_item_price` DOUBLE (the port allows @decimal:2), `avg_price_range` DOUBLE (the port allows @decimal:2), `avg_quantity_per_order` DOUBLE (the port allows @decimal:2), `category_momentum` DOUBLE (the port allows @decimal:2), `customer_share_pct` DOUBLE (the port allows @decimal:2), `discount_efficiency` DOUBLE (the port allows @decimal:2), `efficiency_vs_avg` DOUBLE (the port allows @decimal:2), `first_order_pct` DOUBLE (the port allows @decimal:2), `order_growth_rate` DOUBLE (the port allows @decimal:2), `order_share_pct` DOUBLE (the port allows @decimal:2), `quarter_order_volatility` DOUBLE (the port allows @decimal:2), `relative_discount_rate` DOUBLE (the port allows @decimal:2), `repeat_customer_pct` DOUBLE (the port allows @decimal:2), `revenue_growth_rate` DOUBLE (the port allows @decimal:2), `revenue_per_customer` DOUBLE (the port allows @decimal:2), `revenue_share_pct` DOUBLE (the port allows @decimal:2), `size_index` DOUBLE (the port allows @decimal:2), `upgrade_rate` DOUBLE (the port allows @decimal:2).
     - basket_size_category = "Medium Basket": `first_order_pct` is 45.16 in the original, "48.38709677419354838709677419354838709677" in gold.
-    - basket_size_category = "Medium Basket": `category_velocity_score` is 85 in the original, 65 in gold.
+    - basket_size_category = "Single Item": `category_velocity_score` is 75 in the original, 85 in gold.
   - `main_basket_analytics.transition_summary`: 0 of 4 gold rows differ (0 cells; the original has 4 rows); SQL types the port rejects: `inflow_rate` DOUBLE (the port allows @decimal:2), `outflow_rate` DOUBLE (the port allows @decimal:2).
 - **Problem:** `original/solution/solve.sh` L289-304: first_orders takes min(order_date) and min(order_id) separately, and an order is flagged first only when it has both; a customer whose earliest order is not also their smallest order_id gets no first order (28 of 143 customers; 115 orders flagged: Single Item 62, Small Basket 25, Medium Basket 28)
 - **Problem:** `original/solution/solve.sh` L349: first_order_pct = round(sum(is_first_order) * 100.0 / count(*), 2) over that flag: 34.83, 28.41 and 45.16 where the earliest order by order_date, then order_id, gives 45.51, 36.36 and 48.39
@@ -176,3 +159,38 @@ basket_size_analysis now accepts avg_item_price as the mean of the orders' avg_i
 `tests/next-v2/task.json`: int_customer_basket_patterns and transition_summary also accept NULL, instead of 0, for counts over nothing (single_item_orders, multi_item_orders, h1_orders and h2_orders with multi_item_ratio; retention_transitions); the reference passes as before.
 
 int_customer_basket_patterns and transition_summary now accept their empty counts as 0 (the reference, tried first, passes as before) or as NULL, one form for all the counts of the table, with multi_item_ratio following multi_item_orders. An answer that mixes NULL and 0 among the counts, keeps the ratio 0 beside a NULL count, or makes h1_revenue or h2_revenue NULL is still rejected. Each table ends with 2 files, and no other deliverable reads these columns.
+
+## v2.2
+
+Task version `next-v2-1ebad39e3a82124d`; archive `deb__dbt-basket-composition-analysis--next-v2-1ebad39e3a82124d.tar.gz`. This tree is v2.1's with the changes below: `task.toml`, `environment/` and every path they do not name are v2.1's, byte for byte. The 2 expected files under `tests/next-v2/expected/` that they replace were made on x86_64; the aarch64 facts in the v2 section above are about v2's files.
+
+| change | categories | paths |
+|---|---|---|
+| v2.2-1 | T1 | `instruction.md` |
+| v2.2-2 | D1 | `tests/next-v2/expected/basket_size_analysis.jsonl`, `tests/next-v2/expected/basket_size_analysis__pooled_item_price.jsonl` |
+| v2.2-3 | T2 | `solution/solve.sh` |
+| v2.2-4 | record | `CHANGES.md` (this file) |
+
+### v2.2-1 (T1)
+
+instruction.md L374-375: the two clauses C4 added are withdrawn and replaced by the original reference's own reading of "average".
+
+C4 wrote the audit's reading (the mean of the from-or-to count over the four basket size categories, 77, a transition from a category to itself counted once). L374-375 now state the original's: the count takes each transition row on both sides, so a self-transition counts twice, and the average is all transitions divided by the number of distinct from-categories (191 / 4 = 47.75). This is the revert announced in docs/EXPECTED-ANSWERS.md section 3 entry 1, and it also removes two of the four circular citations of section 7.1, because C4 no longer replaces the original's answer and so carries no replaced-reference record.
+
+### v2.2-2 (D1)
+
+basket_size_analysis: category_velocity_score for Medium Basket returns to the original's 85.
+
+One cell, in the primary expected file and in the accepted alternative, which differ only in three cells of avg_item_price: 65 -> 85. Medium Basket's from-or-to count is 64 on the original's reading against its average of 47.75, so 40 transition points instead of 20. No other cell of either file changes.
+
+### v2.2-3 (T2)
+
+solution/solve.sh: the two expressions that computed C4's arithmetic return to the kept original's form.
+
+Three lines, each now byte-identical to the corresponding line of the kept original: all_transitions back to sum(transition_count), num_categories back to count(distinct from_category), and the activity CTE's `where to_category != from_category` removed. Without this the reference solution would produce 65 against an expected 85 and the task's own oracle would score 0.
+
+### v2.2-4 (record)
+
+CHANGES.md: C4 becomes a T1 entry and C5 narrows with it.
+
+C4's categories go from T1, D1 to T1 and its replaced-reference record is removed, since the expected rows are now the original's; its reason states the original's arithmetic and keeps the observation that the original compares a category's from-or-to count against the mean of a different quantity. C5's reason reads "category_velocity_score in 1" and "original + 2 bounded edits" where it read 2 and 5, and its recorded original-vs-gold difference for basket_size_analysis is 4 cells rather than 5, the remaining velocity cell being Single Item's.
