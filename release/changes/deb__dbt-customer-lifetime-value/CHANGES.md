@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-customer-lifetime-value
 
-Base: original original-58fab4641b1b41c3 (tree 58fab4641b1b). change.json sha256 dcdfaf5c5c3c. v2.1: task version `next-v2-e3d82ccca6bfbf29`, archive `deb__dbt-customer-lifetime-value--next-v2-e3d82ccca6bfbf29.tar.gz`; the last section, v2.1, lists what changed since v2.
+Base: original original-58fab4641b1b41c3 (tree 58fab4641b1b). change.json sha256 dcdfaf5c5c3c. v2.1: task version `next-v2-e3d82ccca6bfbf29`, archive `deb__dbt-customer-lifetime-value--next-v2-e3d82ccca6bfbf29.tar.gz`; the last section, v2.1, lists what changed since v2. v2.2: task version `next-v2-ff01590b5700ced8`, archive `deb__dbt-customer-lifetime-value--next-v2-ff01590b5700ced8.tar.gz`; the last section, v2.2, lists what changed since v2.1.
 
 | change | categories | paths |
 |---|---|---|
@@ -348,3 +348,17 @@ Exact ties are now checked cell by cell through expected/ties.json, so the whole
 CHANGES.md lines 91, 92, 93, 94 (the text of C3) change: its notes on the three added sentences give the shipped line each is added as (181, 207 and 339) and the line it follows, with that line's base number in parentheses; its other instruction citations name the shipped instruction's lines, and its declaration of base numbering is dropped. Line 3's change.json sha256 changes from ae099806f97c to dcdfaf5c5c3c.
 
 Entry C3 declared the base instruction's numbering, and its notes named the base line after which each sentence was added. Two of those notes quote the added sentence next to a number that now holds other text in the shipped instruction: the sentence on the unrounded mean is its line 181 and the sentence naming Declining its line 207. The entry now numbers lines as the shipped instruction does, in the form that later entries use: each note says which line the sentence is added as and which line it follows, with that line's base number in parentheses, and says where a blank line is added with it. The entry's other citations move with the lines added above them, and its declaration of base numbering is dropped. Only these words and line numbers change, and nothing else in the change record changes.
+
+## v2.2
+
+Task version `next-v2-ff01590b5700ced8`; archive `deb__dbt-customer-lifetime-value--next-v2-ff01590b5700ced8.tar.gz`. This tree is v2.1's with the changes below: `task.toml`, `environment/` and every path they do not name are v2.1's, byte for byte.
+
+| change | categories | paths |
+|---|---|---|
+| v2.2-1 | T1 | `instruction.md` |
+
+### v2.2-1 (T1)
+
+instruction.md L52: `grand_total` keeps the source value, not rounded.
+
+The instruction says at shipped L82, under `### CLV Calculations`, that monetary values are rounded to 2 decimal places, and `int_clv_customer_orders.grand_total` is compared exactly against expected rows that carry four decimal places, so an answer that applies the stated rule to that column fails that deliverable and, the verifier being conjunctive, the whole task. The sentence is added where the column is defined. It changes no expected value: every file under tests/next-v2/expected/ is byte-identical to v2.1's. This is the fix queued in docs/EXPECTED-ANSWERS.md section 7.2.

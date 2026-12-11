@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-fulfillment-sla
 
-Base: variant phase4-instruction-57bb781b92b013da (tree ff7a37aa7527). change.json sha256 732aabc4cb4e. v2.1: task version `next-v2-a843326582fbf3fd`, archive `deb__dbt-fulfillment-sla--next-v2-a843326582fbf3fd.tar.gz`; the last section, v2.1, lists what changed since v2.
+Base: variant phase4-instruction-57bb781b92b013da (tree ff7a37aa7527). change.json sha256 732aabc4cb4e. v2.1: task version `next-v2-a843326582fbf3fd`, archive `deb__dbt-fulfillment-sla--next-v2-a843326582fbf3fd.tar.gz`; the last section, v2.1, lists what changed since v2. v2.2: task version `next-v2-a3509fe5bc4c72c3`, archive `deb__dbt-fulfillment-sla--next-v2-a3509fe5bc4c72c3.tar.gz`; the last section, v2.2, lists what changed since v2.1.
 
 | change | categories | paths |
 |---|---|---|
@@ -123,3 +123,17 @@ carrier_id is no longer required in int_shipment_times (see the task.json entry)
 `tests/next-v2/task.json`: int_shipment_times no longer requires a carrier_id column (no line lists its columns, and line 77 tells the shipment's carrier id from the shipping method's); the carrier is still judged by carrier_name and by the marts.
 
 No line lists int_shipment_times' columns (line 87: each delivered shipment's time intervals with all relevant details), and line 77 contrasts two carrier ids, the shipment's own and the shipping method's, which differ for 87 of the 96 shipments. An answer that kept both under names of its own, and took the carrier from the shipping method as line 77 asks, failed int_shipment_times only because no column was named carrier_id. carrier_id is no longer required there; an answer may still have it, as an extra column. The carrier is still judged by carrier_name in int_shipment_times and by the marts that report carriers (carrier_performance, one row per carrier_id, fulfillment_sla and fulfillment_summary): an answer that joins the carriers by the shipment's own carrier_id still fails int_shipment_times, on carrier_name.
+
+## v2.2
+
+Task version `next-v2-a3509fe5bc4c72c3`; archive `deb__dbt-fulfillment-sla--next-v2-a3509fe5bc4c72c3.tar.gz`. This tree is v2.1's with the changes below: `task.toml`, `environment/` and every path they do not name are v2.1's, byte for byte.
+
+| change | categories | paths |
+|---|---|---|
+| v2.2-1 | T1 | `instruction.md` |
+
+### v2.2-1 (T1)
+
+instruction.md L87: `grand_total` keeps the source value, not rounded.
+
+The instruction says at shipped L357, under `### Rounding Rules`, that monetary values are rounded to 2 decimal places, and `int_shipment_times.grand_total` is compared exactly against expected rows that carry four decimal places, so an answer that applies the stated rule to that column fails that deliverable and, the verifier being conjunctive, the whole task. The sentence is added where the column is defined. It changes no expected value: every file under tests/next-v2/expected/ is byte-identical to v2.1's. This is the fix queued in docs/EXPECTED-ANSWERS.md section 7.2.

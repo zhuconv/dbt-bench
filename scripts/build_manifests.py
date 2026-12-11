@@ -300,7 +300,7 @@ V2_PROTOCOL = {
     'linux-arm64': 'Apptainer with the patches in release/runtime-patches-v2.json; scripts/deploy_task.py --backend '
                    'apptainer --network keep; release/jobs/job-apptainer.json',
 }
-V2_LABEL = 'DBT Bench v2.1'   # the manifests' title, description and each task's origin
+V2_LABEL = 'DBT Bench v2.2'   # the manifests' title, description and each task's origin
 V2_DESCRIPTIONS = {
     'test-v2': {'title': V2_LABEL + ', test split',
                 'description': 'The test tasks of ' + V2_LABEL + '. Archives are on Release {tag}.',

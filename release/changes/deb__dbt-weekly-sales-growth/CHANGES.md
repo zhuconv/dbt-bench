@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-weekly-sales-growth
 
-Base: original original-f63f4148effb7896 (tree f63f4148effb). change.json sha256 ea9797043e37. v2.1: task version `next-v2-a19e64dcd21bbaae`, archive `deb__dbt-weekly-sales-growth--next-v2-a19e64dcd21bbaae.tar.gz`; the last section, v2.1, lists what changed since v2.
+Base: original original-f63f4148effb7896 (tree f63f4148effb). change.json sha256 ea9797043e37. v2.1: task version `next-v2-a19e64dcd21bbaae`, archive `deb__dbt-weekly-sales-growth--next-v2-a19e64dcd21bbaae.tar.gz`; the last section, v2.1, lists what changed since v2. v2.2: task version `next-v2-92481a4c480d3800`, archive `deb__dbt-weekly-sales-growth--next-v2-92481a4c480d3800.tar.gz`; the last section, v2.2, lists what changed since v2.1.
 
 | change | categories | paths |
 |---|---|---|
@@ -64,3 +64,17 @@ The verifier's rebuild now installs the task's dbt packages from the task's own 
 `instruction.md` (new last paragraph): two sentences state that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered.
 
 Every instruction now says that a column holding a number must have a SQL numeric type, not text, and that identifiers and codes written with digits are not covered by this: the verifier already required it, and the instructions did not say so.
+
+## v2.2
+
+Task version `next-v2-92481a4c480d3800`; archive `deb__dbt-weekly-sales-growth--next-v2-92481a4c480d3800.tar.gz`. This tree is v2.1's with the changes below: `task.toml`, `environment/` and every path they do not name are v2.1's, byte for byte.
+
+| change | categories | paths |
+|---|---|---|
+| v2.2-1 | T1 | `instruction.md` |
+
+### v2.2-1 (T1)
+
+instruction.md L63: `grand_total` keeps the source value, not rounded.
+
+The instruction says at shipped L119, under `## Output Requirements`, that monetary values are rounded to 2 decimal places, and `stg_orders__weekly.grand_total` is compared exactly against expected rows that carry four decimal places, so an answer that applies the stated rule to that column fails that deliverable and, the verifier being conjunctive, the whole task. The sentence is added where the column is defined. It changes no expected value: every file under tests/next-v2/expected/ is byte-identical to v2.1's. This is the fix queued in docs/EXPECTED-ANSWERS.md section 7.2.

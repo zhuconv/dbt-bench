@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-rfm-customer-segmentation
 
-Base: original original-f7d8749e88132e2f (tree f7d8749e8813). change.json sha256 ea4aa2c7e929. v2.1: task version `next-v2-c3c5a8f9e2eba9e7`, archive `deb__dbt-rfm-customer-segmentation--next-v2-c3c5a8f9e2eba9e7.tar.gz`; the last section, v2.1, lists what changed since v2.
+Base: original original-f7d8749e88132e2f (tree f7d8749e8813). change.json sha256 ea4aa2c7e929. v2.1: task version `next-v2-c3c5a8f9e2eba9e7`, archive `deb__dbt-rfm-customer-segmentation--next-v2-c3c5a8f9e2eba9e7.tar.gz`; the last section, v2.1, lists what changed since v2. v2.2: task version `next-v2-2421d60f3cf0b165`, archive `deb__dbt-rfm-customer-segmentation--next-v2-2421d60f3cf0b165.tar.gz`; the last section, v2.2, lists what changed since v2.1.
 
 | change | categories | paths |
 |---|---|---|
@@ -95,3 +95,17 @@ Ten instruction-line citations pointed one line above the lines they quote, beca
 `tests/next-v2/checks.py`: rfm_scores may name its scores otherwise; the rfm_scores and score propagation checks read the score names it has, and rfm_segments' r_score, f_score and m_score are checked as before.
 
 No line lists rfm_scores' columns: lines 84-89 say only how the scores are assigned, with NTILE(5) and a deterministic tie-break, and lines 97-99 name r_score, f_score and m_score as columns of rfm_segments. An answer whose rfm_scores names its scores otherwise (for example recency_score, frequency_score and monetary_score) and selects them as r_score, f_score and m_score in rfm_segments follows every line, yet failed the two checks that read those names in rfm_scores. The checks now read the score names rfm_scores has, so such an answer passes when its scores are right. rfm_segments' three scores are checked as before (each 1-5, with the NTILE(5) bucket populations of its metric), and so are rfm_scores' NTILE windows; an rfm_segments whose scores differ from those rfm_scores assigns under the same names still fails.
+
+## v2.2
+
+Task version `next-v2-2421d60f3cf0b165`; archive `deb__dbt-rfm-customer-segmentation--next-v2-2421d60f3cf0b165.tar.gz`. This tree is v2.1's with the changes below: `task.toml`, `environment/` and every path they do not name are v2.1's, byte for byte.
+
+| change | categories | paths |
+|---|---|---|
+| v2.2-1 | T1 | `instruction.md` |
+
+### v2.2-1 (T1)
+
+instruction.md L70: `grand_total` keeps the source value, not rounded.
+
+The instruction says at shipped L143, under `## Guidelines`, that monetary values are rounded to 2 decimal places, and `stg_orders__orders.grand_total` is compared exactly against expected rows that carry four decimal places, so an answer that applies the stated rule to that column fails that deliverable and, the verifier being conjunctive, the whole task. The sentence is added where the column is defined. It changes no expected value: every file under tests/next-v2/expected/ is byte-identical to v2.1's. This is the fix queued in docs/EXPECTED-ANSWERS.md section 7.2.

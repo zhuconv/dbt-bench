@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-customer-cohort-retention
 
-Base: original original-d69938c07fe7a619 (tree d69938c07fe7). change.json sha256 540e94c3bc5e. v2.1: task version `next-v2-b132727575e9bd43`, archive `deb__dbt-customer-cohort-retention--next-v2-b132727575e9bd43.tar.gz`; the last section, v2.1, lists what changed since v2.
+Base: original original-d69938c07fe7a619 (tree d69938c07fe7). change.json sha256 7c2042549e7d. v2.1: task version `next-v2-b132727575e9bd43`, archive `deb__dbt-customer-cohort-retention--next-v2-b132727575e9bd43.tar.gz`; the last section, v2.1, lists what changed since v2. v2.2: task version `next-v2-ba816488e470dc7a`, archive `deb__dbt-customer-cohort-retention--next-v2-ba816488e470dc7a.tar.gz`; the last section, v2.2, lists what changed since v2.1.
 
 | change | categories | paths |
 |---|---|---|
@@ -10,7 +10,7 @@ Base: original original-d69938c07fe7a619 (tree d69938c07fe7). change.json sha256
 | C4 | T1 | instruction.md |
 | C5 | T2, D1 | solution/ |
 | C6 | T1 | instruction.md |
-| C8 | T1, T2, D1 | instruction.md, solution/ |
+| C8 | T1 | instruction.md |
 | C7 | V2 | verifier |
 
 ## C1 (E1)
@@ -39,9 +39,7 @@ Verdict T2: new reference written blind from the instruction and inputs, with go
 - **Result:** native score 1.0; port verdict fail (deliverables:cohort_retention, deliverables:cohort_revenue, deliverables:cohort_summary).
   - `main.cohort_retention`: 0 of 158 gold rows differ (0 cells; the original has 158 rows); SQL types the port rejects: `cumulative_retention_rate` DOUBLE (the port allows @decimal:2), `retention_rate` DOUBLE (the port allows @decimal:2).
   - `main.cohort_revenue`: 0 of 158 gold rows differ (0 cells; the original has 158 rows); SQL types the port rejects: `cumulative_revenue_per_customer` DOUBLE (the port allows @decimal), `revenue_per_customer` DOUBLE (the port allows @decimal).
-  - `main.cohort_summary`: 13 of 24 gold rows differ (16 cells; the original has 24 rows); SQL types the port rejects: `avg_orders_per_customer` DOUBLE (the port allows @decimal), `avg_revenue_per_customer` DOUBLE (the port allows @decimal), `retention_month_12` DOUBLE (the port allows @decimal:2), `retention_month_6` DOUBLE (the port allows @decimal:2).
-    - cohort_month = "2023-04": `retention_month_6` is NULL in the original, "0" in gold.
-    - cohort_month = "2023-06": `retention_month_12` is NULL in the original, "0" in gold.
+  - `main.cohort_summary`: 0 of 24 gold rows differ (0 cells; the original has 24 rows); SQL types the port rejects: `avg_orders_per_customer` DOUBLE (the port allows @decimal), `avg_revenue_per_customer` DOUBLE (the port allows @decimal), `retention_month_12` DOUBLE (the port allows @decimal:2), `retention_month_6` DOUBLE (the port allows @decimal:2).
 - **Problem:** `original/solution/solve.sh` L85-534: the models leave their computed columns untyped: the DECIMAL(5,2) rates and the bare DECIMAL money columns come out DOUBLE (8 columns the type ruling fails) and the INTEGER counts BIGINT (which it allows); the values equal gold's
 - **Problem:** `original/solution/solve.sh` L11-12: DB_TYPE is defaulted and printed ('Database type: ...') only after the Snowflake environment block (L4-8); the instruction asks for `echo $DB_TYPE` before any code is written
 - **Problem:** `original/solution/solve.sh` L70: runs `dbt deps` (the packages are preinstalled local entries and there is no network)
@@ -51,22 +49,9 @@ Verdict T2: new reference written blind from the instruction and inputs, with go
 
 L113's last sentence extended (our review, 2026-11-25; following gold, the same line, so cites hold): "In `cohort_summary`, total_lifetime_revenue rounds the cohort's exact total, not the sum of the rounded monthly totals, and avg_revenue_per_customer divides the rounded total_lifetime_revenue by cohort_size". C4 makes cumulative_revenue the running sum of the rounded months, so a reader could take the lifetime total as the last cumulative_revenue. That sum is never a lawful lifetime value in 5 cohorts (2023-01 88966.07 vs 88966.06; 2023-02, 2023-03, 2023-05, 2024-05) and is one only for some tie choices in 3 more (2023-06, 2023-09, 2023-12). Gold, the audit and the reference all round the exact total (gold equals the reference in every total_lifetime_revenue cell). No value changes.
 
-## C8 (T1, T2, D1)
+## C8 (T1)
 
-Q1, our decision of 2026-12-01 (option A; decisions.md (f)): retention_month_6 / retention_month_12 (L107-108) are 0.00 when the month 6 / 12 months after the cohort month is inside the data (up to December 2024) and no customer of the cohort ordered in it, and NULL only when that month is after December 2024. The sentence is added on both lines ("NULL if insufficient data: the month ... is after December 2024; 0.00 when that month is in the data and no customer of the cohort ordered in it"), and solution/solve.sh's cohort_summary takes variant-m6's case expressions (L270-279; only those lines differ). Gold change (D1) under our decision log L13 (1): 16 cells (retention_month_6 11, retention_month_12 5) go from NULL to 0.00. They are months the data covers in which nobody of the cohort ordered, so the old gold's NULL read as missing data where the data shows 0% retained; the other 18 NULLs (months after the data) stay. The new cells equal the port's derivation from the instruction (derive.py) and the reference's output; native passes; the old gold's reading is the port's negative q1-null-inside-data.
-
-### Replaced reference (C8, T1, T2, D1): the original solution
-
-- **What:** `solution/solve.sh` (3f9078cfa04f); upstream https://github.com/Snowflake-Labs/data-eng-bench at a3278ad102829a6084dde086244a0ef665a8011c (tasks/dbt-customer-cohort-retention/solution/solve.sh). Kept verbatim under `original/` in the change set; never run.
-- **Result:** native score 1.0; port verdict fail (deliverables:cohort_retention, deliverables:cohort_revenue, deliverables:cohort_summary).
-  - `main.cohort_retention`: 0 of 158 gold rows differ (0 cells; the original has 158 rows); SQL types the port rejects: `cumulative_retention_rate` DOUBLE (the port allows @decimal:2), `retention_rate` DOUBLE (the port allows @decimal:2).
-  - `main.cohort_revenue`: 0 of 158 gold rows differ (0 cells; the original has 158 rows); SQL types the port rejects: `cumulative_revenue_per_customer` DOUBLE (the port allows @decimal), `revenue_per_customer` DOUBLE (the port allows @decimal).
-  - `main.cohort_summary`: 13 of 24 gold rows differ (16 cells; the original has 24 rows); SQL types the port rejects: `avg_orders_per_customer` DOUBLE (the port allows @decimal), `avg_revenue_per_customer` DOUBLE (the port allows @decimal), `retention_month_12` DOUBLE (the port allows @decimal:2), `retention_month_6` DOUBLE (the port allows @decimal:2).
-    - cohort_month = "2023-04": `retention_month_6` is NULL in the original, "0" in gold.
-    - cohort_month = "2023-06": `retention_month_12` is NULL in the original, "0" in gold.
-- **Problem:** `original/solution/solve.sh` L494-510: retention_month_6 / retention_month_12 take retention_rate from the cohort_retention row at month 6 / 12, which exists only when somebody of the cohort ordered in that month
-- **Problem:** `original/solution/solve.sh` L522-529: the summary left-joins those rows, so a month inside the data in which nobody ordered gives NULL, the same as a month after the data ends (16 cells: 11 + 5)
-- **Why not used:** contradicts instruction.md L107: "| `retention_month_6` | DECIMAL(5,2) | Retention rate at 6 months (NULL if insufficient data: the month 6 months after the cohort month is after December 2024; 0.00 when that month is in the data and no customer of the cohort ordered in it) |"; contradicts instruction.md L108: "| `retention_month_12` | DECIMAL(5,2) | Retention rate at 12 months (NULL if insufficient data: the month 12 months after the cohort month is after December 2024; 0.00 when that month is in the data and no customer of the cohort ordered in it) |"; evidence beyond the text: The 16 cells are months the data covers (up to December 2024) in which nobody of the cohort ordered: the data shows 0% retained, so the old gold's NULL ("insufficient data") reads as missing data where the data is complete. The new cells equal derive.py's rows from the instruction and the reference's output, the other 18 NULLs (months after the data) stay, and nothing else changes (evidence/gold-change-q1.json); our decision log L13 (1).; the instruction leaves this open; gold follows the validated audit's reading (our decision of 2026-12-01, Q1 option A): 0.00 when the month is inside the data and nobody of the cohort ordered, NULL only after December 2024; C8 writes it into L107-108.
+retention_month_6 / retention_month_12 (L107-108): the base text said only "NULL if insufficient data", which does not say whether a month the data covers in which no customer of the cohort ordered is NULL or 0.00. L107-108 now state the original reference's own reading: the value is the cohort's cohort_retention row at month offset 6 (12), and that row exists only when a customer of the cohort ordered in that month, so the cell is NULL whenever nobody ordered in it, whether that month is inside the data or after it. 34 of the 48 cells are NULL on that reading. The expected rows are the original's, so this entry writes down the reading the original's own solution follows and replaces no answer.
 
 ## C7 (V2)
 
@@ -109,3 +94,38 @@ Every instruction now says that a column holding a number must have a SQL numeri
 `instruction.md` L45: one sentence names revenue as the orders' `grand_total` as stored, summed with no currency conversion, as the reference and its expected rows already do; answers summing `net_revenue`, `subtotal` or converted amounts are still rejected, now on a stated rule.
 
 L45 gains one sentence: "Revenue is the orders' `grand_total` as stored, summed with no currency conversion." No line said which amount is revenue, and `main.orders` holds `grand_total`, `net_revenue` and `subtotal`; 360 of the 670 valid orders are in one of six currencies other than USD. The reference and its expected rows already sum `grand_total` as stored: rebuilt from the start data, the reference matches all three expected files, while summing `net_revenue` or `subtotal` changes all 632 money cells of cohort_revenue and all 48 of cohort_summary, and converting with `exchange_rate` changes 564 and 48. Such answers are still rejected, now on a stated rule. No expected file, check or tolerance changes.
+
+## v2.2
+
+Task version `next-v2-ba816488e470dc7a`; archive `deb__dbt-customer-cohort-retention--next-v2-ba816488e470dc7a.tar.gz`. This tree is v2.1's with the changes below: `task.toml`, `environment/` and every path they do not name are v2.1's, byte for byte. The expected file under `tests/next-v2/expected/` that they replace was made on x86_64; the aarch64 facts in the v2 section above are about v2's files.
+
+| change | categories | paths |
+|---|---|---|
+| v2.2-1 | T1 | `instruction.md` |
+| v2.2-2 | D1 | `tests/next-v2/expected/cohort_summary.jsonl` |
+| v2.2-3 | T2 | `solution/solve.sh` |
+| v2.2-4 | record | `CHANGES.md` (this file) |
+
+### v2.2-1 (T1)
+
+instruction.md L107-108: the sentences C8 added are withdrawn and replaced by the original reference's own reading.
+
+C8 wrote that retention_month_6 and retention_month_12 are 0.00 when the month is inside the data and no customer of the cohort ordered in it. L107-108 now state the original's reading: the value is the cohort's cohort_retention row at that month offset, and that row exists only when a customer of the cohort ordered in the month, so the cell is NULL whenever nobody ordered, inside the data or after it. This is the revert announced in docs/EXPECTED-ANSWERS.md section 3 entry 2, and it removes the other two circular citations of section 7.1.
+
+### v2.2-2 (D1)
+
+cohort_summary: 16 cells return to the original's NULL.
+
+11 cells of retention_month_6 (2023-04, 2023-05, 2023-07 to 2023-10, 2024-01 to 2024-05) and 5 of retention_month_12 (2023-06 to 2023-09, 2023-12), each 0.00 before and NULL after. The 18 cells that were already NULL do not change, so the column pair holds 34 NULLs of 48. cohort_summary has no accepted alternative.
+
+### v2.2-3 (T2)
+
+solution/solve.sh: the cohort_summary case expressions that filled 0 are withdrawn.
+
+Ten lines become two: retention_month_6 and retention_month_12 are taken straight from the retention milestones with the declared cast kept, which is C5's typing work and not C8's. The model's own header comment, which already described this behaviour and had been left stale by C8, is true again.
+
+### v2.2-4 (record)
+
+CHANGES.md: C8 becomes a T1 entry and C5's recorded difference is corrected.
+
+C8's categories go from T1, T2, D1 to T1, its paths from instruction.md and solution/ to instruction.md, and its replaced-reference record is removed. C5's recorded original-vs-gold difference for main.cohort_summary becomes 0 of 24 rows and 0 cells, where it read 13 of 24 and 16 cells: those 16 cells were the ones this release reverts, so the original's output now equals the expected rows there. C5 stays T2 and D1 on the SQL types it replaces, and its two value examples are removed while the type difference and all four typed columns stay.

@@ -1,6 +1,6 @@
 # Changes in next-v2: deb__dbt-product-performance-metrics
 
-Base: original original-7467825f4d1bf9d2 (tree 7467825f4d1b). change.json sha256 9a7798347d2d. v2.1: task version `next-v2-bff39113c1cdf60b`, archive `deb__dbt-product-performance-metrics--next-v2-bff39113c1cdf60b.tar.gz`; the last section, v2.1, lists what changed since v2.
+Base: original original-7467825f4d1bf9d2 (tree 7467825f4d1b). change.json sha256 9a7798347d2d. v2.1: task version `next-v2-bff39113c1cdf60b`, archive `deb__dbt-product-performance-metrics--next-v2-bff39113c1cdf60b.tar.gz`; the last section, v2.1, lists what changed since v2. v2.2: task version `next-v2-9f8c1a62b8233cca`, archive `deb__dbt-product-performance-metrics--next-v2-9f8c1a62b8233cca.tar.gz`; the last section, v2.2, lists what changed since v2.1.
 
 | change | categories | paths |
 |---|---|---|
@@ -110,3 +110,17 @@ L137 defines revenue_contribution_pct and L138 cumulative_revenue_pct, the "Runn
 `tests/next-v2/task.json`: product_performance also accepts cumulative_revenue_pct as the running sum of the 2-place revenue_contribution_pct; the reference reading passes as before.
 
 product_performance now accepts cumulative_revenue_pct either as the running share of net revenue rounded once (the reference, tried first, passes as before) or as the running sum of the 2-place revenue_contribution_pct. Every other column, abc_class included, is judged as before. An answer that mixes the two readings across rows, sums truncated shares or is a cent off is still rejected, and so is the negative case that keeps the products crossing 70% and 90% in the class below.
+
+## v2.2
+
+Task version `next-v2-9f8c1a62b8233cca`; archive `deb__dbt-product-performance-metrics--next-v2-9f8c1a62b8233cca.tar.gz`. This tree is v2.1's with the changes below: `task.toml`, `environment/` and every path they do not name are v2.1's, byte for byte.
+
+| change | categories | paths |
+|---|---|---|
+| v2.2-1 | T1 | `instruction.md` |
+
+### v2.2-1 (T1)
+
+instruction.md L99: `line_total` keeps the source value, not rounded.
+
+The instruction says at shipped L220, under `## Output Requirements`, that monetary values are rounded to 2 decimal places, and `stg_order_lines__products.line_total` is compared exactly against expected rows that carry four decimal places, so an answer that applies the stated rule to that column fails that deliverable and, the verifier being conjunctive, the whole task. The sentence is added where the column is defined. It changes no expected value: every file under tests/next-v2/expected/ is byte-identical to v2.1's. This is the fix queued in docs/EXPECTED-ANSWERS.md section 7.2.
