@@ -27,8 +27,14 @@ A change to a task exists for one of three reasons, and only the third is author
 3. **The original's answer rests on one of several readings the instruction leaves open.** The text does
    not settle the point; the original solution reads it one way, and our expected rows read it another.
 
-The first two are defects we corrected. The third is a choice we made, and **every instance of it we know
-of is listed in section 3.**
+The first two are defects we corrected. The third is a choice we made, and **every instance of it we have
+confirmed is listed in section 3**; section 5 names the ones still open.
+
+A reading we chose reaches a score through either of two doors, and section 3 lists both. Eleven of its
+entries are a **change to the task**, recorded entry by entry in that task's `CHANGES.md`. The twelfth is
+the **scoring layer itself**: we declared no tolerance on a column, so the only value accepted there is
+the one our expected rows carry, and no change to the task was needed to make that so. The second door is
+the one to watch, because nothing in `CHANGES.md` records it.
 
 This matters for anyone comparing scores. An answer that follows a different reading of the same
 instruction text can score **zero here while passing the original benchmark's own test**, and for several
@@ -37,8 +43,9 @@ original tests and 0 under ours.
 
 ## 3. The twelve
 
-One entry per task and change, each stating the reading our expected rows follow, the reading the
-original's answer follows, and where the derivation and the expected rows are.
+One entry per task, each stating the reading our expected rows follow, the reading the original's answer
+follows, and where the derivation and the expected rows are. Eleven name the change they come from; the
+twelfth names none, because it comes from the scoring layer rather than from a change.
 
 Line numbers follow one convention throughout these entries: a number marked `shipped` is a line of the
 released instruction in the task archive, and an unqualified number is a line of the original benchmark's
@@ -180,13 +187,8 @@ whether the original's 0.001% minimum price move changes any row of this data is
 - One untested reading remains on **`spider2__shopify_holistic_reporting001`**: summing the source values
   without the cast the reference solution applies, which the instruction does not ask for. A sum taken
   without that cast need not land on whole cents, and our layer declares no tolerance there.
-- **A second pattern is being measured on two tasks.** Where the original instruction's rounding rule is
-  written task-wide rather than for the output models alone, an answer that applies it to a staging
-  column — a column this release compares with no tolerance, and whose expected values carry four decimal
-  places — is rejected here, although the rule's own words cover that column. Whether any such answer
-  passes the original test is not yet measured. This is a stronger objection than the twelve in section 3:
-  there the instruction is silent on the point, whereas here the reading we reject follows a sentence the
-  original wrote.
+- The second pattern that stood here, a task-wide rounding rule reaching a column we compare exactly, has
+  since been measured over all 97 tasks. It is no longer open and no longer two tasks: it is section 7.2.
 - The two reverts named in section 3 ship with the next release.
 
 ## 6. The other direction: where our layer is stricter
@@ -204,13 +206,24 @@ values against the others, so that every column still holds the same set of valu
 changes, and **28 of them pass the task's own test and fail ours**: 14 in Spider2-DBT, 10 in DEB and 4 in
 ADE-bench.
 
+A second case is a requirement a task states that its own test cannot fail.
+`ade__ade-bench-f1010-medium`'s instruction says "Make sure to account for pit stops correctly." (L7), and
+its own test accepts either of its two answer files, the average over all laps and the average without the
+pit-stop laps, so an answer that ignores pit stops entirely passes it. Our layer accepts only the second.
+That is the same task as entry 3 in section 3, where the same fact appears as a narrowing of what the
+original accepts. Both readings of it are true, and that is why **the two lists in this document must not
+be added together**: section 3 counts where we narrowed what the original accepts, this section counts
+where the original accepts what its own instruction rules out, and one task can be in both.
+
 The answers behind these figures are our own recorded port cases, written and scored as each task was
 ported rather than re-run for this document; the one measurement made for this document is the run
 reported in entry 12. **1,120 recorded answers scored 1.0 on the original tests and zero here**, measured
 against the original test files alone. That figure describes the original tests' verdicts on those
 answers; it is not a statement about the bytes of our own layer at the time each answer was recorded.
 
-## 7. A defect we have not yet fixed
+## 7. Defects we have not yet fixed
+
+### 7.1 Four circular citations
 
 Four `contradicts instruction.md L<n>` citations quote instruction text this project itself added, so they
 cite our own sentence as the authority the original's answer contradicts. All four are in the two entries
@@ -220,6 +233,49 @@ named in section 3 as being reverted:
 - `deb__dbt-customer-cohort-retention` C8, citing L107 and L108.
 
 They go when those two entries are reverted.
+
+### 7.2 A rounding rule that reaches a column we compare exactly
+
+Four tasks state, in a section that scopes it to nothing in particular, that monetary values are rounded
+to 2 decimal places, and then compare a staging or intermediate money column **exactly** against expected
+rows that carry four decimal places. An answer that applies the stated rule to that column fails that
+deliverable, and the verifier is conjunctive, so the task scores zero.
+
+| task | the sentence | the column compared exactly | expected rows it changes |
+|---|---|---|---|
+| `deb__dbt-rfm-customer-segmentation` | shipped L143, under `## Guidelines` | `stg_orders__orders.grand_total` | 1,956 of 2,037, and 709 of 740 in the accepted alternative |
+| `deb__dbt-fulfillment-sla` | shipped L357, under `### Rounding Rules` | `int_shipment_times.grand_total` | 96 of 96 |
+| `deb__dbt-weekly-sales-growth` | shipped L119, under `## Output Requirements` | `stg_orders__weekly.grand_total` | 127 of 131 |
+| `deb__dbt-product-performance-metrics` | shipped L220, under `## Output Requirements` | `stg_order_lines__products.line_total` | 177 of 605 |
+
+A fifth, `deb__dbt-customer-lifetime-value` (shipped L82; `int_clv_customer_orders.grand_total`, 480 of
+481 rows), is arguable rather than confirmed: its heading, `### CLV Calculations`, names a group of
+computations rather than the whole task.
+
+This is unlike the twelve in section 3 in two ways. It is not a narrowing of the original benchmark: the
+sentence is the original's, but what contradicts it is our own expected rows, so the original's test does
+not enter the question at all. And it is fixable without changing one expected value, because three other
+tasks in this release already carry the sentence these four lack:
+
+- `deb__dbt-order-interval-metrics`, shipped L66: "`grand_total` (the source value, not rounded)"
+- `deb__dbt-exchange-rate-settlement-date`, shipped L62: "`fx_rate` keeps every decimal place of the
+  dimension's rate."
+- `deb__dbt-inventory-stockout-risk`, shipped L191: "`reorder_point` and `safety_stock_quantity` are not
+  rounded."
+
+One sentence of that kind per task closes it, and that is queued for the next release. Until it ships, an
+answer written against v2.1 can still hit this.
+
+How the four were found, so that the count can be checked rather than taken: over all 97 shipped tasks,
+every instruction line stating a number of decimal places, against every deliverable column of kind
+`numeric` or `exact` that declares no `round_places`, `abs_tol` or `rel_tol`, counting the expected rows
+whose value changes when rounded to the stated places — in the primary expected file and in every accepted
+alternative. 38 of the 97 tasks state a precision, and they hold 113 such columns. Four columns, in one
+task, cannot be measured this way, because that deliverable's expected rows are not a row file.
+
+Three further tasks matched that search and were excluded on reading the text, two of them because they
+are the examples quoted above. The third is `deb__dbt-customer-geographic`, whose sentence sits at shipped
+L77 under `### Final Model (models/marts/)` and so does not reach its staging column.
 
 ## 8. What ships and what does not
 
