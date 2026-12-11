@@ -28,7 +28,8 @@ A change to a task exists for one of three reasons, and only the third is author
    not settle the point; the original solution reads it one way, and our expected rows read it another.
 
 The first two are defects we corrected. The third is a choice we made, and **every instance of it we have
-confirmed is listed in section 3**; section 5 names the ones still open.
+confirmed is listed in section 3**; section 4 names the two we cannot state in full, and section 5 the two
+that stood open and have since closed.
 
 A reading we chose reaches a score through either of two doors, and section 3 lists both. Eleven of its
 entries are a **change to the task**, recorded entry by entry in that task's `CHANGES.md`. The twelfth is
@@ -182,14 +183,26 @@ C2. Each names the missing part in its own text above. For the first, no other r
 all, because nothing in our records names a rule for which of a position's rows to keep. For the second,
 whether the original's 0.001% minimum price move changes any row of this data is not recorded.
 
-## 5. Still open
+## 5. What stood open here, and how it closed
 
-- One untested reading remains on **`spider2__shopify_holistic_reporting001`**: summing the source values
-  without the cast the reference solution applies, which the instruction does not ask for. A sum taken
-  without that cast need not land on whole cents, and our layer declares no tolerance there.
+Both items that stood in this section are closed, and neither needed a run.
+
+- **`spider2__shopify_holistic_reporting001`** carried one untested reading: summing the Klaviyo revenue
+  metrics without the cast that makes the compared values three-decimal-grained, where our layer declares
+  no tolerance. It is closed on reading the task's own starting materials. The cast is not a choice any
+  reference solution made: the model that computes those sums, `int__daily_klaviyo_user_metrics`, ships
+  **in the agent's starting project**, and the cast is what the installed `fivetran_utils.try_cast` macro
+  expands to on this backend. The instruction asks the agent to complete or fix that project's models,
+  with the packages already installed and no network access; an answer that recomputes those sums by hand
+  without the macro is not following a reading of the instruction, it is replacing a model the task
+  supplies. An earlier version of this section called the cast one "the reference solution applies, which
+  the instruction does not ask for" — both halves of that were wrong, and together they made a closed item
+  look open.
 - The second pattern that stood here, a task-wide rounding rule reaching a column we compare exactly, has
   since been measured over all 97 tasks. It is no longer open and no longer two tasks: it is section 7.2.
-- The two reverts named in section 3 ship with the next release.
+
+Queued rather than open: the two reverts named in section 3, and section 7.2's one sentence per task. Both
+ship with the next release. What remains genuinely incomplete is named in section 4.
 
 ## 6. The other direction: where our layer is stricter
 
