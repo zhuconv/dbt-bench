@@ -1,8 +1,8 @@
 # DBT Bench v2: how we made and checked it
 
 The [README](../README.md) says what DBT Bench is and how to run it. This file gives the background: which upstream
-tasks v2 starts from, what v2.1 changed, the checks we ran on each version, and the reasons behind some of the
-README's requirements.
+tasks v2 starts from, what v2.1 and v2.2 changed, the checks we ran on each version, and the reasons behind
+some of the README's requirements.
 
 ## Which tasks
 
@@ -18,6 +18,85 @@ out says nothing about their quality.
 
 Tasks we found broken, or whose data has no usable license, are left out ([`DATA-NOTICE.md`](../DATA-NOTICE.md), "Not
 in this release").
+
+## v2.2
+
+v2.2 revises v2.1, which is on the Release
+[`assets-v2.1-20261205`](https://github.com/zhuconv/dbt-bench/releases/tag/assets-v2.1-20261205). It has the
+same 97 tasks, images, job configs and time limits. Ninety of the 97 archives are byte-identical to v2.1's.
+Seven changed, and five of those changed only `instruction.md`.
+
+### Two changes withdrawn
+
+Two changes made in v2 replaced the original reference's answer with our own reading of an instruction that
+left the point open, and carried through v2.1 unchanged. v2.2 withdraws both: the instruction, the expected
+rows and the reference solution return to the original's reading, and the instruction now states that
+reading rather than leaving it implicit.
+
+- **`deb__dbt-basket-composition-analysis`**, `basket_size_analysis.category_velocity_score`. The question is
+  what the average a category's transition count is compared against. Ours was the mean of that count over
+  the four categories; the original's is all transitions divided by the number of distinct from-categories,
+  and it counts a transition on both of its sides, so a self-transition counts twice. One cell moves, Medium
+  Basket, 65 to 85, in the primary expected file and in its accepted alternative.
+- **`deb__dbt-customer-cohort-retention`**, `cohort_summary.retention_month_6` and `retention_month_12`. The
+  question is what a month inside the data in which nobody of the cohort ordered should hold. Ours was 0.00;
+  the original's is NULL, because the value comes from a `cohort_retention` row that exists only when
+  somebody ordered. Sixteen cells move from 0.00 to NULL, so the column pair holds 34 NULLs of 48.
+
+Withdrawing them also removed the four circular citations reported in `docs/EXPECTED-ANSWERS.md` section
+7.1 — `contradicts instruction.md L<n>` citations that quoted instruction text this project had itself
+added — and the two rows those changes held in `release/changes/REPLACED-REFERENCES.md`.
+
+### The rounding rule, and what the v2.1 audit left out
+
+The v2.1 audit above says in its own words that it covered every rule of the added layer against its task's
+instruction "except the rounding rules (how many decimals a column is rounded to), which v2's review set".
+This is what that exclusion left.
+
+Five tasks state, in a rule covering the whole task, that monetary values are rounded to 2 decimal places.
+That rule also reaches one staging or intermediate money column whose expected rows hold the source value
+unrounded and which our layer compares exactly. An answer that applied the stated rule to that column failed
+that deliverable, and the verifier is conjunctive, so the whole task scored 0. An answer that ignored the
+rule on that column matched it and could pass. So these five did not fail everybody: they separated answers
+by whether they followed an instruction rather than by whether they were right, which is harder to notice
+than a task nobody passes.
+
+v2.2 adds one sentence per task saying the column is the source value and not rounded, in the phrasing seven
+other tasks in this release already used. No expected value changed. The five are
+`deb__dbt-rfm-customer-segmentation`, `deb__dbt-fulfillment-sla`, `deb__dbt-weekly-sales-growth`,
+`deb__dbt-product-performance-metrics` and `deb__dbt-customer-lifetime-value`.
+
+The same sentence and the same expected rows were in v2, so scores recorded against either v2 or v2.1 carry
+this. Nothing flagged it in either release: a task that always returns 0 is not distinguishable from a hard
+task by its score alone. It was found by reading each task's rounding sentences against the column contracts
+our own layer compares — the pairing the v2.1 audit had excluded — over all 97 tasks and 603 of their 606
+numeric columns, the other three being columns that reading could not decide. `docs/EXPECTED-ANSWERS.md`
+section 7.2 gives the per-task detail and section 7.4 the adjacent class, columns whose required precision
+the text never states, which was measured over all 425 such columns and is empty.
+
+### The checks we ran on v2.2
+
+- **An oracle trial per withdrawn task**, run on the tree whose `task_version` is the one in
+  `release/assets-v2.json`, inside the task's own image and under the verifier the archive carries, at 1 CPU
+  and 4 GB — below the 2 and 8 GB the tasks declare. Both scored 1 with no timeout and no verifier error, so
+  each reverted task's own reference solution reproduces that task's reverted expected rows. The five
+  instruction-only tasks changed no expected row and no solution, so their archives are v2.1's trees with one
+  instruction line each.
+- **The other 90 `CHANGES.md` and the 90 archives** compared against v2.1's: identical, none differing.
+- **A render control before any record was re-rendered**: feeding v2's own change records and v2's
+  instruction through the same renderer reproduces the published v2 part of all seven files byte for byte, so
+  a difference in the output is the record edit and nothing else. `release/changes/REPLACED-REFERENCES.md`
+  was not re-rendered at all — two rows were deleted — because the published file carries escaping the
+  renderer does not emit, and regenerating it would have undone an earlier repair.
+- **Cross-consistency over all 97 tasks** between `release/assets-v2.json`, both manifests, both task lists
+  and the staged archives, on task version, filename, byte count, archive hash, tree and tests-tree hashes,
+  and each URL naming this archive in this tag. This now runs on every pull request: see
+  `scripts/release_records_check.py`.
+- **The container images, read-only against the registry** before the Release: all 102 tags the manifests
+  name are present with the digest recorded for them, checked with a control that a tag which cannot exist
+  answers 404.
+- **The published Release, end to end**: an archive fetched from the URL a manifest records returns the byte
+  count and the sha256 that `release/assets-v2.json` records for it.
 
 ## v2.1
 

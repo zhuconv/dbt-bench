@@ -37,6 +37,11 @@ the **scoring layer itself**: we declared no tolerance on a column, so the only 
 the one our expected rows carry, and no change to the task was needed to make that so. The second door is
 the one to watch, because nothing in `CHANGES.md` records it.
 
+Two of the eleven were **withdrawn in v2.2** (Release `assets-v2.2-20261211`): entries 1 and 2 below. Ten
+readings are in force. Both entries stay where they are, numbered as they were, because this document is
+cited by entry number from records published at earlier tags; renumbering would leave those citations
+pointing at a different task without appearing to break.
+
 This matters for anyone comparing scores. An answer that follows a different reading of the same
 instruction text can score **zero here while passing the original benchmark's own test**, and for several
 of the tasks below we have measured exactly that: the answer under the original reading scores 1.0 on the
@@ -48,6 +53,9 @@ One entry per task, each stating the reading our expected rows follow, the readi
 follows, and where the derivation and the expected rows are. Eleven name the change they come from; the
 twelfth names none, because it comes from the scoring layer rather than from a change.
 
+Entries 1 and 2 were withdrawn in v2.2 and are kept here as the record of a reading this project once
+imposed. Ten are in force.
+
 Line numbers follow one convention throughout these entries: a number marked `shipped` is a line of the
 released instruction in the task archive, and an unqualified number is a line of the original benchmark's
 instruction, whose numbering our own added lines have since shifted. So `shipped L107` and `L107` in the
@@ -55,7 +63,7 @@ same entry are two different lines in two different files.
 
 ### 1. deb__dbt-basket-composition-analysis C4
 
-This change is being reverted in the next release: the instruction and the expected rows return to the original's reading.
+**Withdrawn in v2.2** (Release `assets-v2.2-20261211`, task version `next-v2-1ebad39e3a82124d`). The instruction, the expected rows and the reference solution now follow the original's reading: Medium Basket's category_velocity_score is 85. The entry below describes what v2 and v2.1 shipped.
 
 In basket_size_analysis, category_velocity_score gives a basket size category 40 transition points when the number of transitions involving it (as from or to, a transition from a category to itself counted once) is above the mean of that number over the four basket size categories, and 20 points otherwise; our change C4 added both clauses to the instruction (shipped L374-375).
 
@@ -67,7 +75,7 @@ The derivation is entry C4 in release/changes/deb__dbt-basket-composition-analys
 
 ### 2. deb__dbt-customer-cohort-retention C8
 
-This change is being reverted in the next release: the instruction and the expected rows return to the original's reading.
+**Withdrawn in v2.2** (Release `assets-v2.2-20261211`, task version `next-v2-ba816488e470dc7a`). The instruction, the expected rows and the reference solution now follow the original's reading: those 16 cells are NULL, so the column pair holds 34 NULLs of 48. The entry below describes what v2 and v2.1 shipped.
 
 In cohort_summary, retention_month_6 and retention_month_12 are 0.00 when the month 6 (12) months after the cohort month is inside the data (up to December 2024) and no customer of the cohort ordered in it, and NULL only when that month is after December 2024; our change C8 added this to the instruction (shipped L107-108).
 
@@ -201,8 +209,9 @@ Both items that stood in this section are closed, and neither needed a run.
 - The second pattern that stood here, a task-wide rounding rule reaching a column we compare exactly, has
   since been measured over all 97 tasks. It is no longer open and no longer two tasks: it is section 7.2.
 
-Queued rather than open: the two reverts named in section 3, and section 7.2's one sentence per task. Both
-ship with the next release. What remains genuinely incomplete is named in section 4.
+Both things this section once listed as queued have shipped, in v2.2 (Release `assets-v2.2-20261211`): the
+two reverts named in section 3, and section 7.2's one sentence per task. What remains genuinely incomplete
+is named in section 4, and section 7.3 names what this document has reported and not fixed.
 
 ## 6. The other direction: where our layer is stricter
 
@@ -234,9 +243,13 @@ reported in entry 12. **1,120 recorded answers scored 1.0 on the original tests 
 against the original test files alone. That figure describes the original tests' verdicts on those
 answers; it is not a statement about the bytes of our own layer at the time each answer was recorded.
 
-## 7. Defects we have not yet fixed
+## 7. Defects this document has reported
 
-### 7.1 Four circular citations
+Both defects below were reported here before they were fixed, and both were fixed in v2.2. They are kept
+with their original text because a disclosure that deletes what it got wrong is worth less than one that
+shows it. Section 7.3 names what is still open.
+
+### 7.1 Four circular citations — fixed in v2.2
 
 Four `contradicts instruction.md L<n>` citations quote instruction text this project itself added, so they
 cite our own sentence as the authority the original's answer contradicts. All four are in the two entries
@@ -245,9 +258,23 @@ named in section 3 as being reverted:
 - `deb__dbt-basket-composition-analysis` C4, citing L374 and L375;
 - `deb__dbt-customer-cohort-retention` C8, citing L107 and L108.
 
-They go when those two entries are reverted.
+**Fixed in v2.2.** All four went with the withdrawal of C4 and C8: neither change replaces the original's
+answer any more, so neither carries a replaced-reference record, and neither cites a line this project
+wrote. `release/changes/REPLACED-REFERENCES.md` lost both rows.
 
-### 7.2 A rounding rule that reaches a column we compare exactly
+### 7.2 A rounding rule that reaches a column we compare exactly — fixed in v2.2
+
+**Fixed in v2.2** (Release `assets-v2.2-20261211`). Each of the five tasks named below — the four confirmed
+and the one arguable — now says in its instruction that the column in question is the source value, not
+rounded, in the phrasing the seven tasks quoted further down already used. No expected value changed.
+
+Two facts about it that this section did not have when it was written. **The defect was in v2 as well as
+v2.1**: in v2's own shipped trees the column carries no tolerance key, the expected rows carry more than
+two decimals, and the same task-wide sentence sits at the same line number, so scores recorded against
+either release carry it. And the defect did not fail every answer. An answer that **ignored** the stated
+rule on that column matched it and could pass, so these five separated answers by whether they followed an
+instruction rather than by whether they were right — which is worse than a task nobody can pass, because a
+task nobody passes looks hard and this one looked discriminating.
 
 Four tasks state that monetary values are rounded to 2 decimal places, and then compare a staging or
 intermediate money column **exactly** against expected rows that carry four decimal places. An answer that
@@ -287,8 +314,7 @@ other tasks in this release already carry a sentence of this kind**, among them:
 - `deb__dbt-inventory-stockout-risk`, shipped L191: "`reorder_point` and `safety_stock_quantity` are not
   rounded."
 
-One sentence of that kind per task closes it, and that is queued for the next release. Until it ships, an
-answer written against v2.1 can still hit this.
+One sentence of that kind per task closes it, and that shipped in v2.2.
 
 How the four were found, so that the count can be checked rather than taken: over all 97 shipped tasks,
 every instruction line stating a number of decimal places, against every deliverable column of kind
@@ -314,6 +340,36 @@ comes from a sentence naming a different column. The largest, `deb__dbt-coupon-e
 clearest — it declares each output column's precision in its own table, `decimal(1)` for every percentage
 and `decimal(2)` for every amount, and every hit is a percentage column tested against the monetary rule's
 two places. So the four stand, and the part the first scan passed over holds nothing.
+
+### 7.3 What this document has reported and not fixed
+
+- **`ade__ade-bench-f1010-medium`'s unfailable requirement**, in section 6: the instruction states a rule
+  its own test cannot fail. Our layer enforces it. Nothing about it changed in v2.2.
+- **`deb__dbt-customer-lifetime-value`'s citation line numbers**: six citations in its `CHANGES.md` were
+  renumbered against the current instruction some time after v2, so the published numbers are the correct
+  ones and the internal record behind them is stale. The public file is right; the record is not.
+- Section 4's two entries, where the other reading cannot be stated in full.
+
+### 7.4 One adjacent class, measured and empty
+
+7.2 is a column whose text says one thing and whose expected rows require another. The neighbouring
+question is a column whose required precision the text never states at all, and it was worth closing
+rather than leaving for a reader to wonder about.
+
+Over all 97 tasks, the 425 columns that declare a required precision were checked against every line of
+their own instruction stating a number of decimal places, by four forms: `N decimal places`, a
+`DECIMAL(p,s)` or `NUMERIC(p,s)` type, `round(x, n)`, and the nearest cent. Sixteen columns in six tasks
+came out, and reading each one: six accept every precision from 0 to 38, which is no requirement at all;
+seven are stated in `deb__dbt-supplier-scorecard` at shipped L143, "may be exact or rounded to 4 or more
+decimal places"; one in `deb__dbt-loyalty-points-analysis` at shipped L103 and L105, "(integer)" and
+"rounded to the nearest integer"; and two in the f1010 pair at shipped L5, "(INTEGER)". **No column in the
+release requires a precision its instruction fails to state.**
+
+The three phrasings the search could not parse — "N or more decimal places", "nearest integer", and a bare
+"(INTEGER)" type — are limits of the search, not gaps in the tasks, and each made it over-report rather
+than under-report. One residue to state plainly: the test asks whether **some** line of the task states
+the precision, not whether that line is about that column. A column requiring a number that another
+column's rule happens to state would not have been flagged.
 
 ## 8. What ships and what does not
 
